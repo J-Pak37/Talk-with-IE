@@ -1,13 +1,17 @@
 name: สร้างหน้าบทความ
 
-# ทำงานเมื่อมีการแก้ไฟล์ต้นฉบับบทความ ซึ่งรวมถึงตอนที่หน้าแอดมินกดบันทึก
-# ไม่ได้ตั้งให้ทำงานตอน articles/ เปลี่ยน จึงไม่วนลูปกับ commit ที่ตัวเองสร้าง
+# ทำงานเมื่อมีการแก้ไฟล์ต้นฉบับบทความหรืออัปโหลดรูป
+# ซึ่งรวมถึงตอนที่หน้าแอดมินกดบันทึก
+#
+# commit ที่ job นี้สร้างเองจะไม่ทำให้ workflow ทำงานซ้ำ
+# เพราะ GitHub ไม่ trigger workflow จาก commit ที่ใช้ GITHUB_TOKEN
 on:
   push:
     branches: [main]
     paths:
       - '_content/**'
       - '_build/**'
+      - 'assets/articles/**'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +28,17 @@ jobs:
       - name: ดึงโค้ด
         uses: actions/checkout@v4
 
+      - name: ติดตั้ง Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: ติดตั้งไลบรารีจัดการรูป
+        run: pip install --quiet Pillow
+
+      - name: ย่อรูปที่ใหญ่เกินจำเป็น
+        run: python _build/optimize-images.py
+
       - name: ติดตั้ง Node
         uses: actions/setup-node@v4
         with:
@@ -36,11 +51,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles index.html sitemap.xml
+          git add -A articles index.html sitemap.xml assets/articles _content/articles _build/optimized-images.json
           if git diff --staged --quiet; then
             echo "ไม่มีอะไรเปลี่ยน ไม่ต้อง commit"
           else
-            git commit -m "สร้างหน้าบทความใหม่อัตโนมัติ"
+            git commit -m "ย่อรูปและสร้างหน้าบทความใหม่อัตโนมัติ"
             git push
             echo "push เรียบร้อย GitHub Pages จะ build ต่อเอง"
           fi
