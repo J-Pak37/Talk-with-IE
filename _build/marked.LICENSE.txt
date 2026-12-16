@@ -1,0 +1,1 @@
+marked 15.0.7 (MIT) — https://github.com/markedjs/marked

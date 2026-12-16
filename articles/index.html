@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทความ — ความรู้ไออีภาษาคนโรงงาน | คุยกับไออี</title>
+<meta name="description" content="รวมบทความความรู้วิศวกรรมอุตสาหการ QC วางแผนการผลิต โลจิสติกส์ Excel และ AppSheet อธิบายแบบใช้ได้จริงหน้างาน">
+<link rel="canonical" href="https://j-pak37.github.io/Talk-with-IE/articles/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://j-pak37.github.io/Talk-with-IE/articles/">
+<meta property="og:title" content="บทความ — ความรู้ไออีภาษาคนโรงงาน | คุยกับไออี">
+<meta property="og:description" content="รวมบทความความรู้วิศวกรรมอุตสาหการ QC วางแผนการผลิต โลจิสติกส์ Excel และ AppSheet อธิบายแบบใช้ได้จริงหน้างาน">
+<meta property="og:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="บทความ — ความรู้ไออีภาษาคนโรงงาน | คุยกับไออี">
+<meta name="twitter:description" content="รวมบทความความรู้วิศวกรรมอุตสาหการ QC วางแผนการผลิต โลจิสติกส์ Excel และ AppSheet อธิบายแบบใช้ได้จริงหน้างาน">
+<meta name="twitter:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "บทความ — คุยกับไออี",
+  "url": "https://j-pak37.github.io/Talk-with-IE/articles/",
+  "inLanguage": "th-TH",
+  "hasPart": [
+    {
+      "@type": "Article",
+      "headline": "QC 7 Tools ใช้จริงหน้างานได้แค่ไหน",
+      "url": "https://j-pak37.github.io/Talk-with-IE/articles/qc-7-tools.html",
+      "datePublished": "2026-12-16"
+    },
+    {
+      "@type": "Article",
+      "headline": "จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม",
+      "url": "https://j-pak37.github.io/Talk-with-IE/articles/vrp-google-sheets.html",
+      "datePublished": "2026-12-14"
+    },
+    {
+      "@type": "Article",
+      "headline": "คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง",
+      "url": "https://j-pak37.github.io/Talk-with-IE/articles/oee-excel.html",
+      "datePublished": "2026-12-10"
+    }
+  ]
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>บทความ</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">3 เรื่อง</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="กรองตามหมวด">
+        <button class="filter" data-cat="all" aria-pressed="true">ทั้งหมด (3)</button>
+        <button class="filter" data-cat="WC-QC" aria-pressed="false">WC-QC · ควบคุมคุณภาพ (1)</button>
+        <button class="filter" data-cat="WC-PL" aria-pressed="false">WC-PL · วางแผนการผลิต (0)</button>
+        <button class="filter" data-cat="WC-LG" aria-pressed="false">WC-LG · โลจิสติกส์ &amp; คลังสินค้า (1)</button>
+        <button class="filter" data-cat="WC-XL" aria-pressed="false">WC-XL · Excel สำหรับงานโรงงาน (1)</button>
+        <button class="filter" data-cat="WC-SIM" aria-pressed="false">WC-SIM · FlexSim Simulation (0)</button>
+        <button class="filter" data-cat="WC-AS" aria-pressed="false">WC-AS · AppSheet สร้างแอปโรงงาน (0)</button>
+        <button class="filter" data-cat="WC-DX" aria-pressed="false">WC-DX · Digital &amp; AI ในโรงงาน (0)</button>
+        <button class="filter" data-cat="WC-TR" aria-pressed="false">WC-TR · วิทยากรฝึกอบรม (0)</button>
+      </div>
+
+      <div class="art-grid" id="artGrid">
+        <a class="art-card" href="qc-7-tools.html" data-cat="WC-QC">
+          <span class="cat-tag">WC-QC · ควบคุมคุณภาพ</span>
+          <h3>QC 7 Tools ใช้จริงหน้างานได้แค่ไหน</h3>
+          <p>เครื่องมือคุณภาพ 7 อย่างที่เรียนกันมา ตัวไหนหยิบใช้ได้เลยวันแรก ตัวไหนต้องมีข้อมูลก่อน และเริ่มจากตัวไหนถึงจะเห็นผลเร็วที่สุด</p>
+          <span class="art-foot"><span>16 ธ.ค. 2569</span><span>อ่าน 6 นาที</span></span>
+        </a>
+        <a class="art-card" href="vrp-google-sheets.html" data-cat="WC-LG">
+          <span class="cat-tag">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+          <h3>จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม</h3>
+          <p>ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง</p>
+          <span class="art-foot"><span>14 ธ.ค. 2569</span><span>อ่าน 6 นาที</span></span>
+        </a>
+        <a class="art-card" href="oee-excel.html" data-cat="WC-XL">
+          <span class="cat-tag">WC-XL · Excel สำหรับงานโรงงาน</span>
+          <h3>คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง</h3>
+          <p>OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน</p>
+          <span class="art-foot"><span>10 ธ.ค. 2569</span><span>อ่าน 5 นาที</span></span>
+        </a>
+      </div>
+      <p class="empty" id="emptyMsg" hidden>ยังไม่มีบทความในหมวดนี้</p>
+    </div>
+  </section>
+</main>
+
+<script>
+var CAT_NAMES = {"WC-QC":"ควบคุมคุณภาพ","WC-PL":"วางแผนการผลิต","WC-LG":"โลจิสติกส์ & คลังสินค้า","WC-XL":"Excel สำหรับงานโรงงาน","WC-SIM":"FlexSim Simulation","WC-AS":"AppSheet สร้างแอปโรงงาน","WC-DX":"Digital & AI ในโรงงาน","WC-TR":"วิทยากรฝึกอบรม"};
+/* กรองตามหมวด — รองรับลิงก์ตรงแบบ articles/?cat=WC-QC และปุ่มย้อนกลับ */
+(function(){
+  var grid = document.getElementById('artGrid');
+  var empty = document.getElementById('emptyMsg');
+  var buttons = [].slice.call(document.querySelectorAll('.filter'));
+  var cards = [].slice.call(grid.querySelectorAll('.art-card'));
+
+  function apply(cat, push){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (cat === 'all' || c.getAttribute('data-cat') === cat);
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    if(shown === 0){
+      empty.textContent = 'ยังไม่มีบทความในหมวด ' + (CAT_NAMES[cat] || 'นี้') + ' — กำลังทยอยเขียนอยู่';
+    }
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    if(push){
+      var url = cat === 'all' ? location.pathname : location.pathname + '?cat=' + cat;
+      history.pushState({cat:cat}, '', url);
+    }
+  }
+  function fromUrl(){
+    var cat = new URLSearchParams(location.search).get('cat');
+    apply(cat && CAT_NAMES[cat] ? cat : 'all', false);
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-cat'), true); });
+  });
+  window.addEventListener('popstate', fromUrl);
+  fromUrl();
+})();
+</script>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:pakdeejai@gmail.com">pakdeejai@gmail.com</a></p>
+      <p><a href="mailto:talkwithie25@gmail.com">talkwithie25@gmail.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

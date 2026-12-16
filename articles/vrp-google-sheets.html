@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม | คุยกับไออี</title>
+<meta name="description" content="ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง">
+<link rel="canonical" href="https://j-pak37.github.io/Talk-with-IE/articles/vrp-google-sheets.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://j-pak37.github.io/Talk-with-IE/articles/vrp-google-sheets.html">
+<meta property="og:title" content="จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม | คุยกับไออี">
+<meta property="og:description" content="ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง">
+<meta property="og:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม | คุยกับไออี">
+<meta name="twitter:description" content="ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง">
+<meta name="twitter:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:section" content="โลจิสติกส์ &amp; คลังสินค้า">
+<meta property="article:tag" content="VRP">
+<meta property="article:tag" content="โลจิสติกส์">
+<meta property="article:tag" content="Google Sheets">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม",
+  "description": "ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "image": "https://j-pak37.github.io/Talk-with-IE/assets/og-image.png",
+  "articleSection": "โลจิสติกส์ & คลังสินค้า",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://j-pak37.github.io/Talk-with-IE/articles/vrp-google-sheets.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://j-pak37.github.io/Talk-with-IE/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://j-pak37.github.io/Talk-with-IE/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://j-pak37.github.io/Talk-with-IE/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-LG">โลจิสติกส์ &amp; คลังสินค้า</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-LG">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</a>
+        <h1>จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม</h1>
+        <p class="lead">ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง</p>
+        <div class="art-meta">
+          <time datetime="2026-12-14">14 ธ.ค. 2569</time>
+          <span>อ่าน 6 นาที</span>
+          <span>WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+        </div>
+      </div>
+
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/xPEoGn73m5w"
+                title="จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม" loading="lazy" allowfullscreen
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">ปัญหานี้มีชื่อของมัน</a></li>
+          <li><a href="#h-2">จัดด้วยมือแพงกว่าที่คิด</a></li>
+          <li><a href="#h-3">ทำไมถึงไม่ค่อยมีใครแก้</a></li>
+          <li><a href="#h-4">เครื่องมือที่แจกฟรี</a></li>
+          <li><a href="#h-5">เริ่มยังไงให้ไม่พัง</a></li>
+          <li><a href="#h-6">ข้อจำกัดที่ต้องรู้ก่อนใช้</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>ถ้าคุณมีรถส่งของ 2–3 คัน ลูกค้า 15–20 จุดต่อวัน แล้วยังจัดเส้นทางด้วยการ &quot;ดูแผนที่แล้วกะเอา&quot; อยู่ — บทความนี้เขียนให้คุณ</p>
+<h2 id="h-1">ปัญหานี้มีชื่อของมัน</h2>
+<p>ในวิชา IE เรียกว่า <strong>Vehicle Routing Problem (VRP)</strong> โจทย์คือ มีรถจำนวนหนึ่งออกจากคลังเดียวกัน ต้องวิ่งส่งลูกค้าหลายจุด แล้วกลับคลัง โดยหาเส้นทางที่ระยะทางรวมน้อยที่สุด ภายใต้ข้อจำกัดเช่นความจุรถหรือเวลาส่ง</p>
+<p>ที่มันยากไม่ใช่เพราะคิดไม่ออก แต่เพราะ<strong>จำนวนทางเลือกมันระเบิด</strong> ส่งของ 10 จุดด้วยรถคันเดียว มีลำดับที่เป็นไปได้ 362,880 แบบ พอเป็น 15 จุด ตัวเลขขึ้นไปเป็นแสนล้าน</p>
+<p>คนจัดด้วยมือจึงไม่ได้หา &quot;เส้นทางที่ดีที่สุด&quot; แต่หา &quot;เส้นทางที่พอรับได้&quot; ซึ่งปกติจะแพงกว่าของจริงประมาณ 10–25%</p>
+<h2 id="h-2">จัดด้วยมือแพงกว่าที่คิด</h2>
+<p>ลองคิดเป็นตัวเลขของโรงงานขนาดกลางสักแห่ง</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>รายการ</th>
+<th>ค่า</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ระยะทางรวมต่อวัน (จัดด้วยมือ)</td>
+<td>320 กม.</td>
+</tr>
+<tr>
+<td>ค่าน้ำมัน + ค่าสึกหรอ</td>
+<td>8 บาท/กม.</td>
+</tr>
+<tr>
+<td>ค่าใช้จ่ายต่อวัน</td>
+<td>2,560 บาท</td>
+</tr>
+<tr>
+<td>ถ้าลดระยะทางได้ 15%</td>
+<td>ประหยัด 384 บาท/วัน</td>
+</tr>
+<tr>
+<td>ต่อปี (ทำงาน 300 วัน)</td>
+<td><strong>ประหยัดราว 115,000 บาท</strong></td>
+</tr>
+</tbody></table></div>
+<p>ยังไม่รวมเวลาที่คนวางแผนต้องเสียไปทุกเช้า และค่าล่วงเวลาคนขับที่กลับเข้าคลังช้า</p>
+<h2 id="h-3">ทำไมถึงไม่ค่อยมีใครแก้</h2>
+<p>เหตุผลที่เจอบ่อยในโรงงาน SME มีอยู่สามข้อ</p>
+<ul>
+<li><strong>โปรแกรม TMS ราคาแพง</strong> ส่วนใหญ่คิดเป็นรายเดือนต่อคันรถ ซึ่งไม่คุ้มถ้ามีรถไม่กี่คัน</li>
+<li><strong>ต้องให้ IT ติดตั้ง</strong> พอต้องรอฝ่าย IT เรื่องก็เงียบไป</li>
+<li><strong>คนวางแผนไม่ถนัดโปรแกรม</strong> ถ้าเครื่องมือหน้าตาไม่เหมือน Excel เขาจะไม่ใช้</li>
+</ul>
+<p>ทางออกที่ตอบทั้งสามข้อพร้อมกันคือ ทำให้มันอยู่บน <strong>Google Sheets</strong> ที่ทุกคนเปิดเป็นอยู่แล้ว</p>
+<h2 id="h-4">เครื่องมือที่แจกฟรี</h2>
+<p>ผมทำ VRP Solver บน Google Sheets ไว้ ใช้ได้เลยไม่ต้องติดตั้งอะไร เปิดจากมือถือก็ได้</p>
+<p>วิธีใช้คร่าว ๆ คือ</p>
+<ol>
+<li>กด Copy ไฟล์ไปเป็นของตัวเอง</li>
+<li>ใส่ที่อยู่คลังและที่อยู่ลูกค้าลงในชีต</li>
+<li>ตั้งจำนวนรถและความจุต่อคัน</li>
+<li>กดสั่งคำนวณ แล้วรอผล</li>
+<li>เปิดเส้นทางที่ได้ใน Google Maps ส่งให้คนขับทางไลน์</li>
+</ol>
+<p>ผลที่ได้จะบอกว่ารถคันไหนวิ่งจุดไหนบ้าง ตามลำดับ พร้อมระยะทางรวมของแต่ละคัน</p>
+<blockquote>
+<p>ตัวนี้ใช้วิธีหาคำตอบแบบ heuristic ไม่ได้การันตีว่าดีที่สุดทางคณิตศาสตร์ แต่ในทางปฏิบัติมันดีกว่าการจัดด้วยมืออย่างเห็นได้ชัด และใช้เวลาไม่กี่วินาที</p>
+</blockquote>
+<p><a href="../tools/vrp-solver.html">เปิดหน้าเครื่องมือ VRP Solver</a></p>
+<h2 id="h-5">เริ่มยังไงให้ไม่พัง</h2>
+<p>อย่าเพิ่งเปลี่ยนทั้งระบบในวันเดียว ลองแบบนี้</p>
+<ol>
+<li>เลือกหนึ่งวันที่ของไม่เยอะมาก</li>
+<li>ให้คนวางแผนจัดเส้นทางด้วยมือตามปกติ แล้วจดระยะทางรวมไว้</li>
+<li>เอาข้อมูลชุดเดียวกันใส่เครื่องมือ แล้วเทียบตัวเลข</li>
+<li>ถ้าดีกว่าจริง ค่อยใช้จริงสัปดาห์ถัดไป</li>
+</ol>
+<p>การเทียบให้เห็นตัวเลขกับตา สำคัญกว่าการไปบอกว่า &quot;โปรแกรมมันเก่งกว่า&quot; เพราะคนวางแผนที่ทำมา 10 ปีจะไม่เชื่อจนกว่าจะเห็นเอง</p>
+<h2 id="h-6">ข้อจำกัดที่ต้องรู้ก่อนใช้</h2>
+<p>เครื่องมือนี้เหมาะกับงานส่งของที่ออกจากคลังเดียว จุดส่งไม่เกินประมาณ 25 จุดต่อรอบ และไม่มีเงื่อนไขเวลาส่งที่ซับซ้อนมาก</p>
+<p>ถ้างานคุณมีหลายคลัง มีกรอบเวลาส่งที่เข้มงวด หรือมีจุดส่งหลักร้อยจุดต่อวัน ควรมองหาระบบ TMS เต็มรูปแบบ หรือคุยกันเพื่อออกแบบเฉพาะงาน</p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:pakdeejai@gmail.com">pakdeejai@gmail.com</a></p>
+      <p><a href="mailto:talkwithie25@gmail.com">talkwithie25@gmail.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

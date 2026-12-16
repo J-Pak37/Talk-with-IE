@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง | คุยกับไออี</title>
+<meta name="description" content="OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน">
+<link rel="canonical" href="https://j-pak37.github.io/Talk-with-IE/articles/oee-excel.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://j-pak37.github.io/Talk-with-IE/articles/oee-excel.html">
+<meta property="og:title" content="คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง | คุยกับไออี">
+<meta property="og:description" content="OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน">
+<meta property="og:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง | คุยกับไออี">
+<meta name="twitter:description" content="OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน">
+<meta name="twitter:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:section" content="Excel สำหรับงานโรงงาน">
+<meta property="article:tag" content="OEE">
+<meta property="article:tag" content="Excel">
+<meta property="article:tag" content="การผลิต">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง",
+  "description": "OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "image": "https://j-pak37.github.io/Talk-with-IE/assets/og-image.png",
+  "articleSection": "Excel สำหรับงานโรงงาน",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://j-pak37.github.io/Talk-with-IE/articles/oee-excel.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://j-pak37.github.io/Talk-with-IE/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://j-pak37.github.io/Talk-with-IE/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://j-pak37.github.io/Talk-with-IE/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-XL">Excel สำหรับงานโรงงาน</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-XL">WC-XL · Excel สำหรับงานโรงงาน</a>
+        <h1>คำนวณ OEE ใน Excel ให้ตัวเลขไม่หลอกตัวเอง</h1>
+        <p class="lead">OEE คิดยังไง สูตรจริงเป็นแบบไหน และกับดักที่ทำให้หลายโรงงานได้ OEE 90% ทั้งที่ของส่งไม่ทัน</p>
+        <div class="art-meta">
+          <time datetime="2026-12-10">10 ธ.ค. 2569</time>
+          <span>อ่าน 5 นาที</span>
+          <span>WC-XL · Excel สำหรับงานโรงงาน</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">สูตรจริงมีแค่สามตัวคูณกัน</a></li>
+          <li><a href="#h-2">กับดักข้อที่หนึ่ง นิยามของ &amp;quot;เวลาที่วางแผนจะผลิต&amp;quot;</a></li>
+          <li><a href="#h-3">กับดักข้อที่สอง รอบเวลามาตรฐานที่ตั้งไว้หลวมเกิน</a></li>
+          <li><a href="#h-4">วางชีต Excel ยังไงให้ใช้ต่อได้</a></li>
+          <li><a href="#h-5">อย่าดู OEE ตัวเดียว</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>OEE (Overall Equipment Effectiveness) เป็นตัวเลขที่โรงงานชอบใช้วัดประสิทธิภาพเครื่องจักร แต่ก็เป็นตัวเลขที่<strong>ถูกทำให้สวยได้ง่ายที่สุด</strong>เหมือนกัน</p>
+<h2 id="h-1">สูตรจริงมีแค่สามตัวคูณกัน</h2>
+<pre><code>OEE = Availability × Performance × Quality
+</code></pre>
+<p>เขียนเป็นภาษาคนคือ</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>องค์ประกอบ</th>
+<th>คิดจาก</th>
+<th>ตอบคำถามว่า</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Availability</td>
+<td>เวลาเดินเครื่องจริง ÷ เวลาที่วางแผนจะผลิต</td>
+<td>เครื่องหยุดไปเท่าไหร่</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>(รอบเวลามาตรฐาน × จำนวนที่ผลิตได้) ÷ เวลาเดินเครื่องจริง</td>
+<td>เดินช้ากว่าที่ควรไหม</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>จำนวนของดี ÷ จำนวนที่ผลิตทั้งหมด</td>
+<td>ผลิตแล้วใช้ได้กี่ชิ้น</td>
+</tr>
+</tbody></table></div>
+<p>ตัวเลขอ้างอิงที่ใช้กันทั่วโลกคือ OEE ระดับ <strong>85% ถือว่าดีมาก</strong> ส่วนโรงงานทั่วไปมักอยู่ราว 60%</p>
+<p>ถ้าคำนวณออกมาแล้วได้ 95% ขึ้นไปตั้งแต่ครั้งแรก มีโอกาสสูงมากว่าคุณคิดผิด ไม่ใช่ว่าโรงงานเก่ง</p>
+<h2 id="h-2">กับดักข้อที่หนึ่ง นิยามของ &quot;เวลาที่วางแผนจะผลิต&quot;</h2>
+<p>นี่คือจุดที่ OEE ถูกทำให้สวยบ่อยที่สุด</p>
+<p>สมมติกะหนึ่ง 8 ชั่วโมง หักพัก 1 ชั่วโมง เครื่องเสีย 1 ชั่วโมง รอวัตถุดิบ 2 ชั่วโมง เดินเครื่องจริง 4 ชั่วโมง</p>
+<ul>
+<li>ถ้านับเวลาที่วางแผนผลิต = 7 ชั่วโมง จะได้ Availability = 4/7 = <strong>57%</strong></li>
+<li>ถ้าตัด &quot;รอวัตถุดิบ&quot; ออกโดยอ้างว่าไม่ใช่ความผิดเครื่อง เหลือ 5 ชั่วโมง จะได้ <strong>80%</strong></li>
+</ul>
+<p>ตัวเลขหลังสวยกว่ามาก แต่มันปิดบังปัญหาที่ใหญ่ที่สุดของวันนั้นไปเลย ซึ่งก็คือการรอวัตถุดิบ 2 ชั่วโมง</p>
+<blockquote>
+<p>หลักง่าย ๆ คือ ถ้าเวลานั้นคุณ<strong>ตั้งใจจะผลิต</strong> ให้นับรวมทั้งหมด ไม่ว่าสาเหตุที่หยุดจะเป็นของใคร OEE มีไว้เห็นปัญหา ไม่ได้มีไว้หาคนผิด</p>
+</blockquote>
+<h2 id="h-3">กับดักข้อที่สอง รอบเวลามาตรฐานที่ตั้งไว้หลวมเกิน</h2>
+<p>Performance คำนวณจากรอบเวลามาตรฐาน ถ้าตั้งมาตรฐานไว้หลวม ๆ เช่น ของจริงทำได้ 30 วินาทีต่อชิ้น แต่ตั้งมาตรฐานไว้ 45 วินาที ตัวเลข Performance จะพุ่งเกิน 100% ทันที</p>
+<p>เจอแบบนี้เมื่อไหร่ แปลว่าต้องกลับไปทบทวนมาตรฐาน ไม่ใช่ดีใจกับตัวเลข</p>
+<h2 id="h-4">วางชีต Excel ยังไงให้ใช้ต่อได้</h2>
+<p>โครงที่ใช้ได้จริงควรแยกเป็นสามชีต</p>
+<p><strong>ชีต 1 — บันทึกดิบ</strong> หนึ่งแถวต่อหนึ่งกะต่อหนึ่งเครื่อง เก็บเฉพาะตัวเลขที่วัดได้จริง อย่าใส่สูตรในชีตนี้</p>
+<pre><code>วันที่ | เครื่อง | กะ | เวลาวางแผนผลิต(นาที) | เวลาหยุด(นาที) | จำนวนผลิตได้ | ของเสีย
+</code></pre>
+<p><strong>ชีต 2 — มาตรฐาน</strong> เก็บรอบเวลามาตรฐานของแต่ละเครื่องแต่ละรุ่นสินค้า แยกออกมาเพื่อให้แก้ที่เดียว</p>
+<p><strong>ชีต 3 — คำนวณ</strong> ดึงจากสองชีตแรกด้วย <code>XLOOKUP</code> แล้วคำนวณ</p>
+<pre><code class="language-excel">เวลาเดินเครื่อง = [เวลาวางแผนผลิต] - [เวลาหยุด]
+Availability    = [เวลาเดินเครื่อง] / [เวลาวางแผนผลิต]
+Performance     = ([รอบเวลามาตรฐานนาที] * [จำนวนผลิตได้]) / [เวลาเดินเครื่อง]
+Quality         = ([จำนวนผลิตได้] - [ของเสีย]) / [จำนวนผลิตได้]
+OEE             = Availability * Performance * Quality
+</code></pre>
+<p>เหตุผลที่ต้องแยกชีตบันทึกดิบออกมา เพราะวันหนึ่งคุณจะอยากเปลี่ยนวิธีคำนวณ ถ้าข้อมูลดิบกับสูตรปนกันอยู่ คุณจะแก้ย้อนหลังไม่ได้เลย</p>
+<h2 id="h-5">อย่าดู OEE ตัวเดียว</h2>
+<p>ตัวเลข OEE 65% ไม่ได้บอกอะไรเลยถ้าไม่รู้ว่ามันมาจากไหน</p>
+<ul>
+<li>A 95% × P 95% × Q 72% → ปัญหาคือ<strong>ของเสีย</strong> ไปคุยกับ QC</li>
+<li>A 70% × P 95% × Q 98% → ปัญหาคือ<strong>เครื่องหยุด</strong> ไปดูซ่อมบำรุงกับการรอของ</li>
+<li>A 95% × P 70% × Q 98% → ปัญหาคือ<strong>เดินช้า</strong> ไปดูการตั้งเครื่องหรือมาตรฐาน</li>
+</ul>
+<p>ทั้งสามเคสได้ OEE ประมาณ 65% เท่ากัน แต่ต้องแก้คนละทางหมด ฉะนั้นรายงานทุกครั้งให้โชว์ทั้งสามตัวเสมอ อย่าสรุปเหลือตัวเดียว</p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:pakdeejai@gmail.com">pakdeejai@gmail.com</a></p>
+      <p><a href="mailto:talkwithie25@gmail.com">talkwithie25@gmail.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

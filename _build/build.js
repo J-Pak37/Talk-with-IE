@@ -1,0 +1,518 @@
+/* ============================================================
+   build.js — สร้างหน้าบทความจากไฟล์ Markdown
+   วิธีใช้:  node _build/build.js
+   อ่าน :  _content/articles/<slug>.md
+   เขียน:  articles/<slug>.html, articles/index.html,
+           sitemap.xml, และบล็อก "บทความล่าสุด" ใน index.html
+   ============================================================ */
+
+const fs = require('fs');
+const path = require('path');
+const marked = require('./marked.min.js');
+
+const ROOT = path.join(__dirname, '..');
+const SRC_DIR = path.join(ROOT, '_content', 'articles');
+const OUT_DIR = path.join(ROOT, 'articles');
+
+const SITE = {
+  base: 'https://j-pak37.github.io/Talk-with-IE/',
+  name: 'คุยกับไออี',
+  ga: 'G-2RVZV0NLMB',
+  youtube: 'https://www.youtube.com/@_talkwithie.5264',
+  facebook: 'https://web.facebook.com/talkwithIE',
+  ogImage: 'assets/og-image.png'
+};
+
+/* หมวดต้องตรงกับการ์ด "หัวข้อความรู้" บนหน้าแรก */
+const CATS = {
+  'WC-QC':  'ควบคุมคุณภาพ',
+  'WC-PL':  'วางแผนการผลิต',
+  'WC-LG':  'โลจิสติกส์ & คลังสินค้า',
+  'WC-XL':  'Excel สำหรับงานโรงงาน',
+  'WC-SIM': 'FlexSim Simulation',
+  'WC-AS':  'AppSheet สร้างแอปโรงงาน',
+  'WC-DX':  'Digital & AI ในโรงงาน',
+  'WC-TR':  'วิทยากรฝึกอบรม'
+};
+
+const TH_MONTH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.',
+                  'ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+/* ---------------------------------------------------------- ตัวช่วย */
+
+const esc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+function thaiDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${TH_MONTH[m - 1]} ${y + 543}`;
+}
+
+/** ภาษาไทยไม่เว้นวรรคระหว่างคำ จึงนับจากจำนวนตัวอักษรแทนจำนวนคำ */
+function readingTime(md) {
+  const text = md.replace(/```[\s\S]*?```/g, '').replace(/[#*_>\-|\[\]()]/g, '');
+  return Math.max(1, Math.round(text.replace(/\s/g, '').length / 400));
+}
+
+/** front matter แบบย่อ รองรับ string, number, bool และ list [a, b] */
+function parseFrontMatter(raw, file) {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${file}: ไม่พบ front matter (บล็อก --- ... --- ที่หัวไฟล์)`);
+  const meta = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
+    if (!kv) throw new Error(`${file}: อ่านบรรทัดนี้ใน front matter ไม่ออก -> ${line}`);
+    let v = kv[2].trim().replace(/^["'](.*)["']$/, '$1');
+    if (/^\[.*\]$/.test(v)) {
+      v = v.slice(1, -1).split(',').map(x => x.trim().replace(/^["'](.*)["']$/, '$1')).filter(Boolean);
+    } else if (v === 'true' || v === 'false') {
+      v = v === 'true';
+    }
+    meta[kv[1]] = v;
+  }
+  return { meta, body: m[2] };
+}
+
+/** รูปและลิงก์ที่เขียนว่า assets/... ให้ชี้ออกจากโฟลเดอร์ articles/ ได้ถูก */
+const fixPaths = html => html.replace(/(src|href)="(assets\/)/g, '$1="../$2');
+
+/** ใส่ id ให้ h2 เพื่อทำสารบัญ และห่อตารางให้เลื่อนแนวนอนได้บนมือถือ */
+function postProcess(html) {
+  const heads = [];
+  html = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_, attr, inner) => {
+    const id = 'h-' + (heads.length + 1);
+    heads.push({ id, text: inner.replace(/<[^>]+>/g, '').trim() });
+    return `<h2 id="${id}"${attr}>${inner}</h2>`;
+  });
+  html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-scroll">${t}</div>`);
+  return { html, heads };
+}
+
+/* ---------------------------------------------------------- ชิ้นส่วนหน้า */
+
+function head({ title, desc, url, prefix, css, extraMeta }) {
+  return `<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(url)}">
+<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${prefix}assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${prefix}assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE.base}${SITE.ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE.base}${SITE.ogImage}">
+${extraMeta || ''}
+<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${SITE.ga}');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${prefix}assets/site.css">
+<link rel="stylesheet" href="${prefix}assets/article.css">${css || ''}
+</head>
+<body>
+`;
+}
+
+function siteHeader(prefix) {
+  return `
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="${prefix}index.html">
+      <span class="logo-mark">IE</span> ${SITE.name}
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="${prefix}articles/index.html">บทความ</a></li>
+      <li><a href="${prefix}index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="${prefix}index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="${prefix}index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+`;
+}
+
+function siteFooter(prefix) {
+  return `
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">${SITE.name}</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="${SITE.youtube}" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook — ${SITE.name}</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:pakdeejai@gmail.com">pakdeejai@gmail.com</a></p>
+      <p><a href="mailto:talkwithie25@gmail.com">talkwithie25@gmail.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+function articleCard(a, prefix) {
+  return `        <a class="art-card" href="${prefix}${a.slug}.html" data-cat="${a.category}">
+          <span class="cat-tag">${a.category} · ${esc(CATS[a.category])}</span>
+          <h3>${esc(a.title)}</h3>
+          <p>${esc(a.description)}</p>
+          <span class="art-foot"><span>${thaiDate(a.date)}</span><span>อ่าน ${a.minutes} นาที</span></span>
+        </a>`;
+}
+
+/* ---------------------------------------------------------- หน้าบทความ */
+
+function articlePage(a, related) {
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.updated || a.date,
+    image: SITE.base + SITE.ogImage,
+    articleSection: CATS[a.category],
+    inLanguage: 'th-TH',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': a.url },
+    author:    { '@type': 'Organization', name: SITE.name, url: SITE.base },
+    publisher: {
+      '@type': 'Organization', name: SITE.name, url: SITE.base,
+      logo: { '@type': 'ImageObject', url: SITE.base + 'assets/icon-512.png' }
+    }
+  };
+
+  const toc = a.heads.length >= 3 ? `
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+${a.heads.map(h => `          <li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('\n')}
+        </ol>
+      </nav>
+` : '';
+
+  const video = a.youtube ? `
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/${esc(a.youtube)}"
+                title="${esc(a.title)}" loading="lazy" allowfullscreen
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+` : '';
+
+  const rel = related.length ? `
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 style="font-size:1.3rem">บทความที่เกี่ยวข้อง</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${a.category}</span>
+      </div>
+      <div class="art-grid">
+${related.map(r => articleCard(r, '')).join('\n')}
+      </div>
+    </div>
+  </section>
+` : '';
+
+  return head({
+    title: `${a.title} | ${SITE.name}`,
+    desc: a.description,
+    url: a.url,
+    prefix: '../',
+    extraMeta: `<meta property="og:type" content="article">
+<meta property="article:published_time" content="${a.date}">
+<meta property="article:section" content="${esc(CATS[a.category])}">
+${(a.tags || []).map(t => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}
+
+<script type="application/ld+json">
+${JSON.stringify(jsonld, null, 2)}
+</script>
+`
+  }) + siteHeader('../') + `
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=${a.category}">${esc(CATS[a.category])}</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=${a.category}">${a.category} · ${esc(CATS[a.category])}</a>
+        <h1>${esc(a.title)}</h1>
+        <p class="lead">${esc(a.description)}</p>
+        <div class="art-meta">
+          <time datetime="${a.date}">${thaiDate(a.date)}</time>
+          <span>อ่าน ${a.minutes} นาที</span>
+          <span>${a.category} · ${esc(CATS[a.category])}</span>
+        </div>
+      </div>
+${video}${toc}
+      <div class="prose">
+${a.html}
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง ${SITE.name} ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="${SITE.youtube}" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+${rel}</main>
+` + siteFooter('../');
+}
+
+/* ---------------------------------------------------------- หน้ารวมบทความ */
+
+function indexPage(articles) {
+  const count = c => articles.filter(a => a.category === c).length;
+  const filters = [`<button class="filter" data-cat="all" aria-pressed="true">ทั้งหมด (${articles.length})</button>`]
+    .concat(Object.keys(CATS).map(c =>
+      `<button class="filter" data-cat="${c}" aria-pressed="false">${c} · ${esc(CATS[c])} (${count(c)})</button>`));
+
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'บทความ — ' + SITE.name,
+    url: SITE.base + 'articles/',
+    inLanguage: 'th-TH',
+    hasPart: articles.map(a => ({
+      '@type': 'Article', headline: a.title, url: a.url, datePublished: a.date
+    }))
+  };
+
+  return head({
+    title: `บทความ — ความรู้ไออีภาษาคนโรงงาน | ${SITE.name}`,
+    desc: 'รวมบทความความรู้วิศวกรรมอุตสาหการ QC วางแผนการผลิต โลจิสติกส์ Excel และ AppSheet อธิบายแบบใช้ได้จริงหน้างาน',
+    url: SITE.base + 'articles/',
+    prefix: '../',
+    extraMeta: `<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+${JSON.stringify(jsonld, null, 2)}
+</script>
+`
+  }) + siteHeader('../') + `
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>บทความ</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${articles.length} เรื่อง</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="กรองตามหมวด">
+        ${filters.join('\n        ')}
+      </div>
+
+      <div class="art-grid" id="artGrid">
+${articles.map(a => articleCard(a, '')).join('\n')}
+      </div>
+      <p class="empty" id="emptyMsg" hidden>ยังไม่มีบทความในหมวดนี้</p>
+    </div>
+  </section>
+</main>
+
+<script>
+var CAT_NAMES = ${JSON.stringify(CATS)};
+/* กรองตามหมวด — รองรับลิงก์ตรงแบบ articles/?cat=WC-QC และปุ่มย้อนกลับ */
+(function(){
+  var grid = document.getElementById('artGrid');
+  var empty = document.getElementById('emptyMsg');
+  var buttons = [].slice.call(document.querySelectorAll('.filter'));
+  var cards = [].slice.call(grid.querySelectorAll('.art-card'));
+
+  function apply(cat, push){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (cat === 'all' || c.getAttribute('data-cat') === cat);
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    if(shown === 0){
+      empty.textContent = 'ยังไม่มีบทความในหมวด ' + (CAT_NAMES[cat] || 'นี้') + ' — กำลังทยอยเขียนอยู่';
+    }
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    if(push){
+      var url = cat === 'all' ? location.pathname : location.pathname + '?cat=' + cat;
+      history.pushState({cat:cat}, '', url);
+    }
+  }
+  function fromUrl(){
+    var cat = new URLSearchParams(location.search).get('cat');
+    apply(cat && CAT_NAMES[cat] ? cat : 'all', false);
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-cat'), true); });
+  });
+  window.addEventListener('popstate', fromUrl);
+  fromUrl();
+})();
+</script>
+` + siteFooter('../');
+}
+
+/* ---------------------------------------------------------- เขียนไฟล์อื่น */
+
+function writeSitemap(articles) {
+  const urls = [
+    { loc: SITE.base, freq: 'weekly', pri: '1.0' },
+    { loc: SITE.base + 'articles/', freq: 'weekly', pri: '0.9' },
+    { loc: SITE.base + 'tools/vrp-solver.html', freq: 'monthly', pri: '0.8' },
+    { loc: SITE.base + 'tools/cargo-loader.html', freq: 'monthly', pri: '0.8' }
+  ].concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${u.loc}</loc>${u.mod ? `\n    <lastmod>${u.mod}</lastmod>` : ''}
+    <changefreq>${u.freq}</changefreq>
+    <priority>${u.pri}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
+}
+
+/** แทนบล็อกระหว่าง <!-- ARTICLES:START --> กับ <!-- ARTICLES:END --> ใน index.html */
+function injectHome(articles) {
+  const file = path.join(ROOT, 'index.html');
+  let s = fs.readFileSync(file, 'utf8');
+  const START = '<!-- ARTICLES:START -->', END = '<!-- ARTICLES:END -->';
+  const i = s.indexOf(START), j = s.indexOf(END);
+  if (i < 0 || j < 0) {
+    console.warn('  ! ข้าม index.html — ไม่พบ ' + START + ' / ' + END);
+    return;
+  }
+  const latest = articles.slice(0, 3);
+  const block = latest.length
+    ? `\n      <div class="art-grid">\n${latest.map(a => articleCard(a, 'articles/')).join('\n')}\n      </div>\n`
+    : '\n      <p class="empty">กำลังเตรียมบทความ เร็วๆ นี้</p>\n';
+  s = s.slice(0, i + START.length) + block + '      ' + s.slice(j);
+  fs.writeFileSync(file, s, 'utf8');
+}
+
+/* ---------------------------------------------------------- main */
+
+function main() {
+  if (!fs.existsSync(SRC_DIR)) {
+    console.error('ไม่พบโฟลเดอร์ ' + SRC_DIR);
+    process.exit(1);
+  }
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  const files = fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.md')).sort();
+  const articles = [];
+  let skipped = 0;
+
+  for (const f of files) {
+    const raw = fs.readFileSync(path.join(SRC_DIR, f), 'utf8');
+    const { meta, body } = parseFrontMatter(raw, f);
+
+    if (meta.draft) { skipped++; console.log(`  - ข้าม (draft) ${f}`); continue; }
+
+    for (const need of ['title', 'description', 'date', 'category']) {
+      if (!meta[need]) throw new Error(`${f}: front matter ขาด "${need}"`);
+    }
+    if (!CATS[meta.category]) {
+      throw new Error(`${f}: category "${meta.category}" ไม่มีอยู่จริง — ใช้ได้: ${Object.keys(CATS).join(', ')}`);
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) {
+      throw new Error(`${f}: date ต้องเป็นรูปแบบ YYYY-MM-DD (ได้ "${meta.date}")`);
+    }
+
+    const slug = f.replace(/\.md$/, '');
+    const { html, heads } = postProcess(fixPaths(marked.parse(body)));
+
+    articles.push(Object.assign({}, meta, {
+      slug, html, heads,
+      minutes: readingTime(body),
+      url: SITE.base + 'articles/' + slug + '.html'
+    }));
+  }
+
+  /* ใหม่สุดขึ้นก่อน */
+  articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+  for (const a of articles) {
+    const related = articles.filter(r => r.category === a.category && r.slug !== a.slug).slice(0, 3);
+    fs.writeFileSync(path.join(OUT_DIR, a.slug + '.html'), articlePage(a, related), 'utf8');
+    console.log(`  + articles/${a.slug}.html  (${a.category}, อ่าน ${a.minutes} นาที)`);
+  }
+
+  fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexPage(articles), 'utf8');
+  writeSitemap(articles);
+  injectHome(articles);
+
+  console.log(`\nเสร็จ: ${articles.length} บทความ${skipped ? ` (ข้าม draft ${skipped})` : ''}`);
+  console.log('อัปเดตแล้ว: articles/index.html, sitemap.xml, index.html');
+}
+
+try {
+  main();
+} catch (e) {
+  console.error('\nBUILD ล้มเหลว: ' + e.message + '\n');
+  process.exit(1);
+}

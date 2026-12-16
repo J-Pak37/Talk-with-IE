@@ -1,0 +1,109 @@
+/* ============================================================
+   site.css — สไตล์ที่ทุกหน้าในเว็บ คุยกับไออี ใช้ร่วมกัน
+   แก้ที่นี่ที่เดียว ทุกหน้าเปลี่ยนตาม
+   ส่วนที่เป็นของเฉพาะหน้า ให้อยู่ใน <style> ของหน้านั้น
+   ============================================================ */
+
+:root{
+  --paper:#F6F7F3;
+  --grid:#DDE6EC;
+  --ink:#1B2A38;
+  --steel:#41586C;
+  --blueprint:#1F5FA8;
+  --safety:#F5B301;
+  --andon:#2E9E6B;
+  --card:#FFFFFF;
+  --tag-hole:#F6F7F3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sarabun',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:28px 28px;
+  line-height:1.7;
+}
+h1,h2,h3,.display{font-family:'Chakra Petch',sans-serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,247,243,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--ink);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Chakra Petch';font-weight:700;font-size:1.15rem}
+.logo-mark{
+  width:34px;height:34px;background:var(--ink);color:var(--safety);
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;
+  clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+}
+.nav-links{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.95rem}
+.nav-links a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{border-color:var(--safety)}
+
+/* ปุ่มเมนูมือถือ */
+.nav-toggle{
+  display:none;width:40px;height:40px;padding:0;border:0;cursor:pointer;
+  background:var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--safety);margin:4px auto;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:720px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    flex-direction:column;gap:0;
+    background:var(--paper);border-bottom:2px solid var(--ink);
+    padding:4px 24px 14px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:13px 0;border-bottom:1px solid var(--grid)}
+  .nav-links li:last-child a{border-bottom:0}
+}
+
+/* ---------- ปุ่ม ---------- */
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  font-family:'Chakra Petch';font-weight:600;font-size:1rem;
+  padding:13px 26px;text-decoration:none;display:inline-block;
+  border:2px solid var(--ink);transition:transform .15s, box-shadow .15s;
+}
+.btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn-yt{background:var(--safety);color:var(--ink)}
+.btn-fb{background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .flow{animation:none}
+  .eyebrow .dot{animation:none}
+  .btn:hover{transform:none;box-shadow:none}
+}
+
+/* ---------- sections ---------- */
+section{padding:64px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700}
+.sec-head .mono{font-size:.8rem;color:var(--steel)}
+.sec-rule{flex:1;height:2px;background:var(--ink);min-width:60px}
+
+/* ---------- footer ---------- */
+footer{border-top:2px solid var(--ink);background:var(--ink);color:#C8D3DC;padding:44px 0;margin-top:40px}
+.f-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+@media(max-width:760px){.f-grid{grid-template-columns:1fr}}
+footer .f-logo{font-family:'Chakra Petch';font-weight:700;color:#fff;font-size:1.15rem}
+.f-desc{font-size:.9rem;margin-top:10px}
+.f-head{font-family:'Chakra Petch';font-weight:600;color:#fff;margin-bottom:10px;font-size:.95rem}
+footer p{margin-bottom:6px;font-size:.92rem}
+footer a{color:var(--safety);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .mono{font-size:.75rem}
