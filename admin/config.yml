@@ -35,6 +35,106 @@ editor:
   preview: false
 
 collections:
+  # ---------- โครงหน้าแรก: ลากสลับลำดับ ซ่อน หรือเพิ่มส่วนใหม่ ----------
+  - name: home
+    label: หน้าแรก
+    files:
+      - name: layout
+        label: จัดวางหน้าแรก
+        file: _content/home.yml
+        description: >-
+          ลากสลับลำดับได้ ลำดับในรายการนี้คือลำดับบนหน้าเว็บ
+          ปิดสวิตช์เพื่อซ่อนส่วนนั้นโดยไม่ต้องลบ
+          กด Add เพื่อเพิ่มส่วนที่เขียนเองใหม่
+        fields:
+          - label: ส่วนต่าง ๆ บนหน้าแรก
+            name: sections
+            widget: list
+            label_singular: ส่วน
+            summary: '{{fields.type}}  {{fields.title}}'
+            types:
+              - label: หัวเว็บ
+                name: hero
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+
+              - label: เครื่องมือแจกฟรี
+                name: tools
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+                  - { label: เปลี่ยนหัวข้อ, name: title, widget: string, required: false }
+
+              - label: บทความล่าสุด
+                name: articles
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+                  - { label: เปลี่ยนหัวข้อ, name: title, widget: string, required: false }
+                  - label: แสดงกี่บทความ
+                    name: count
+                    widget: number
+                    value_type: int
+                    min: 1
+                    max: 9
+                    default: 3
+
+              - label: หัวข้อความรู้
+                name: topics
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+                  - { label: เปลี่ยนหัวข้อ, name: title, widget: string, required: false }
+
+              - label: เกี่ยวกับช่อง
+                name: about
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+                  - { label: เปลี่ยนหัวข้อ, name: title, widget: string, required: false }
+
+              - label: ส่วนที่เขียนเอง
+                name: custom
+                widget: object
+                fields:
+                  - { label: แสดงส่วนนี้, name: enabled, widget: boolean, default: true }
+                  - label: หัวข้อ
+                    name: title
+                    widget: string
+                  - label: ชื่อย่อสำหรับลิงก์
+                    name: id
+                    widget: string
+                    required: false
+                    hint: ภาษาอังกฤษตัวเล็ก เช่น courses จะลิงก์มาได้ด้วย /#courses
+                    pattern: ['^$|^[a-z0-9]+(-[a-z0-9]+)*$', 'ใช้ได้เฉพาะ a-z 0-9 และขีดกลาง']
+                  - label: ป้ายมุมขวา
+                    name: label
+                    widget: string
+                    required: false
+                    hint: ตัวอักษรสั้น ๆ มุมขวาของหัวข้อ เช่น TRAINING
+                  - label: เนื้อหา
+                    name: body
+                    widget: richtext
+                    format: markdown
+                    required: false
+                    editor_components: [code-block, image, table]
+                  - label: การ์ด
+                    name: cards
+                    widget: list
+                    required: false
+                    label_singular: การ์ด
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { label: หัวข้อการ์ด, name: title, widget: string }
+                      - { label: คำอธิบาย, name: text, widget: text, required: false }
+                      - { label: ป้ายบนการ์ด, name: label, widget: string, required: false }
+                      - label: ลิงก์เมื่อกด
+                        name: link
+                        widget: string
+                        required: false
+                        hint: 'เขียนจากหน้าแรก เช่น articles/index.html หรือ #contact'
+
   - name: articles
     label: บทความ
     label_singular: บทความ

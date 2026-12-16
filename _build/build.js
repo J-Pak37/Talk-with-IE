@@ -98,6 +98,20 @@ function parseFrontMatter(raw, file) {
  */
 const fixPaths = html => html.replace(/(src|href)="\/?(assets\/)/g, '$1="../$2');
 
+/**
+ * หน้าแรกอยู่ที่ root ไม่ต้องเติม ../ แค่ตัดทับนำหน้าออกให้เป็น assets/...
+ * ถ้าเผลอใช้ fixPaths กับหน้าแรก รูปจะชี้ออกนอก root แล้วแตกทั้งหมด
+ */
+const fixPathsHome = html => html.replace(/(src|href)="\/(assets\/)/g, '$1="$2');
+
+/** รูปโหลดเมื่อเลื่อนถึง ช่วยให้หน้าเปิดเร็วบนมือถือ */
+const lazyImages = html =>
+  html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
+
+/** ห่อตารางให้เลื่อนแนวนอนได้บนมือถือแทนที่จะถูกบีบจนอ่านไม่ออก */
+const scrollTables = html =>
+  html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-scroll">${t}</div>`);
+
 /** ใส่ id ให้ h2 เพื่อทำสารบัญ และห่อตารางให้เลื่อนแนวนอนได้บนมือถือ */
 function postProcess(html) {
   const heads = [];
@@ -106,9 +120,7 @@ function postProcess(html) {
     heads.push({ id, text: inner.replace(/<[^>]+>/g, '').trim() });
     return `<h2 id="${id}"${attr}>${inner}</h2>`;
   });
-  html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-scroll">${t}</div>`);
-  /* รูปโหลดเมื่อเลื่อนถึง ช่วยให้หน้าเปิดเร็วบนมือถือ */
-  html = html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
+  html = lazyImages(scrollTables(html));
   return { html, heads };
 }
 
@@ -488,22 +500,113 @@ ${urls.map(u => `  <url>
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
 }
 
-/** แทนบล็อกระหว่าง <!-- ARTICLES:START --> กับ <!-- ARTICLES:END --> ใน index.html */
-function injectHome(articles) {
-  const file = path.join(ROOT, 'index.html');
-  let s = fs.readFileSync(file, 'utf8');
-  const START = '<!-- ARTICLES:START -->', END = '<!-- ARTICLES:END -->';
-  const i = s.indexOf(START), j = s.indexOf(END);
-  if (i < 0 || j < 0) {
-    console.warn('  ! ข้าม index.html — ไม่พบ ' + START + ' / ' + END);
-    return;
+/* ---------------------------------------------------------- หน้าแรก */
+
+const PARTIALS = path.join(__dirname, 'partials');
+
+const readPartial = name =>
+  fs.readFileSync(path.join(PARTIALS, name + '.html'), 'utf8');
+
+/** เปลี่ยนข้อความใน <h2> ตัวแรกของส่วนนั้น ถ้าผู้ใช้ตั้งหัวข้อเอง */
+function setHeading(html, title) {
+  if (!title) return html;
+  return html.replace(/(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, (m, a, _b, c) => a + esc(title) + c);
+}
+
+/** ส่วนที่ผู้ใช้สร้างเอง: หัวข้อ + ป้ายโมโน + เนื้อหา + การ์ด */
+function customSection(sec, idx) {
+  const id = sec.id || ('section-' + (idx + 1));
+  const label = sec.label ? `<span class="mono">${esc(sec.label)}</span>`
+                          : '<span class="mono"></span>';
+  const body = sec.body
+    ? `      <div class="prose">\n${lazyImages(scrollTables(fixPathsHome(marked.parse(sec.body))))}      </div>\n`
+    : '';
+
+  const cards = (sec.cards || []).length ? `      <div class="art-grid">
+${sec.cards.map(c => {
+    const inner = `          ${c.label ? `<span class="cat-tag">${esc(c.label)}</span>` : ''}
+          <h3>${esc(c.title)}</h3>
+          <p>${esc(c.text || '')}</p>`;
+    return c.link
+      ? `        <a class="art-card" href="${esc(c.link)}">\n${inner}\n        </a>`
+      : `        <div class="art-card" style="cursor:default">\n${inner}\n        </div>`;
+  }).join('\n')}
+      </div>
+` : '';
+
+  return `
+  <!-- CUSTOM: ${esc(sec.title || id)} -->
+  <section id="${esc(id)}">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>${esc(sec.title || '')}</h2>
+        <span class="sec-rule"></span>
+        ${label}
+      </div>
+${body}${cards}    </div>
+  </section>
+
+`;
+}
+
+/** ประกอบ index.html จาก _content/home.yml */
+function buildHome(articles) {
+  const cfgPath = path.join(ROOT, '_content', 'home.yml');
+  if (!fs.existsSync(cfgPath)) {
+    console.warn('  ! ไม่พบ _content/home.yml ข้ามการสร้างหน้าแรก');
+    return null;
   }
-  const latest = articles.slice(0, 3);
-  const block = latest.length
-    ? `\n      <div class="art-grid">\n${latest.map(a => articleCard(a, 'articles/')).join('\n')}\n      </div>\n`
-    : '\n      <p class="empty">กำลังเตรียมบทความ เร็วๆ นี้</p>\n';
-  s = s.slice(0, i + START.length) + block + '      ' + s.slice(j);
-  fs.writeFileSync(file, s, 'utf8');
+
+  let cfg;
+  try {
+    cfg = yaml.load(fs.readFileSync(cfgPath, 'utf8')) || {};
+  } catch (e) {
+    throw new Error('_content/home.yml ไม่ใช่ YAML ที่ถูกต้อง -> ' + e.message);
+  }
+
+  const sections = Array.isArray(cfg.sections) ? cfg.sections : [];
+  if (!sections.length) throw new Error('_content/home.yml: ไม่มี sections เลย');
+
+  const KNOWN = ['hero', 'tools', 'articles', 'topics', 'about', 'custom'];
+  const used = [];
+
+  const out = sections.map((sec, idx) => {
+    if (!sec || !sec.type) throw new Error('_content/home.yml: มีรายการที่ไม่ได้ระบุ type');
+    if (!KNOWN.includes(sec.type)) {
+      throw new Error(`_content/home.yml: ไม่รู้จักชนิด "${sec.type}" — ใช้ได้: ${KNOWN.join(', ')}`);
+    }
+    if (sec.enabled === false) return '';
+
+    if (sec.type === 'custom') return customSection(sec, idx);
+
+    if (used.includes(sec.type)) {
+      throw new Error(`_content/home.yml: ส่วน "${sec.type}" ซ้ำกัน ใส่ได้ครั้งเดียว`);
+    }
+    used.push(sec.type);
+
+    let html = setHeading(readPartial(sec.type), sec.title);
+
+    if (sec.type === 'articles') {
+      const n = Number.isInteger(sec.count) ? Math.max(1, Math.min(9, sec.count)) : 3;
+      const latest = articles.slice(0, n);
+      const block = latest.length
+        ? `\n      <div class="art-grid">\n${latest.map(a => articleCard(a, 'articles/')).join('\n')}\n      </div>\n      `
+        : '\n      <p class="empty">กำลังเตรียมบทความ เร็วๆ นี้</p>\n      ';
+      const START = '<!-- ARTICLES:START -->', END = '<!-- ARTICLES:END -->';
+      const i = html.indexOf(START), j = html.indexOf(END);
+      if (i < 0 || j < 0) throw new Error('partials/articles.html ไม่มีหมุด ARTICLES:START/END');
+      html = html.slice(0, i + START.length) + block + html.slice(j);
+    }
+    return html;
+  }).join('');
+
+  const page = readPartial('_head') + out + readPartial('_tail');
+  fs.writeFileSync(path.join(ROOT, 'index.html'), page, 'utf8');
+
+  const shown = sections.filter(x => x.enabled !== false);
+  console.log('  + index.html  (' + shown.map(x => x.type === 'custom'
+    ? 'custom:' + (x.title || '-') : x.type).join(' > ') + ')');
+  return shown.length;
 }
 
 /* ---------------------------------------------------------- main */
@@ -558,7 +661,7 @@ function main() {
 
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexPage(articles), 'utf8');
   writeSitemap(articles);
-  injectHome(articles);
+  buildHome(articles);
 
   if (imageWarnings.length) {
     console.log('\nเรื่องที่ควรแก้เกี่ยวกับรูป');

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน</title>
+<meta name="description" content="ช่องความรู้ IE สำหรับคนโรงงานและ SME ไทย — QC, วางแผนการผลิต, โลจิสติกส์ พร้อมเครื่องมือฟรีบน Google Sheets">
+
+<link rel="canonical" href="https://talkwithie.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://talkwithie.com/">
+<meta property="og:title" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+<meta property="og:description" content="QC · วางแผนการผลิต · โลจิสติกส์ · Excel · AppSheet — ย่อยเรื่องยากให้ใช้ได้จริงหน้างาน พร้อมเครื่องมือฟรีสำหรับคนโรงงานและ SME ไทย">
+<meta property="og:image" content="https://talkwithie.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+<meta name="twitter:description" content="QC · วางแผนการผลิต · โลจิสติกส์ · Excel · AppSheet — ย่อยเรื่องยากให้ใช้ได้จริงหน้างาน พร้อมเครื่องมือฟรีสำหรับคนโรงงานและ SME ไทย">
+<meta name="twitter:image" content="https://talkwithie.com/assets/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://talkwithie.com/#website",
+      "url": "https://talkwithie.com/",
+      "name": "คุยกับไออี",
+      "inLanguage": "th-TH",
+      "publisher": { "@id": "https://talkwithie.com/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://talkwithie.com/#org",
+      "name": "คุยกับไออี",
+      "alternateName": "Talk with IE",
+      "url": "https://talkwithie.com/",
+      "logo": "https://talkwithie.com/assets/icon-512.png",
+      "image": "https://talkwithie.com/assets/og-image.png",
+      "description": "ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน พร้อมเครื่องมือฟรีสำหรับโรงงานและ SME ไทย",
+      "email": "contact@talkwithie.com",
+      "telephone": "+66955879655",
+      "areaServed": "TH",
+      "sameAs": [
+        "https://www.youtube.com/@_talkwithie.5264",
+        "https://web.facebook.com/talkwithIE"
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/article.css">
+<style>
+/* เฉพาะหน้าแรก — ส่วนที่ใช้ร่วมกันอยู่ใน assets/site.css */
+/* ---------- hero ---------- */
+.hero{padding:96px 0 110px;position:relative;overflow:hidden}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'IBM Plex Mono';font-size:.78rem;letter-spacing:.08em;
+  background:var(--ink);color:#fff;padding:5px 14px;margin-bottom:20px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--andon);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.hero h1 .hl{color:var(--blueprint)}
+.hero p.lead{max-width:560px;font-size:1.12rem;margin:20px 0 30px;color:var(--steel)}
+
+/* shop floor layout — พื้นหลังจางๆ ของ hero */
+.hero-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+.hero-bg svg{
+  position:absolute;right:-60px;top:50%;transform:translateY(-50%);
+  width:min(78%,900px);height:auto;opacity:.34;
+}
+.hero .wrap{position:relative;z-index:1}
+.wall{fill:none;stroke:var(--steel);stroke-width:2.5}
+.zone-line{stroke:var(--steel);stroke-width:1;stroke-dasharray:6 6;opacity:.6}
+.mc{fill:none;stroke:var(--steel);stroke-width:1.8}
+.rack{fill:none;stroke:var(--steel);stroke-width:1.4}
+.pallet{fill:none;stroke:var(--steel);stroke-width:1.2}
+.dock{stroke:var(--steel);stroke-width:5;opacity:.7}
+.flow{fill:none;stroke:var(--blueprint);stroke-width:2;stroke-dasharray:10 8;opacity:.55;animation:ants 1.4s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-18}}
+.svg-mono{font-family:'IBM Plex Mono',monospace;fill:var(--steel);opacity:.85}
+@media(max-width:820px){
+  .hero-bg svg{width:140%;right:-30%;opacity:.18}
+}
+
+/* ---------- tools as job tags ---------- */
+.tags-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.tag-card{
+  background:var(--card);border:2px solid var(--ink);
+  padding:22px 22px 18px 22px;position:relative;
+  transition:transform .15s, box-shadow .15s;
+  text-decoration:none;display:block;
+}
+.tag-card::before{ /* punched hole like a factory traveler tag */
+  content:"";position:absolute;top:14px;right:14px;width:14px;height:14px;border-radius:50%;
+  background:var(--tag-hole);border:2px solid var(--ink);
+}
+.tag-card:hover,.tag-card:focus-visible{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--safety)}
+.tag-no{font-family:'IBM Plex Mono';font-size:.72rem;color:var(--steel);letter-spacing:.06em}
+.tag-card h3{font-size:1.15rem;margin:6px 0 8px}
+.tag-card p{font-size:.94rem;color:var(--steel)}
+.tag-status{
+  display:inline-block;margin-top:14px;font-family:'IBM Plex Mono';font-size:.72rem;
+  padding:3px 10px;border:1.5px solid var(--andon);color:var(--andon);
+}
+.tag-status.soon{border-color:var(--steel);color:var(--steel)}
+.tag-card.off{opacity:.72;cursor:default}
+.tag-card.off:hover{transform:none;box-shadow:none}
+
+/* icons */
+.card-icon{width:34px;height:34px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:10px 0 6px}
+.topic-icon{width:26px;height:26px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:8px 0 4px}
+
+/* note */
+.note{margin-top:22px;border-left:4px solid var(--safety);background:var(--card);border-top:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 22px;font-size:.95rem}
+.note b{font-family:'Chakra Petch'}
+
+/* ---------- topics ---------- */
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.topic{background:var(--card);padding:26px 22px}
+.topic .mono{font-size:.72rem;color:var(--blueprint)}
+.topic h3{font-size:1.05rem;margin:6px 0 6px}
+.topic p{font-size:.9rem;color:var(--steel)}
+a.topic{text-decoration:none;display:block;transition:background .15s}
+a.topic:hover,a.topic:focus-visible{background:var(--paper)}
+a.topic:hover h3,a.topic:focus-visible h3{color:var(--blueprint)}
+
+/* ---------- about ---------- */
+.about-box{border:2px solid var(--ink);background:var(--card);padding:36px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px}
+@media(max-width:760px){.about-box{grid-template-columns:1fr}}
+.about-box h2{font-size:1.6rem;margin-bottom:14px}
+.about-box p{color:var(--steel);margin-bottom:12px}
+.spec-sheet{border-left:2px solid var(--safety);padding-left:20px}
+.spec-sheet dt{font-family:'IBM Plex Mono';font-size:.72rem;color:var(--steel);letter-spacing:.06em;margin-top:14px}
+.spec-sheet dd{font-weight:600}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="articles/index.html">บทความ</a></li>
+      <li><a href="#tools">เครื่องมือฟรี</a></li>
+      <li><a href="#topics">หัวข้อความรู้</a></li>
+      <li><a href="#about">เกี่ยวกับช่อง</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
