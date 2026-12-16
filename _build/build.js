@@ -107,7 +107,37 @@ function postProcess(html) {
     return `<h2 id="${id}"${attr}>${inner}</h2>`;
   });
   html = html.replace(/<table>[\s\S]*?<\/table>/g, t => `<div class="table-scroll">${t}</div>`);
+  /* รูปโหลดเมื่อเลื่อนถึง ช่วยให้หน้าเปิดเร็วบนมือถือ */
+  html = html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
   return { html, heads };
+}
+
+/** เตือนเมื่อรูปในบทความใหญ่เกินจำเป็น คนเปิดจากมือถือจะรอนาน */
+const IMG_WARN_KB = 400;
+
+function checkImages(html, file) {
+  const warnings = [];
+  for (const m of html.matchAll(/<img [^>]*src="([^"]+)"/g)) {
+    const src = m[1];
+    if (/^https?:/.test(src)) continue;
+    let rel;
+    try {
+      rel = decodeURIComponent(src.replace(/^\.\.\//, ''));
+    } catch {
+      rel = src.replace(/^\.\.\//, '');
+    }
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) {
+      warnings.push(`    ! ${file}: ไม่พบไฟล์รูป ${rel}`);
+      continue;
+    }
+    const kb = Math.round(fs.statSync(abs).size / 1024);
+    if (kb > IMG_WARN_KB) {
+      warnings.push(`    ! ${file}: รูป ${path.basename(rel)} หนัก ${kb} KB `
+        + `(เกิน ${IMG_WARN_KB} KB) — ย่อก่อนอัปโหลดจะทำให้หน้าเปิดเร็วขึ้นมาก`);
+    }
+  }
+  return warnings;
 }
 
 /* ---------------------------------------------------------- ชิ้นส่วนหน้า */
@@ -488,6 +518,7 @@ function main() {
 
   const files = fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.md')).sort();
   const articles = [];
+  const imageWarnings = [];
   let skipped = 0;
 
   for (const f of files) {
@@ -508,6 +539,7 @@ function main() {
 
     const slug = f.replace(/\.md$/, '');
     const { html, heads } = postProcess(fixPaths(marked.parse(body)));
+    imageWarnings.push(...checkImages(html, f));
 
     articles.push(Object.assign({}, meta, {
       slug, html, heads,
@@ -528,6 +560,11 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexPage(articles), 'utf8');
   writeSitemap(articles);
   injectHome(articles);
+
+  if (imageWarnings.length) {
+    console.log('\nเรื่องที่ควรแก้เกี่ยวกับรูป');
+    imageWarnings.forEach(w => console.log(w));
+  }
 
   console.log(`\nเสร็จ: ${articles.length} บทความ${skipped ? ` (ข้าม draft ${skipped})` : ''}`);
   console.log('อัปเดตแล้ว: articles/index.html, sitemap.xml, index.html');

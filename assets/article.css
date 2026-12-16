@@ -59,6 +59,12 @@ a.cat-tag:hover{background:var(--ink)}
 .prose strong{font-weight:600}
 .prose img{max-width:100%;height:auto;display:block;border:2px solid var(--ink);margin:24px 0}
 .prose hr{border:0;border-top:2px dashed var(--grid);margin:36px 0}
+.prose figure{margin:28px 0}
+.prose figure img{margin:0}
+.prose figcaption{
+  font-size:.86rem;color:var(--steel);text-align:center;
+  padding:10px 12px 0;line-height:1.6;
+}
 .prose blockquote{
   border-left:6px solid var(--blueprint);background:var(--card);
   padding:16px 22px;margin:24px 0;color:var(--steel);
