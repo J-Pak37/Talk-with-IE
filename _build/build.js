@@ -16,7 +16,7 @@ const SRC_DIR = path.join(ROOT, '_content', 'articles');
 const OUT_DIR = path.join(ROOT, 'articles');
 
 const SITE = {
-  base: 'https://j-pak37.github.io/Talk-with-IE/',
+  base: 'https://talkwithie.com/',
   name: 'คุยกับไออี',
   ga: 'G-2RVZV0NLMB',
   youtube: 'https://www.youtube.com/@_talkwithie.5264',

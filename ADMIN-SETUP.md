@@ -1,6 +1,6 @@
 # ตั้งค่าหน้าแอดมิน (ทำครั้งเดียว ~20 นาที)
 
-หน้าแอดมินอยู่ที่ <https://j-pak37.github.io/Talk-with-IE/admin/>
+หน้าแอดมินอยู่ที่ <https://talkwithie.com/admin/>
 
 ตอนนี้เปิดได้แล้วแต่ยังเข้าสู่ระบบไม่ได้ เพราะยังขาดตัวรับ login
 เอกสารนี้คือขั้นตอนที่เหลือ ซึ่งต้องใช้บัญชีของคุณเอง ผมทำแทนไม่ได้
@@ -42,7 +42,7 @@ https://sveltia-cms-auth.pakdeejai.workers.dev
    | ช่อง | ใส่อะไร |
    |---|---|
    | Application name | `คุยกับไออี Admin` |
-   | Homepage URL | `https://j-pak37.github.io/Talk-with-IE/` |
+   | Homepage URL | `https://talkwithie.com/` |
    | Authorization callback URL | `https://sveltia-cms-auth.pakdeejai.workers.dev/callback` |
 
    ช่องสุดท้ายสำคัญมาก ต้องลงท้ายด้วย `/callback` ก๊อปไปทั้งบรรทัดได้เลย

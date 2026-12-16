@@ -21,9 +21,9 @@ backend:
     uploadMedia: 'อัปโหลดรูป {{path}}'
     deleteMedia: 'ลบรูป {{path}}'
 
-site_url: https://j-pak37.github.io/Talk-with-IE/
-display_url: https://j-pak37.github.io/Talk-with-IE/
-logo_url: https://j-pak37.github.io/Talk-with-IE/assets/icon-512.png
+site_url: https://talkwithie.com/
+display_url: https://talkwithie.com/
+logo_url: https://talkwithie.com/assets/icon-512.png
 
 # รูปที่อัปโหลดจะถูก commit ลงโฟลเดอร์นี้
 media_folder: assets/articles

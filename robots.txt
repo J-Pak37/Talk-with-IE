@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://j-pak37.github.io/Talk-with-IE/sitemap.xml
+Sitemap: https://talkwithie.com/sitemap.xml
