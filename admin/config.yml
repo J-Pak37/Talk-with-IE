@@ -12,6 +12,9 @@ backend:
   # ↓↓↓ แก้บรรทัดนี้เป็น URL ของ Worker ที่คุณ deploy ↓↓↓
   base_url: https://REPLACE-ME.workers.dev
   auth_endpoint: /auth
+  # repo นี้เป็น public จึงขอแค่ public_repo พอ
+  # ค่าเริ่มต้นคือ repo ซึ่งจะได้สิทธิ์เขียน repo ส่วนตัวทุกตัวไปด้วย ไม่จำเป็น
+  auth_scope: public_repo
   commit_messages:
     create: 'เพิ่มบทความ {{slug}}'
     update: 'แก้บทความ {{slug}}'

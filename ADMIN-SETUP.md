@@ -50,6 +50,10 @@ GitHub ไม่ยอมให้เว็บที่ไม่มีเซิ�
    `https://sveltia-cms-auth.xxx.workers.dev/callback`
 
 3. กด Register แล้วจะได้ **Client ID**
+
+   > ตอนกด Authorize ครั้งแรก GitHub จะบอกว่าขอสิทธิ์ **Public repositories** เท่านั้น
+   > ถ้าขึ้นว่าขอสิทธิ์ repo ทั้งหมดรวมของส่วนตัว แสดงว่า `auth_scope: public_repo`
+   > ใน `admin/config.yml` หายไป ให้ใส่กลับก่อนกดอนุญาต
 4. กด **Generate a new client secret** แล้วคัดลอก **Client secret** ไว้ทันที
    เพราะมันจะแสดงครั้งเดียว ปิดหน้าแล้วดูย้อนไม่ได้
 
