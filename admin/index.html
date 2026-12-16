@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จัดการบทความ — คุยกับไออี</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<meta name="theme-color" content="#1B2A38">
+<style>
+  /* ข้อความแจ้งเตือนตอนยังตั้งค่า Worker ไม่เสร็จ */
+  #setup-notice{
+    display:none;position:fixed;inset:0;z-index:9999;
+    background:#F6F7F3;color:#1B2A38;
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7;
+    padding:40px 24px;overflow:auto;
+  }
+  #setup-notice .box{max-width:640px;margin:0 auto;background:#fff;border:2px solid #1B2A38;padding:32px}
+  #setup-notice h1{font-size:1.4rem;margin:0 0 14px}
+  #setup-notice code{background:#F6F7F3;border:1px solid #DDE6EC;padding:2px 6px;font-size:.9em}
+  #setup-notice ol{margin:14px 0 0 20px}
+  #setup-notice li{margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div id="setup-notice">
+  <div class="box">
+    <h1>ยังตั้งค่าระบบเข้าสู่ระบบไม่เสร็จ</h1>
+    <p>หน้านี้จะใช้งานได้หลังตั้งค่า Cloudflare Worker สำหรับเข้าสู่ระบบด้วยบัญชี GitHub เรียบร้อยแล้ว</p>
+    <ol>
+      <li>ทำตามขั้นตอนในไฟล์ <code>ADMIN-SETUP.md</code> ที่อยู่ใน repo</li>
+      <li>แก้บรรทัด <code>base_url</code> ใน <code>admin/config.yml</code> ให้เป็น URL ของ Worker ของคุณ</li>
+      <li>push ขึ้น GitHub แล้วรอสักครู่ จากนั้นเปิดหน้านี้ใหม่</li>
+    </ol>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.9.0/dist/sveltia-cms.js"></script>
+<script>
+/* ถ้ายังไม่ได้ใส่ URL ของ Worker ให้ขึ้นคำอธิบายแทนหน้าจอล็อกอินที่กดแล้วไม่ไปไหน */
+fetch('config.yml', { cache: 'no-store' })
+  .then(function (r) { return r.text(); })
+  .then(function (t) {
+    if (t.indexOf('REPLACE-ME.workers.dev') > -1) {
+      document.getElementById('setup-notice').style.display = 'block';
+    }
+  })
+  .catch(function () { /* อ่านไฟล์ไม่ได้ ปล่อยให้ CMS จัดการแจ้ง error เอง */ });
+</script>
+
+</body>
+</html>

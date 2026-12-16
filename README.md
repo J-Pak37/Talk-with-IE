@@ -16,10 +16,21 @@
 | `articles/` | หน้าบทความ **สร้างอัตโนมัติ ห้ามแก้ด้วยมือ** |
 | `_content/articles/` | ต้นฉบับบทความเป็น Markdown — ที่เขียนจริงอยู่ตรงนี้ |
 | `_build/build.js` | ตัวสร้างหน้าบทความจาก Markdown |
+| `admin/` | หน้าแอดมินสำหรับเขียนบทความผ่านเว็บ |
+| `.github/workflows/` | สร้างหน้าบทความอัตโนมัติหลังแก้ผ่านหน้าแอดมิน |
 | `vrp-solver.html` | ของเก่าที่ root เก็บไว้เป็น redirect ไป `tools/` |
 | `robots.txt`, `sitemap.xml` | สำหรับ Search Engine |
 
 ## เขียนบทความใหม่
+
+เขียนได้ 2 ทาง
+
+**ทางที่ 1 — ผ่านหน้าแอดมิน** (ไม่ต้องเปิดคอม ใช้มือถือได้)
+เข้า <https://j-pak37.github.io/Talk-with-IE/admin/> ล็อกอินด้วยบัญชี GitHub
+เขียนแล้วกด Publish ระบบสร้างหน้าเว็บให้เอง
+ต้องตั้งค่าครั้งแรกก่อน ดู [ADMIN-SETUP.md](ADMIN-SETUP.md)
+
+**ทางที่ 2 — เขียนในเครื่อง**
 
 ```bash
 node _build/build.js

@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const marked = require('./marked.min.js');
+const yaml = require('./js-yaml.min.js');
 
 const ROOT = path.join(__dirname, '..');
 const SRC_DIR = path.join(ROOT, '_content', 'articles');
@@ -55,28 +56,47 @@ function readingTime(md) {
   return Math.max(1, Math.round(text.replace(/\s/g, '').length / 400));
 }
 
-/** front matter แบบย่อ รองรับ string, number, bool และ list [a, b] */
+/** แปลงค่าที่ js-yaml อ่านมาเป็นวันที่ ให้กลับเป็นข้อความ YYYY-MM-DD */
+function normalizeDate(v) {
+  if (v instanceof Date) {
+    const p = n => String(n).padStart(2, '0');
+    return `${v.getUTCFullYear()}-${p(v.getUTCMonth() + 1)}-${p(v.getUTCDate())}`;
+  }
+  return v;
+}
+
+/**
+ * อ่าน front matter ด้วย js-yaml ตัวจริง
+ * รับได้ทั้งที่คนพิมพ์เองและที่ Sveltia CMS เขียนให้ (list แบบขีดนำ ฯลฯ)
+ */
 function parseFrontMatter(raw, file) {
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  const text = raw.replace(/^\uFEFF/, '');
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) throw new Error(`${file}: ไม่พบ front matter (บล็อก --- ... --- ที่หัวไฟล์)`);
-  const meta = {};
-  for (const line of m[1].split(/\r?\n/)) {
-    if (!line.trim() || /^\s*#/.test(line)) continue;
-    const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
-    if (!kv) throw new Error(`${file}: อ่านบรรทัดนี้ใน front matter ไม่ออก -> ${line}`);
-    let v = kv[2].trim().replace(/^["'](.*)["']$/, '$1');
-    if (/^\[.*\]$/.test(v)) {
-      v = v.slice(1, -1).split(',').map(x => x.trim().replace(/^["'](.*)["']$/, '$1')).filter(Boolean);
-    } else if (v === 'true' || v === 'false') {
-      v = v === 'true';
-    }
-    meta[kv[1]] = v;
+
+  let meta;
+  try {
+    meta = yaml.load(m[1]) || {};
+  } catch (e) {
+    throw new Error(`${file}: front matter ไม่ใช่ YAML ที่ถูกต้อง -> ${e.message}`);
+  }
+  if (typeof meta !== 'object' || Array.isArray(meta)) {
+    throw new Error(`${file}: front matter ต้องเป็นรายการ key: value`);
+  }
+
+  meta.date = normalizeDate(meta.date);
+  if (meta.updated) meta.updated = normalizeDate(meta.updated);
+  if (typeof meta.tags === 'string') {
+    meta.tags = meta.tags.split(',').map(t => t.trim()).filter(Boolean);
   }
   return { meta, body: m[2] };
 }
 
-/** รูปและลิงก์ที่เขียนว่า assets/... ให้ชี้ออกจากโฟลเดอร์ articles/ ได้ถูก */
-const fixPaths = html => html.replace(/(src|href)="(assets\/)/g, '$1="../$2');
+/**
+ * รูปและลิงก์ที่ชี้ไป assets/ ให้ออกจากโฟลเดอร์ articles/ ได้ถูก
+ * รับทั้ง assets/... (ที่คนพิมพ์เอง) และ /assets/... (ที่ CMS อาจเขียนให้)
+ */
+const fixPaths = html => html.replace(/(src|href)="\/?(assets\/)/g, '$1="../$2');
 
 /** ใส่ id ให้ h2 เพื่อทำสารบัญ และห่อตารางให้เลื่อนแนวนอนได้บนมือถือ */
 function postProcess(html) {

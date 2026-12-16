@@ -1,0 +1,119 @@
+# ============================================================
+# ตั้งค่าหน้าแอดมิน (Sveltia CMS)
+#
+# ต้องแก้ base_url ให้เป็น URL ของ Cloudflare Worker ของคุณก่อน
+# ถึงจะเข้าสู่ระบบได้ วิธีตั้งค่าอยู่ใน ADMIN-SETUP.md
+# ============================================================
+
+backend:
+  name: github
+  repo: J-Pak37/Talk-with-IE
+  branch: main
+  # ↓↓↓ แก้บรรทัดนี้เป็น URL ของ Worker ที่คุณ deploy ↓↓↓
+  base_url: https://REPLACE-ME.workers.dev
+  auth_endpoint: /auth
+  commit_messages:
+    create: 'เพิ่มบทความ {{slug}}'
+    update: 'แก้บทความ {{slug}}'
+    delete: 'ลบบทความ {{slug}}'
+    uploadMedia: 'อัปโหลดรูป {{path}}'
+    deleteMedia: 'ลบรูป {{path}}'
+
+site_url: https://j-pak37.github.io/Talk-with-IE/
+display_url: https://j-pak37.github.io/Talk-with-IE/
+logo_url: https://j-pak37.github.io/Talk-with-IE/assets/icon-512.png
+
+# รูปที่อัปโหลดจะถูก commit ลงโฟลเดอร์นี้
+media_folder: assets/articles
+# เส้นทางที่จะถูกเขียนลงใน Markdown — ตัว build จะเติม ../ ให้เองตอนสร้างหน้า
+public_folder: assets/articles
+
+# ปิดช่องพรีวิว เพราะหน้าตาจะไม่เหมือนเว็บจริง กันเข้าใจผิด
+editor:
+  preview: false
+
+collections:
+  - name: articles
+    label: บทความ
+    label_singular: บทความ
+    folder: _content/articles
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{fields.slug}}'
+    summary: '{{title}}'
+    sortable_fields: [date, title, category]
+    view_filters:
+      - label: ฉบับร่าง
+        field: draft
+        pattern: true
+    fields:
+      - label: ชื่อไฟล์ (กลายเป็น URL)
+        name: slug
+        widget: string
+        hint: >-
+          ภาษาอังกฤษตัวเล็ก ขีดกลางคั่น เช่น spc-control-chart
+          จะได้ URL เป็น articles/spc-control-chart.html
+          ตั้งแล้วอย่าเปลี่ยน เพราะลิงก์ที่แชร์ไปแล้วจะเสีย
+        pattern:
+          - '^[a-z0-9]+(-[a-z0-9]+)*$'
+          - ใช้ได้เฉพาะ a-z 0-9 และขีดกลาง ห้ามเว้นวรรคและภาษาไทย
+
+      - label: หัวข้อบทความ
+        name: title
+        widget: string
+
+      - label: คำโปรย
+        name: description
+        widget: text
+        hint: 1–2 ประโยค ข้อความนี้จะขึ้นตอนแชร์ลง Facebook/LINE และขึ้นในผลค้นหา Google
+
+      - label: วันที่เผยแพร่
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+        hint: เก็บเป็น ค.ศ. เว็บจะแปลงเป็น พ.ศ. ให้เองตอนแสดงผล
+
+      - label: หมวด
+        name: category
+        widget: select
+        options:
+          - { label: 'ควบคุมคุณภาพ', value: 'WC-QC' }
+          - { label: 'วางแผนการผลิต', value: 'WC-PL' }
+          - { label: 'โลจิสติกส์ & คลังสินค้า', value: 'WC-LG' }
+          - { label: 'Excel สำหรับงานโรงงาน', value: 'WC-XL' }
+          - { label: 'FlexSim Simulation', value: 'WC-SIM' }
+          - { label: 'AppSheet สร้างแอปโรงงาน', value: 'WC-AS' }
+          - { label: 'Digital & AI ในโรงงาน', value: 'WC-DX' }
+          - { label: 'วิทยากรฝึกอบรม', value: 'WC-TR' }
+
+      - label: แท็ก
+        name: tags
+        widget: list
+        required: false
+        hint: ใส่หรือไม่ใส่ก็ได้
+
+      - label: รหัสคลิป YouTube
+        name: youtube
+        widget: string
+        required: false
+        hint: >-
+          เอาเฉพาะรหัสท้าย URL เช่นถ้าลิงก์เป็น youtube.com/watch?v=xPEoGn73m5w
+          ให้ใส่แค่ xPEoGn73m5w แล้วคลิปจะขึ้นใต้หัวบทความ
+
+      - label: ยังเป็นฉบับร่าง (ไม่ขึ้นเว็บ)
+        name: draft
+        widget: boolean
+        required: false
+        default: false
+
+      - label: เนื้อหา
+        name: body
+        widget: richtext
+        format: markdown
+        editor_components: [code-block, image, table]
+        hint: >-
+          ปุ่มใส่ตารางและปุ่มใส่รูปอยู่บนแถบเครื่องมือ
+          รูปที่อัปโหลดจะถูกเก็บเข้า assets/articles ให้เอง
