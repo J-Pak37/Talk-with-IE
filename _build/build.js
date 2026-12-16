@@ -437,9 +437,12 @@ var CAT_NAMES = ${JSON.stringify(CATS)};
 /* ---------------------------------------------------------- เขียนไฟล์อื่น */
 
 function writeSitemap(articles) {
+  /* หน้าแรกกับหน้ารวมบทความเปลี่ยนทุกครั้งที่มีบทความใหม่
+     จึงใช้วันที่ของบทความล่าสุดเป็น lastmod */
+  const newest = articles.length ? (articles[0].updated || articles[0].date) : null;
   const urls = [
-    { loc: SITE.base, freq: 'weekly', pri: '1.0' },
-    { loc: SITE.base + 'articles/', freq: 'weekly', pri: '0.9' },
+    { loc: SITE.base, freq: 'weekly', pri: '1.0', mod: newest },
+    { loc: SITE.base + 'articles/', freq: 'weekly', pri: '0.9', mod: newest },
     { loc: SITE.base + 'tools/vrp-solver.html', freq: 'monthly', pri: '0.8' },
     { loc: SITE.base + 'tools/cargo-loader.html', freq: 'monthly', pri: '0.8' }
   ].concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
