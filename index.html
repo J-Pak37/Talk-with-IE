@@ -5,6 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน</title>
 <meta name="description" content="ช่องความรู้ IE สำหรับคนโรงงานและ SME ไทย — QC, วางแผนการผลิต, โลจิสติกส์ พร้อมเครื่องมือฟรีบน Google Sheets">
+
+<link rel="canonical" href="https://j-pak37.github.io/Talk-with-IE/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://j-pak37.github.io/Talk-with-IE/">
+<meta property="og:title" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+<meta property="og:description" content="QC · วางแผนการผลิต · โลจิสติกส์ · Excel · AppSheet — ย่อยเรื่องยากให้ใช้ได้จริงหน้างาน พร้อมเครื่องมือฟรีสำหรับคนโรงงานและ SME ไทย">
+<meta property="og:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คุยกับไออี — ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน">
+<meta name="twitter:description" content="QC · วางแผนการผลิต · โลจิสติกส์ · Excel · AppSheet — ย่อยเรื่องยากให้ใช้ได้จริงหน้างาน พร้อมเครื่องมือฟรีสำหรับคนโรงงานและ SME ไทย">
+<meta name="twitter:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://j-pak37.github.io/Talk-with-IE/#website",
+      "url": "https://j-pak37.github.io/Talk-with-IE/",
+      "name": "คุยกับไออี",
+      "inLanguage": "th-TH",
+      "publisher": { "@id": "https://j-pak37.github.io/Talk-with-IE/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://j-pak37.github.io/Talk-with-IE/#org",
+      "name": "คุยกับไออี",
+      "alternateName": "Talk with IE",
+      "url": "https://j-pak37.github.io/Talk-with-IE/",
+      "logo": "https://j-pak37.github.io/Talk-with-IE/assets/icon-512.png",
+      "image": "https://j-pak37.github.io/Talk-with-IE/assets/og-image.png",
+      "description": "ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน พร้อมเครื่องมือฟรีสำหรับโรงงานและ SME ไทย",
+      "email": "talkwithie25@gmail.com",
+      "telephone": "+66955879655",
+      "areaServed": "TH",
+      "sameAs": [
+        "https://www.youtube.com/@_talkwithie.5264",
+        "https://web.facebook.com/talkwithIE"
+      ]
+    }
+  ]
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
 <script>
@@ -62,7 +119,29 @@ header{
 .nav-links{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.95rem}
 .nav-links a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
 .nav-links a:hover,.nav-links a:focus-visible{border-color:var(--safety)}
-@media(max-width:720px){.nav-links{display:none}}
+
+/* ปุ่มเมนูมือถือ */
+.nav-toggle{
+  display:none;width:40px;height:40px;padding:0;border:0;cursor:pointer;
+  background:var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--safety);margin:4px auto;transition:transform .25s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:720px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    flex-direction:column;gap:0;
+    background:var(--paper);border-bottom:2px solid var(--ink);
+    padding:4px 24px 14px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:13px 0;border-bottom:1px solid var(--grid)}
+  .nav-links li:last-child a{border-bottom:0}
+}
 
 /* ---------- hero ---------- */
 .hero{padding:96px 0 110px;position:relative;overflow:hidden}
@@ -188,12 +267,16 @@ footer .mono{font-size:.75rem}
     <a class="logo" href="#top">
       <span class="logo-mark">IE</span> คุยกับไออี
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#tools">เครื่องมือฟรี</a></li>
       <li><a href="#topics">หัวข้อความรู้</a></li>
       <li><a href="#about">เกี่ยวกับช่อง</a></li>
       <li><a href="#contact">ติดต่อ</a></li>
     </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -443,6 +526,29 @@ footer .mono{font-size:.75rem}
     </div>
   </div>
 </footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){
+    setOpen(!menu.classList.contains('open'));
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 
 </body>
 </html>
