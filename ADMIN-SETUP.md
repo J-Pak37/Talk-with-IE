@@ -21,17 +21,16 @@ GitHub ไม่ยอมให้เว็บที่ไม่มีเซิ�
 
 ---
 
-## ขั้นที่ 1 — deploy ตัวรับ login
+## ขั้นที่ 1 — deploy ตัวรับ login ✅ เสร็จแล้ว
 
-1. สมัคร Cloudflare ที่ <https://dash.cloudflare.com/sign-up> (ฟรี)
-2. เปิด <https://github.com/sveltia/sveltia-cms-auth> แล้วกดปุ่ม **Deploy to Cloudflare Workers**
-3. กดทำตามจนจบ จะได้ URL หน้าตาประมาณ
+Worker deploy ขึ้นบัญชี Cloudflare ของคุณเรียบร้อย
 
-   ```
-   https://sveltia-cms-auth.ชื่อบัญชีคุณ.workers.dev
-   ```
+```
+https://sveltia-cms-auth.pakdeejai.workers.dev
+```
 
-**จด URL นี้ไว้** ต้องใช้อีกสองที่
+ตั้ง `ALLOWED_DOMAINS = j-pak37.github.io` ไว้แล้ว และ `admin/config.yml`
+ชี้มาที่ URL นี้แล้วเช่นกัน
 
 ---
 
@@ -44,10 +43,9 @@ GitHub ไม่ยอมให้เว็บที่ไม่มีเซิ�
    |---|---|
    | Application name | `คุยกับไออี Admin` |
    | Homepage URL | `https://j-pak37.github.io/Talk-with-IE/` |
-   | Authorization callback URL | `<URL ของ Worker>/callback` |
+   | Authorization callback URL | `https://sveltia-cms-auth.pakdeejai.workers.dev/callback` |
 
-   ช่องสุดท้ายสำคัญมาก ต้องลงท้ายด้วย `/callback` เช่น
-   `https://sveltia-cms-auth.xxx.workers.dev/callback`
+   ช่องสุดท้ายสำคัญมาก ต้องลงท้ายด้วย `/callback` ก๊อปไปทั้งบรรทัดได้เลย
 
 3. กด Register แล้วจะได้ **Client ID**
 
@@ -63,39 +61,20 @@ GitHub ไม่ยอมให้เว็บที่ไม่มีเซิ�
 
 กลับไปที่ Cloudflare → เปิด Worker ที่เพิ่ง deploy → **Settings** → **Variables and Secrets**
 
-เพิ่ม 3 ตัวนี้
+เพิ่ม 2 ตัวนี้ (`ALLOWED_DOMAINS` ตั้งไว้ให้แล้วตอน deploy)
 
 | ชื่อ | ค่า | ประเภท |
 |---|---|---|
 | `GITHUB_CLIENT_ID` | Client ID จากขั้นที่ 2 | Text |
 | `GITHUB_CLIENT_SECRET` | Client secret จากขั้นที่ 2 | **Secret** |
-| `ALLOWED_DOMAINS` | `j-pak37.github.io` | Text |
-
-`ALLOWED_DOMAINS` คือรายชื่อเว็บที่อนุญาตให้ใช้ตัวรับ login ตัวนี้
-ใส่ไว้กันคนอื่นเอา Worker ของคุณไปใช้
 
 กด **Deploy** อีกครั้งหลังใส่ครบ
 
 ---
 
-## ขั้นที่ 4 — บอกเว็บว่า Worker อยู่ที่ไหน
+## ขั้นที่ 4 — บอกเว็บว่า Worker อยู่ที่ไหน ✅ เสร็จแล้ว
 
-เปิดไฟล์ [`admin/config.yml`](admin/config.yml) แก้บรรทัดนี้
-
-```yaml
-  base_url: https://REPLACE-ME.workers.dev
-```
-
-เป็น URL จริงของ Worker แล้ว commit + push
-
-```bash
-git add admin/config.yml
-git commit -m "ใส่ URL ของ Worker สำหรับเข้าสู่ระบบหน้าแอดมิน"
-git push
-```
-
-รอ GitHub Pages build สักครู่ แล้วเปิด <https://j-pak37.github.io/Talk-with-IE/admin/>
-กด **Sign in with GitHub** — ครั้งแรกจะมีหน้าขออนุญาต กด Authorize
+`base_url` ใน [`admin/config.yml`](admin/config.yml) ชี้ไปที่ worker แล้ว และ push ขึ้นเว็บแล้ว
 
 ---
 
