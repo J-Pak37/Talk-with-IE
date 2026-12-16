@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cargo Loader 3D — โปรแกรมวางแผนจัดเรียงสินค้าเข้าตู้/ขึ้นรถ</title>
+
+<meta name="description" content="โปรแกรมฟรีวางแผนจัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ คำนวณพื้นที่และน้ำหนัก ใช้งานผ่านเว็บ ไม่ต้องติดตั้ง">
+<link rel="canonical" href="https://j-pak37.github.io/Talk-with-IE/tools/cargo-loader.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#141B24">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://j-pak37.github.io/Talk-with-IE/tools/cargo-loader.html">
+<meta property="og:title" content="Cargo Loader 3D — วางแผนจัดเรียงสินค้าเข้าตู้/ขึ้นรถ | คุยกับไออี">
+<meta property="og:description" content="จัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ คำนวณพื้นที่และน้ำหนัก ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้งโปรแกรม">
+<meta property="og:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cargo Loader 3D — วางแผนจัดเรียงสินค้าเข้าตู้/ขึ้นรถ | คุยกับไออี">
+<meta name="twitter:description" content="จัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้งโปรแกรม">
+<meta name="twitter:image" content="https://j-pak37.github.io/Talk-with-IE/assets/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WLZZ7YNPKK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-WLZZ7YNPKK');
+gtag('config', 'G-2RVZV0NLMB');  /* พร็อพเพอร์ตี้รวมของเว็บ คุยกับไออี */
+/* ยิง event แบบปลอดภัย — ถ้า GA ถูกบล็อก โปรแกรมยังทำงานปกติ */
+function track(name, params){
+  try{
+    params = params || {};
+    params.lang = window.APP_LANG || 'th';
+    gtag('event', name, params);
+  }catch(e){}
+}
+</script>
+<style>
+:root{
+  --bg:#141B24; --panel:#1D2733; --panel2:#232F3E; --field:#16202B;
+  --line:#33455A55; --text:#E9EEF3; --muted:#93A5B8;
+  --accent:#FF7A2F; --accent-soft:#FF7A2F22; --ok:#3ECF8E; --warn:#FFC53D; --danger:#FF6161;
+  --radius:10px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  font-family:'Sarabun',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--text); overflow:hidden;
+  display:flex; flex-direction:column;
+}
+h1,h2,h3,.btn,.stat-num{font-family:'Kanit','Sarabun',sans-serif}
+
+/* ===== Header ===== */
+header{
+  display:flex; align-items:center; gap:12px; padding:10px 18px;
+  background:var(--panel); border-bottom:1px solid var(--line); flex:0 0 auto;
+}
+.logo-img{
+  width:40px; height:40px; border-radius:50%; flex:0 0 auto;
+  border:2px solid var(--accent); object-fit:cover; background:#fff;
+}
+header h1{font-size:17px; font-weight:600; letter-spacing:.3px; line-height:1.15}
+header h1 span{color:var(--accent)}
+header .by{font-size:12px; color:var(--muted); font-family:'Sarabun'; font-weight:400}
+header .links{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.link-btn{
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  font-family:'Kanit'; font-size:13px; font-weight:500; letter-spacing:.3px;
+  padding:7px 13px; border-radius:8px; transition:filter .12s;
+}
+.link-btn:hover{filter:brightness(1.15)}
+.link-yt{background:#E23B3B; color:#fff}
+.link-fb{background:var(--panel2); color:var(--text); border:1px solid var(--line)}
+.link-home{background:transparent; color:var(--warn); border:1px solid var(--warn)}
+
+.channel-card{
+  margin-top:6px; padding:12px; border-radius:var(--radius);
+  background:var(--panel2); border:1px solid var(--line);
+  display:flex; gap:11px; align-items:center;
+}
+.channel-card img{width:52px; height:52px; border-radius:50%; border:2px solid var(--accent); background:#fff; flex:0 0 auto}
+.channel-card .cc-name{font-family:'Kanit'; font-weight:600; font-size:14.5px}
+.channel-card .cc-desc{font-size:11.5px; color:var(--muted); line-height:1.45; margin:2px 0 6px}
+.channel-card a{color:var(--accent); font-size:12.5px; text-decoration:none; margin-right:12px}
+.channel-card a:hover{text-decoration:underline}
+
+/* ===== ป้ายเวอร์ชัน + แผงอัปเดต ===== */
+.ver-badge{
+  display:inline-flex; align-items:center; gap:5px; cursor:pointer; vertical-align:middle;
+  font-family:'Kanit'; font-size:11.5px; font-weight:500; color:var(--muted);
+  background:var(--panel2); border:1px solid var(--line); border-radius:20px;
+  padding:2px 9px; margin-left:8px; transition:filter .12s; user-select:none;
+}
+.ver-badge:hover{filter:brightness(1.25); color:var(--text)}
+.ver-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); display:none}
+.ver-badge.has-new .ver-dot{display:block}
+.cl-overlay{
+  position:fixed; inset:0; background:#0A0F15AA; z-index:50;
+  display:none; align-items:flex-start; justify-content:center; padding:60px 16px 30px;
+}
+.cl-overlay.open{display:flex}
+.cl-panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  width:100%; max-width:520px; max-height:78vh; overflow-y:auto;
+  padding:18px 20px 20px; box-shadow:0 18px 50px #00000066;
+}
+.cl-head{display:flex; align-items:center; margin-bottom:4px}
+.cl-head h2{font-size:17px; font-weight:600; color:var(--accent)}
+.cl-close{
+  margin-left:auto; background:none; border:none; color:var(--muted);
+  font-size:20px; cursor:pointer; padding:2px 8px; line-height:1;
+}
+.cl-close:hover{color:var(--text)}
+.cl-sub{font-size:12px; color:var(--muted); margin-bottom:12px}
+.cl-ver{margin-bottom:14px}
+.cl-ver .cv{
+  font-family:'Kanit'; font-size:13.5px; font-weight:600; color:var(--text);
+  display:flex; align-items:baseline; gap:8px; margin-bottom:5px;
+}
+.cl-ver .cv small{font-weight:400; font-size:11.5px; color:var(--muted)}
+.cl-ver ul{list-style:none; padding-left:2px}
+.cl-ver li{
+  font-size:12.5px; color:var(--muted); line-height:1.55; padding-left:16px; position:relative;
+}
+.cl-ver li::before{content:'•'; position:absolute; left:2px; color:var(--accent)}
+.cl-foot{
+  border-top:1px solid var(--line); margin-top:14px; padding-top:14px;
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.cl-foot span{font-size:12px; color:var(--muted); flex:1; min-width:180px}
+
+/* ===== แผงแก้ไขด้วยตนเอง ===== */
+.edit-panel{
+  position:absolute; top:12px; left:12px; z-index:20; width:264px;
+  background:#141B24F0; border:1px solid var(--accent); border-radius:12px;
+  padding:12px 14px; backdrop-filter:blur(4px);
+}
+.ep-head{display:flex; align-items:center; gap:8px; margin-bottom:2px}
+.ep-head b{font-family:'Kanit'; font-size:14px; color:var(--accent); flex:1;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ep-dims{font-size:11px; color:var(--muted); margin-bottom:9px; line-height:1.45}
+.ep-lb{font-size:11px; color:var(--muted); margin:8px 0 4px; letter-spacing:.4px}
+.ep-row{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.ep-row .btn{padding:6px 4px; font-size:12px}
+.ep-flash{font-size:11.5px; color:var(--warn); min-height:16px; margin-top:8px; line-height:1.4}
+.ep-note{font-size:10.5px; color:var(--muted); margin-top:6px; line-height:1.5;
+  border-top:1px solid var(--line); padding-top:7px}
+.tool-tip{font-size:11.5px; color:var(--muted); white-space:nowrap}
+
+/* ===== Layout ===== */
+.app{flex:1; display:flex; min-height:0}
+aside{
+  width:360px; flex:0 0 auto; background:var(--panel); border-right:1px solid var(--line);
+  overflow-y:auto; padding:14px 14px 40px;
+}
+main{flex:1; display:flex; flex-direction:column; min-width:0}
+
+/* ===== Sidebar sections ===== */
+section{margin-bottom:18px}
+.sec-title{
+  font-family:'Kanit'; font-size:13px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:6px; margin-bottom:10px;
+  display:flex; align-items:center; gap:8px;
+}
+label{display:block; font-size:12.5px; color:var(--muted); margin:8px 0 3px}
+select,input[type=number],input[type=text]{
+  width:100%; background:var(--field); color:var(--text); border:1px solid var(--line);
+  border-radius:6px; padding:7px 9px; font-size:13.5px; font-family:'Sarabun';
+}
+select:focus,input:focus{outline:2px solid var(--accent); outline-offset:0; border-color:transparent}
+.row{display:flex; gap:8px}
+.row>div{flex:1}
+.dim-note{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.45}
+.hidden{display:none !important}
+
+input[type=color]{
+  width:100%; height:34px; padding:2px; background:var(--field);
+  border:1px solid var(--line); border-radius:6px; cursor:pointer;
+}
+.chk{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--text); margin-top:9px; cursor:pointer}
+.chk input{width:15px; height:15px; accent-color:var(--accent)}
+
+/* ===== Buttons ===== */
+.btn{
+  border:none; border-radius:8px; padding:9px 16px; font-size:14px; font-weight:500;
+  cursor:pointer; transition:filter .12s, transform .05s; letter-spacing:.3px;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn-accent{background:var(--accent); color:#1A1208}
+.btn-ghost{background:var(--panel2); color:var(--text); border:1px solid var(--line)}
+.btn-add{width:100%; margin-top:12px; background:var(--panel2); color:var(--accent); border:1px dashed var(--accent)}
+.btn-sm{padding:3px 8px; font-size:12px; border-radius:5px}
+
+/* ===== Item table ===== */
+.item-table{width:100%; border-collapse:collapse; font-size:12.5px}
+.item-table td{padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:middle}
+.item-table .nm{font-weight:600; font-size:13px}
+.item-table .dm{color:var(--muted); font-size:11.5px; line-height:1.4}
+.dot{width:13px; height:13px; border-radius:3px; display:inline-block; flex:0 0 auto}
+.tag{
+  display:inline-block; font-size:10.5px; padding:1px 6px; border-radius:4px;
+  background:var(--panel2); color:var(--muted); margin-right:3px; margin-top:2px;
+}
+.del{background:none; border:none; color:var(--muted); cursor:pointer; font-size:15px; padding:2px 6px}
+.qty-in{
+  width:58px; background:var(--panel2); border:1px solid var(--line); border-radius:7px;
+  color:var(--text); font-family:'Kanit'; font-size:12.5px; font-weight:600;
+  padding:3px 4px; text-align:right;
+}
+.qty-in:focus{outline:none; border-color:var(--accent)}
+#fbOverlay textarea{
+  width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:9px;
+  color:var(--text); font-family:'Sarabun','Kanit',sans-serif; font-size:13.5px;
+  padding:8px 10px; resize:vertical; min-height:86px;
+}
+#fbOverlay textarea:focus{outline:2px solid var(--accent); outline-offset:0; border-color:transparent}
+#fbStatus.ok{color:#5BD98A}
+.fb-alt{color:var(--muted); font-size:11px}
+.fb-alt:hover{color:var(--text)}
+.del:hover{color:var(--danger)}
+
+/* ===== Toolbar & viewport ===== */
+.toolbar{
+  display:flex; align-items:center; gap:10px; padding:10px 16px; flex-wrap:wrap;
+  background:var(--panel); border-bottom:1px solid var(--line); flex:0 0 auto;
+}
+.step-wrap{display:flex; align-items:center; gap:10px; margin-left:auto; min-width:260px; flex:1; max-width:420px}
+.step-wrap label{margin:0; white-space:nowrap; font-size:12.5px}
+input[type=range]{flex:1; accent-color:var(--accent)}
+#stepLabel{font-size:12.5px; color:var(--text); white-space:nowrap; min-width:88px; text-align:right}
+
+.viewport{flex:1; position:relative; min-height:0; background:radial-gradient(1200px 600px at 50% 20%, #1C2836 0%, #10161E 70%)}
+#c3d{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+#c3d:active{cursor:grabbing}
+
+/* ===== Stats strip ===== */
+.stats{
+  position:absolute; left:12px; right:12px; bottom:12px;
+  display:flex; gap:10px; flex-wrap:wrap; pointer-events:none;
+}
+.stat{
+  background:#141B24E8; border:1px solid var(--line); border-radius:var(--radius);
+  padding:8px 14px; min-width:150px; backdrop-filter:blur(4px);
+}
+.stat .lb{font-size:11px; color:var(--muted); letter-spacing:.6px}
+.stat .stat-num{font-size:19px; font-weight:600; line-height:1.25}
+.bar{height:5px; background:#31405A; border-radius:3px; margin-top:5px; overflow:hidden}
+.bar>i{display:block; height:100%; background:var(--ok); border-radius:3px; transition:width .4s}
+.bar>i.over{background:var(--danger)}
+.stat.warn-card{border-color:var(--warn); color:var(--warn); max-width:340px}
+.stat.warn-card .lb{color:var(--warn)}
+.stat.warn-card div:not(.lb){font-size:12.5px; line-height:1.45}
+
+.hint{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:var(--muted); font-size:15px; pointer-events:none; text-align:center; padding:20px;
+}
+
+/* ===== Scrollbar ===== */
+aside::-webkit-scrollbar{width:9px}
+aside::-webkit-scrollbar-thumb{background:#31405A; border-radius:5px}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{flex-direction:column}
+  aside{width:100%; max-height:45vh}
+  .viewport{min-height:420px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo-img" id="chLogo" alt="โลโก้ช่อง คุยกับไออี">
+  <div>
+    <h1>CARGO LOADER <span>3D</span><span class="ver-badge" id="verBadge" title="ดูประวัติการอัปเดต"><span class="ver-dot"></span><span id="verText">v1.0</span></span><span class="ver-badge hidden" id="statsBadge" style="cursor:default" title=""><span id="statsText"></span></span></h1>
+    <div class="by" data-i18n="hd_by">โดยช่อง คุยกับไออี · โปรแกรมวางแผนจัดเรียงสินค้าเข้าตู้ / ขึ้นรถบรรทุก</div>
+  </div>
+  <div class="links">
+    <a class="link-btn link-home" href="../index.html" onclick="track('click_home',{location:'header'})"><span data-i18n="hd_home">← คุยกับไออี</span></a>
+    <a class="link-btn link-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener" onclick="track('click_youtube',{location:'header'})"><span data-i18n="hd_yt">▶ ติดตามช่อง คุยกับไออี</span></a>
+    <a class="link-btn link-fb" href="https://drive.google.com/file/d/1zqXQWT4lEB8d15jIQ7V3hWoiiBrvjMdT/view?usp=sharing" target="_blank" rel="noopener" onclick="track('click_manual',{location:'header'})"><span data-i18n="hd_manual">📖 คู่มือการใช้งาน</span></a>
+    <a class="link-btn link-fb fb-link" data-loc="header" href="https://forms.gle/rznZFVyvEYBd4kNu5" target="_blank" rel="noopener"><span data-i18n="hd_fb">✎ แบบสอบถามฟีดแบ็ค</span></a>
+    <button class="link-btn link-fb" id="langBtn" title="Switch language">EN</button>
+  </div>
+</header>
+
+<div class="app">
+<!-- ================= SIDEBAR ================= -->
+<aside>
+
+  <section>
+    <div class="sec-title" data-i18n="s1">1 · ตู้ / รถบรรทุก</div>
+    <label for="containerSel" data-i18n="s1_type">เลือกประเภท</label>
+    <select id="containerSel"></select>
+    <div id="customContainer" class="hidden">
+      <div class="row">
+        <div><label data-i18n="s1_l">ยาวภายใน (มม.)</label><input type="number" id="ccL" value="6000" min="100"></div>
+        <div><label data-i18n="s1_w">กว้างภายใน (มม.)</label><input type="number" id="ccW" value="2200" min="100"></div>
+      </div>
+      <div class="row">
+        <div><label data-i18n="s1_h">สูงภายใน (มม.)</label><input type="number" id="ccH" value="2200" min="100"></div>
+        <div><label data-i18n="s1_p">น้ำหนักบรรทุก (กก.)</label><input type="number" id="ccP" value="8000" min="1"></div>
+      </div>
+    </div>
+    <div class="dim-note" id="containerInfo"></div>
+  </section>
+
+  <section>
+    <div class="sec-title" data-i18n="s2">2 · รายการสินค้า</div>
+    <label for="sortMode" data-i18n="s2_order">ลำดับการจัดเรียง</label>
+    <select id="sortMode">
+      <option value="auto" data-i18n="s2_auto">อัตโนมัติ — ของหนักอยู่ล่าง/ในสุด (แนะนำ)</option>
+      <option value="entry" data-i18n="s2_entry">ตามลำดับรายการ บน → ล่าง</option>
+    </select>
+    <div class="dim-note" id="sortNote"></div>
+    <table class="item-table"><tbody id="itemRows"></tbody></table>
+  </section>
+
+  <section>
+    <div class="sec-title" data-i18n="s3">3 · เพิ่มสินค้า</div>
+    <label data-i18n="s3_lib">เลือกจากคลังมาตรฐาน (ไม่บังคับ)</label>
+    <select id="boxPresetSel"></select>
+    <label data-i18n="s3_name">ชื่อสินค้า</label>
+    <input type="text" id="fName" data-i18n-ph="s3_ph" placeholder="เช่น กล่องสินค้า A">
+    <div class="row">
+      <div>
+        <label data-i18n="s3_shape">รูปทรง</label>
+        <select id="fShape">
+          <option value="box" data-i18n="sh_box">กล่องสี่เหลี่ยม</option>
+          <option value="cyl_v" data-i18n="sh_cv">ทรงกระบอก — วางตั้ง (ถัง, ดรัม)</option>
+          <option value="cyl_h" data-i18n="sh_ch">ทรงกระบอก — วางนอน (ม้วน, ท่อ)</option>
+        </select>
+      </div>
+      <div>
+        <label data-i18n="s3_color">สี</label>
+        <input type="color" id="fColor" value="#3D8BFF">
+      </div>
+    </div>
+    <div id="boxDims">
+      <div class="row">
+        <div><label data-i18n="s3_bl">ยาว (มม.)</label><input type="number" id="fL" value="600" min="1"></div>
+        <div><label data-i18n="s3_bw">กว้าง (มม.)</label><input type="number" id="fW" value="400" min="1"></div>
+        <div><label data-i18n="s3_bh">สูง (มม.)</label><input type="number" id="fH" value="400" min="1"></div>
+      </div>
+    </div>
+    <div id="cylDims" class="hidden">
+      <div class="row">
+        <div><label data-i18n="s3_dia">เส้นผ่านศูนย์กลาง (มม.)</label><input type="number" id="fDia" value="580" min="1"></div>
+        <div><label id="fCHLabel">สูง (มม.)</label><input type="number" id="fCH" value="900" min="1"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="s3_wt">น้ำหนัก/ชิ้น (กก.)</label><input type="number" id="fWt" value="10" min="0" step="0.1"></div>
+      <div><label data-i18n="s3_qty">จำนวน (ชิ้น)</label><input type="number" id="fQty" value="10" min="1"></div>
+    </div>
+    <label class="chk" id="rotWrap"><input type="checkbox" id="fRot" checked> <span id="rotLabel">อนุญาตให้หมุนแนวนอนได้ (สลับกว้าง–ยาว)</span></label>
+    <label class="chk"><input type="checkbox" id="fNoStack"> <span data-i18n="s3_nostack">ห้ามวางสินค้าอื่นทับด้านบน</span></label>
+    <button class="btn btn-add" id="btnAdd" data-i18n="s3_add">＋ เพิ่มเข้ารายการ</button>
+  </section>
+
+  <section>
+    <div class="channel-card">
+      <img id="chLogo2" alt="โลโก้ช่อง คุยกับไออี">
+      <div>
+        <div class="cc-name">คุยกับไออี — Talk with IE</div>
+        <div class="cc-desc" data-i18n="cc_desc">แจกฟรีเครื่องมือดิจิทัลสำหรับโรงงาน SME · ถ้าโปรแกรมนี้มีประโยชน์ ฝากติดตามช่องและส่งฟีดแบ็คให้ด้วยนะครับ</div>
+        <a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener" onclick="track('click_youtube',{location:'sidebar'})">▶ YouTube</a>
+        <a href="https://drive.google.com/file/d/1zqXQWT4lEB8d15jIQ7V3hWoiiBrvjMdT/view?usp=sharing" target="_blank" rel="noopener" onclick="track('click_manual',{location:'sidebar'})"><span data-i18n="cc_manual">📖 คู่มือ</span></a>
+        <a class="fb-link" data-loc="sidebar" href="https://forms.gle/rznZFVyvEYBd4kNu5" target="_blank" rel="noopener"><span data-i18n="cc_fb">✎ ส่งฟีดแบ็ค</span></a>
+      </div>
+    </div>
+    <div class="dim-note" style="margin-top:8px" data-i18n="pdpa">
+      เว็บนี้เก็บสถิติการใช้งานแบบไม่ระบุตัวตน (Google Analytics) เพื่อนำไปพัฒนาโปรแกรม · ข้อมูลสินค้าที่คุณกรอกประมวลผลในเครื่องของคุณเท่านั้น ไม่ถูกส่งออกไปที่ใด
+    </div>
+  </section>
+
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main>
+  <div class="toolbar">
+    <button class="btn btn-accent" id="btnPack" data-i18n="tb_pack">▶ จัดเรียงสินค้า</button>
+    <button class="btn btn-ghost" id="btnPdf" disabled data-i18n="tb_pdf">⬇ ส่งออก PDF ทีละขั้นตอน</button>
+    <button class="btn btn-ghost" id="btnView" data-i18n="tb_view">รีเซ็ตมุมมอง</button>
+    <button class="btn btn-ghost hidden" id="btnPlaceRest">⟲ วางชิ้นตกค้าง</button>
+    <span class="tool-tip" data-i18n="tb_tip">💡 คลิกชิ้น = เลือก · ลากชิ้น = ย้าย</span>
+    <div class="step-wrap">
+      <label for="stepSlider" data-i18n="tb_step">ดูทีละชิ้น</label>
+      <input type="range" id="stepSlider" min="0" max="0" value="0" disabled>
+      <span id="stepLabel">– / –</span>
+    </div>
+  </div>
+
+  <div class="viewport">
+    <canvas id="c3d"></canvas>
+    <div class="hint" id="hint">กำลังโหลด…</div>
+    <div class="edit-panel hidden" id="editPanel">
+      <div class="ep-head"><b id="epName"></b><button class="cl-close" id="epClose" title="ปิด">✕</button></div>
+      <div class="ep-dims" id="epDims"></div>
+      <div class="ep-row">
+        <button class="btn btn-ghost" id="epRotate" data-i18n="ep_rot">⟳ หมุน 90°</button>
+        <button class="btn btn-ghost" id="epRemove" data-i18n="ep_rm">🗑 เอาออก</button>
+      </div>
+      <div class="ep-lb" data-i18n="ep_snaplb">เลื่อนชิดจนสุด</div>
+      <div class="ep-row">
+        <button class="btn btn-ghost ep-mv" data-dir="x-" data-i18n="ep_mx0">⇤ ชิดหัวตู้</button>
+        <button class="btn btn-ghost ep-mv" data-dir="x+" data-i18n="ep_mx1">ชิดประตู ⇥</button>
+        <button class="btn btn-ghost ep-mv" data-dir="z-" data-i18n="ep_mz0">⇤ ชิดซ้าย</button>
+        <button class="btn btn-ghost ep-mv" data-dir="z+" data-i18n="ep_mz1">ชิดขวา ⇥</button>
+      </div>
+      <div class="ep-lb" data-i18n="ep_ndlb">ขยับทีละ 50 มม.</div>
+      <div class="ep-row">
+        <button class="btn btn-ghost ep-nd" data-mx="-50" data-mz="0" data-i18n="ep_nx0">◀ ไปหัวตู้</button>
+        <button class="btn btn-ghost ep-nd" data-mx="50" data-mz="0" data-i18n="ep_nx1">ไปประตู ▶</button>
+        <button class="btn btn-ghost ep-nd" data-mx="0" data-mz="-50" data-i18n="ep_nz0">◀ ไปซ้าย</button>
+        <button class="btn btn-ghost ep-nd" data-mx="0" data-mz="50" data-i18n="ep_nz1">ไปขวา ▶</button>
+      </div>
+      <div class="ep-flash" id="epFlash"></div>
+      <div class="ep-note" data-i18n="ep_note">ลากชิ้นในภาพเพื่อย้ายตำแหน่งได้โดยตรง (มีระบบดูดเข้าชิดอัตโนมัติ) · ใช้ปุ่มชุดนี้เก็บงานละเอียด · ชิ้นที่ "เอาออก" จะไปรอที่ปุ่ม "วางชิ้นตกค้าง"</div>
+    </div>
+    <div class="stats" id="stats" style="display:none">
+      <div class="stat">
+        <div class="lb" data-i18n="st_util">การใช้พื้นที่ (UTILIZATION)</div>
+        <div class="stat-num" id="stUtil">–</div>
+        <div class="bar"><i id="barUtil" style="width:0%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="lb" data-i18n="st_wt">น้ำหนักรวม / พิกัดบรรทุก</div>
+        <div class="stat-num" id="stWt">–</div>
+        <div class="bar"><i id="barWt" style="width:0%"></i></div>
+      </div>
+      <div class="stat">
+        <div class="lb" data-i18n="st_cnt">จำนวนที่วางได้</div>
+        <div class="stat-num" id="stCnt">–</div>
+      </div>
+      <div class="stat warn-card hidden" id="stWarn">
+        <div class="lb" data-i18n="st_warn">⚠ ข้อควรระวัง</div>
+        <div id="stWarnTxt"></div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="cl-overlay" id="clOverlay">
+  <div class="cl-panel">
+    <div class="cl-head">
+      <h2 data-i18n="cl_title">มีอะไรใหม่</h2>
+      <button class="cl-close" id="clClose" title="ปิด">✕</button>
+    </div>
+    <div class="cl-sub" data-i18n="cl_sub">ประวัติการพัฒนาโปรแกรม Cargo Loader 3D — พัฒนาต่อเนื่องจากฟีดแบ็คผู้ใช้จริง</div>
+    <div id="clList"></div>
+    <div class="cl-foot">
+      <span data-i18n="cl_q">อยากรู้เบื้องหลังการพัฒนา หรือมีไอเดียฟีเจอร์ใหม่?</span>
+      <a class="link-btn link-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener" onclick="track('click_youtube',{location:'changelog'})"><span data-i18n="cl_yt">▶ ติดตามช่อง</span></a>
+      <a class="link-btn link-fb fb-link" data-loc="changelog" href="https://forms.gle/rznZFVyvEYBd4kNu5" target="_blank" rel="noopener"><span data-i18n="cl_fb">✎ ส่งไอเดีย</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="cl-overlay" id="fbOverlay">
+  <div class="cl-panel" style="max-width:460px">
+    <div class="cl-head">
+      <h2 data-i18n="fb_title">ส่งฟีดแบ็คถึงผู้พัฒนา</h2>
+      <button class="cl-close" id="fbClose" title="ปิด">✕</button>
+    </div>
+    <div class="cl-sub" data-i18n="fb_sub">อ่านทุกข้อความ และหลายฟีเจอร์ในโปรแกรมนี้ก็มาจากฟีดแบ็คแบบนี้แหละครับ</div>
+    <label for="fbType" data-i18n="fb_type">ประเภท</label>
+    <select id="fbType">
+      <option value="idea" data-i18n="fb_t_idea">อยากได้ฟีเจอร์ / ข้อเสนอแนะ</option>
+      <option value="bug" data-i18n="fb_t_bug">พบปัญหา / ใช้งานไม่ได้</option>
+      <option value="praise" data-i18n="fb_t_praise">ชมเชย / กำลังใจ</option>
+    </select>
+    <label for="fbMsg" data-i18n="fb_msg_lb" style="margin-top:10px">ข้อความ</label>
+    <textarea id="fbMsg" rows="4" maxlength="1000" data-i18n-ph="fb_msg_ph" placeholder=""></textarea>
+    <label for="fbContact" data-i18n="fb_contact_lb" style="margin-top:10px">ช่องทางติดต่อกลับ (ไม่บังคับ)</label>
+    <input type="text" id="fbContact" maxlength="200" data-i18n-ph="fb_contact_ph" placeholder="">
+    <input type="text" id="fbWebsite" tabindex="-1" autocomplete="off"
+      style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0" aria-hidden="true">
+    <div class="dim-note" data-i18n="fb_meta_note" style="margin-top:8px">ระบบแนบข้อมูลการใช้งานไปด้วย (เวอร์ชัน, ภาษา, ตู้ที่เลือก, จำนวนชิ้น) เพื่อช่วยให้แก้ปัญหาได้ตรงจุด</div>
+    <button class="btn btn-accent" id="fbSend" data-i18n="fb_send" style="width:100%; margin-top:12px">ส่งฟีดแบ็ค</button>
+    <div class="ep-flash" id="fbStatus" style="text-align:center"></div>
+    <div class="dim-note" style="text-align:center; margin-top:4px">
+      <a class="fb-alt" id="fbAlt" href="https://forms.gle/rznZFVyvEYBd4kNu5" target="_blank" rel="noopener" data-i18n="fb_alt">หรือส่งผ่าน Google Form แบบเดิม</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ============================================================
+   PURE-START : ข้อมูลมาตรฐาน + อัลกอริทึมจัดเรียง (ไม่พึ่ง DOM)
+   ============================================================ */
+var CONTAINER_PRESETS = [
+  {id:'20ft',  name:'ตู้คอนเทนเนอร์ 20 ฟุต', nameEn:'20 ft container',        L:5898,  W:2352, H:2393, payload:28200},
+  {id:'40ft',  name:'ตู้คอนเทนเนอร์ 40 ฟุต', nameEn:'40 ft container',        L:12032, W:2352, H:2393, payload:26700},
+  {id:'40hq',  name:'ตู้คอนเทนเนอร์ 40 ฟุต HQ', nameEn:'40 ft HQ (high cube)',     L:12032, W:2352, H:2698, payload:26500},
+  {id:'reef20',name:'ตู้เย็น (Reefer) 20 ฟุต', nameEn:'20 ft reefer',      L:5449,  W:2290, H:2244, payload:27400},
+  {id:'pick4', name:'รถกระบะตู้ทึบ 4 ล้อ', nameEn:'4-wheel box pickup (TH)',           L:2400,  W:1700, H:1700, payload:1100},
+  {id:'tr6',   name:'รถบรรทุก 6 ล้อ ตู้ทึบ', nameEn:'6-wheel box truck (TH)',         L:5500,  W:2200, H:2200, payload:5000},
+  {id:'tr10',  name:'รถบรรทุก 10 ล้อ ตู้ทึบ', nameEn:'10-wheel box truck (TH)',        L:7200,  W:2300, H:2400, payload:15000},
+  {id:'trail', name:'รถเทรลเลอร์ตู้ 40 ฟุต', nameEn:'40 ft trailer (TH)',         L:12000, W:2300, H:2500, payload:25000},
+  {id:'custom',name:'— กำหนดขนาดเอง —', nameEn:'— Custom size —',            L:0, W:0, H:0, payload:0}
+];
+
+var BOX_PRESETS = [
+  {name:'กล่องไปรษณีย์ ง (30×22×20 ซม.)', nameEn:'Post box D (30×22×20 cm)', shape:'box', l:300, w:220, h:200, weight:3},
+  {name:'กล่องไปรษณีย์ จ (40×24×17 ซม.)', nameEn:'Post box E (40×24×17 cm)', shape:'box', l:400, w:240, h:170, weight:4},
+  {name:'กล่อง Carton 60×40×40 ซม.', nameEn:'Carton 60×40×40 cm',      shape:'box', l:600, w:400, h:400, weight:12},
+  {name:'กล่อง Carton 50×40×30 ซม.', nameEn:'Carton 50×40×30 cm',      shape:'box', l:500, w:400, h:300, weight:8},
+  {name:'พาเลทพร้อมสินค้า 100×120×120 ซม.', nameEn:'Loaded pallet 100×120×120 cm', shape:'box', l:1200, w:1000, h:1200, weight:350},
+  {name:'ถังพลาสติก 200 ลิตร (Ø58×90 ซม.)', nameEn:'200 L drum (Ø58×90 cm)', shape:'cylinder', orient:'v', dia:580, h:900, weight:80},
+  {name:'ม้วนฟิล์ม/ท่อ วางนอน (Ø30×120 ซม.)', nameEn:'Film roll/pipe, lying (Ø30×120 cm)', shape:'cylinder', orient:'h', dia:300, h:1200, weight:25}
+];
+
+var MAX_UNITS = 5000;  /* เพดานจำนวนชิ้น — ส่วนที่เกินความจุตู้ถูกตัดเป็นตกค้างทันทีด้วย early-stop จึงรับจำนวนสูงได้ */
+var EPS = 0.5;
+
+function _ovXZ(ax,az,adx,adz, b){          /* พื้นที่ทับซ้อนบนระนาบพื้น */
+  var ox = Math.min(ax+adx, b.x+b.dx) - Math.max(ax, b.x);
+  var oz = Math.min(az+adz, b.z+b.dz) - Math.max(az, b.z);
+  return (ox>EPS && oz>EPS) ? ox*oz : 0;
+}
+
+/* ทดลองวางที่จุด (cx,cz) ด้วยขนาด dx,dz,dy — แรงโน้มถ่วงหาความสูง y ให้เอง
+   (สแกนรอบเดียว: เก็บชิ้นที่ทับซ้อนไว้เช็คฐานรองรับ ไม่ต้องสแกนซ้ำ) */
+var _ovP = [], _ovA = [];
+function _tryPlace(cx, cz, dx, dz, dy, cont, placed){
+  if(cx+dx > cont.L+EPS || cz+dz > cont.W+EPS) return null;
+  var y = 0, i, p, n = 0;
+  for(i=0;i<placed.length;i++){
+    p = placed[i];
+    var a = _ovXZ(cx,cz,dx,dz,p);
+    if(a > 0){
+      _ovP[n] = p; _ovA[n] = a; n++;
+      var top = p.y + p.dy;
+      if(top > y) y = top;
+    }
+  }
+  if(y+dy > cont.H+EPS) return null;
+  if(y > EPS){                              /* ต้องมีฐานรองรับ ≥ 55% และฐานต้องไม่ติดธง "ห้ามวางทับ" */
+    var sup = 0;
+    for(i=0;i<n;i++){
+      p = _ovP[i];
+      if(Math.abs(p.y+p.dy - y) < EPS){
+        if(p.noStack) return null;
+        sup += _ovA[i];
+      }
+    }
+    if(sup < 0.55*dx*dz) return null;
+  }
+  return {x:cx, y:y, z:cz, dx:dx, dz:dz, dy:dy};
+}
+
+/* ---------- โครงสร้างคำนวณแบบแบ่งงวด (ป้องกันเบราว์เซอร์ค้าง) ----------
+   packInit → packStepBatch (เรียกซ้ำจนเสร็จ) → packFinish                */
+function packInit(container, items, opts){
+  var units = [], truncated = false;
+  items.forEach(function(it, idx){
+    var horiz = (it.shape==='cylinder' && it.orient==='h');
+    var dims = (it.shape==='cylinder')
+      ? (horiz ? {dx:it.h, dz:it.dia, dy:it.dia} : {dx:it.dia, dz:it.dia, dy:it.h})
+      : {dx:it.l,  dz:it.w,  dy:it.h};
+    for(var q=0; q<it.qty; q++){
+      if(units.length >= MAX_UNITS){ truncated = true; return; }
+      units.push({
+        idx:idx, shape:it.shape, orient:(it.shape==='cylinder' ? (it.orient||'v') : null),
+        weight:it.weight||0,
+        dx:dims.dx, dz:dims.dz, dy:dims.dy,
+        rotatable:((it.shape==='box' || horiz) && !!it.rotatable),
+        noStack:!!it.noStack
+      });
+    }
+  });
+
+  /* โหมดลำดับ: auto = ของหนักลงก่อน (อยู่ล่าง/ในสุด) → ปริมาตรใหญ่ก่อน
+     entry = คงลำดับตามรายการที่กรอก (บน→ล่าง) สำหรับงานที่ลำดับโหลดสำคัญ */
+  var order = (opts && opts.order) === 'entry' ? 'entry' : 'auto';
+  if(order === 'auto'){
+    units.sort(function(a,b){
+      return (b.weight-a.weight) || (b.dx*b.dy*b.dz - a.dx*a.dy*a.dz) || (a.idx-b.idx);
+    });
+  }
+
+  return {
+    container:container, units:units, i:0, truncated:truncated, order:order,
+    placed:[], unplaced:{},
+    /* pointTop = ความสูงกองสินค้า ณ จุด candidate (แคชไว้เพื่อข้ามจุดที่เต็มเพดานทันที) */
+    cands:[{x:0, z:0, pointTop:0}], candSet:{'0_0':1}, candsSorted:true,
+    minDy: units.length ? units.reduce(function(m,u){ return Math.min(m, u.dy); }, Infinity) : 0
+  };
+}
+
+function packStepBatch(state, batch){
+  var container = state.container, placed = state.placed;
+  var end = Math.min(state.i + (batch||50), state.units.length);
+
+  for(; state.i < end; state.i++){
+    var u = state.units[state.i];
+
+    /* Early-stop: ชิ้นขนาดเดียวกันเป๊ะที่เพิ่งค้นแล้ววางไม่ลง และยังไม่มีการวางชิ้นใดเพิ่ม
+       สภาพตู้ไม่เปลี่ยน → ผลค้นย่อมเหมือนเดิม ตัดเป็นตกค้างทันที (ทำให้จำนวนชิ้นมหาศาลไม่หน่วงเครื่อง) */
+    var fkey = u.dx+'_'+u.dz+'_'+u.dy+'_'+(u.rotatable?1:0);
+    if(state.failKey === fkey){
+      state.unplaced[u.idx] = (state.unplaced[u.idx]||0) + 1;
+      continue;
+    }
+
+    /* เรียง candidate ตาม x เพื่อตัดการค้นหา และคัดจุดที่กองเต็มเพดานทิ้ง:
+       เมื่อได้ตำแหน่งที่ x ต่ำแล้ว candidate ที่ x สูงกว่าย่อมแพ้เสมอ (เกณฑ์ x → y → z) */
+    if(!state.candsSorted){
+      state.cands = state.cands.filter(function(cd){
+        return cd.pointTop + state.minDy <= container.H + EPS;
+      });
+      state.cands.sort(function(a,b){ return (a.x-b.x) || (a.z-b.z); });
+      state.candsSorted = true;
+    }
+    var cands = state.cands;
+
+    var best = null;
+    for(var c=0; c<cands.length; c++){
+      var cd = cands[c];
+      if(best && cd.x > best.x+EPS) break;               /* จุดที่ลึกกว่าคำตอบปัจจุบัน: หยุดค้น */
+      if(cd.pointTop + u.dy > container.H+EPS) continue; /* กอง ณ จุดนี้สูงจนชิ้นนี้ไม่มีทางลง: ข้าม */
+      var rots = u.rotatable && Math.abs(u.dx-u.dz)>EPS
+        ? [[u.dx,u.dz],[u.dz,u.dx]] : [[u.dx,u.dz]];
+      for(var r=0; r<rots.length; r++){
+        var pos = _tryPlace(cd.x, cd.z, rots[r][0], rots[r][1], u.dy, container, placed);
+        if(pos && (!best ||
+            pos.x < best.x-EPS ||
+            (Math.abs(pos.x-best.x)<EPS && pos.y < best.y-EPS) ||
+            (Math.abs(pos.x-best.x)<EPS && Math.abs(pos.y-best.y)<EPS && pos.z < best.z-EPS))){
+          best = pos;
+          best._rot = r;
+        }
+      }
+    }
+    if(best){
+      state.failKey = null;   /* สภาพตู้เปลี่ยน — เปิดให้ชนิดที่เคยวางไม่ลงได้ลองใหม่ */
+      best.idx = u.idx; best.shape = u.shape; best.weight = u.weight;
+      best.noStack = u.noStack; best.orient = u.orient;
+      best.axis = (u.shape==='cylinder' && u.orient==='h') ? (best._rot===1 ? 'z' : 'x') : null;
+      best.order = placed.length;
+      placed.push(best);
+
+      /* อัปเดตแคชความสูงของทุกจุดที่อยู่ใต้ชิ้นที่เพิ่งวาง */
+      var bTop = best.y + best.dy;
+      for(var ci=0; ci<cands.length; ci++){
+        var cc = cands[ci];
+        if(cc.x > best.x-EPS && cc.x < best.x+best.dx-EPS &&
+           cc.z > best.z-EPS && cc.z < best.z+best.dz-EPS &&
+           bTop > cc.pointTop){
+          cc.pointTop = bTop;
+        }
+      }
+      [[best.x+best.dx, best.z], [best.x, best.z+best.dz]].forEach(function(nc){
+        if(nc[0] < container.L-EPS && nc[1] < container.W-EPS){
+          var k = Math.round(nc[0])+'_'+Math.round(nc[1]);
+          if(!state.candSet[k]){
+            state.candSet[k]=1;
+            /* หา pointTop เริ่มต้นของจุดใหม่จากชิ้นที่วางแล้ว */
+            var pt = 0;
+            for(var pi=0; pi<placed.length; pi++){
+              var pp = placed[pi];
+              if(nc[0] > pp.x-EPS && nc[0] < pp.x+pp.dx-EPS &&
+                 nc[1] > pp.z-EPS && nc[1] < pp.z+pp.dz-EPS){
+                var t2 = pp.y+pp.dy;
+                if(t2 > pt) pt = t2;
+              }
+            }
+            state.cands.push({x:nc[0], z:nc[1], pointTop:pt});
+            state.candsSorted = false;
+          }
+        }
+      });
+    }else{
+      state.failKey = fkey;
+      state.unplaced[u.idx] = (state.unplaced[u.idx]||0) + 1;
+    }
+  }
+  return state.i >= state.units.length;   /* true = คำนวณครบแล้ว */
+}
+
+function packFinish(state){
+  var container = state.container, placed = state.placed;
+  placed.forEach(function(p){ p.onHCyl = false; p.onVCyl = false; });
+
+  /* ตรวจจับชิ้นที่ถูกวางทับบนทรงกระบอก
+     - แนวนอน: หน้างานต้องใช้ไม้หมอน/ลิ่มกันกลิ้ง
+     - แนวตั้ง: ควรรองแผ่นไม้/พาเลทคั่นชั้น เพราะขอบบนถังเป็นวงแหวน */
+  var hcylStack = 0, vcylStack = 0;
+  placed.forEach(function(q){
+    if(q.y <= EPS) return;
+    var onH = false, onV = false;
+    for(var i=0; i<placed.length; i++){
+      var p = placed[i];
+      if(p !== q && p.shape==='cylinder'
+         && Math.abs(p.y+p.dy - q.y) < EPS && _ovXZ(q.x,q.z,q.dx,q.dz,p) > 0){
+        if(p.orient==='h') onH = true;
+        else onV = true;
+      }
+    }
+    if(onH){ q.onHCyl = true; hcylStack++; }
+    if(onV){ q.onVCyl = true; vcylStack++; }
+  });
+
+  /* สรุปสถิติ — ปริมาตรจริงของทรงกระบอกใช้ πr²h */
+  var vol = 0, wt = 0;
+  placed.forEach(function(p){
+    if(p.shape==='cylinder'){
+      var dia = (p.orient==='h') ? p.dy : p.dx;
+      var len = (p.orient==='h') ? (p.axis==='z' ? p.dz : p.dx) : p.dy;
+      vol += Math.PI/4*dia*dia*len;
+    }else{
+      vol += p.dx*p.dy*p.dz;
+    }
+    wt += p.weight;
+  });
+  var cvol = container.L*container.W*container.H;
+
+  /* แบ่งขั้นตอนโหลด: ชนิดเดียวกันติดกัน = ขั้นเดียว
+     ขนาดขั้นปรับตามจำนวนชิ้น เพื่อให้ PDF ไม่เกินราว 60 ขั้นแม้ชิ้นหลักพัน */
+  var maxPer = Math.max(16, Math.ceil(placed.length/60));
+  var steps = [];
+  placed.forEach(function(p, i){
+    var last = steps[steps.length-1];
+    if(!last || last.idx !== p.idx || (i - last.from) >= maxPer){
+      steps.push({idx:p.idx, from:i, to:i+1});
+    }else last.to = i+1;
+  });
+
+  return {
+    container:container, order:state.order || 'auto',
+    placed:placed, steps:steps, unplaced:state.unplaced, truncated:state.truncated,
+    totalWeight:wt, utilization: cvol>0 ? vol/cvol : 0,
+    totalUnits:state.units.length, hcylStack:hcylStack, vcylStack:vcylStack
+  };
+}
+
+/* เวอร์ชันเรียกครั้งเดียวจบ (ใช้ทดสอบ/งานเบา) */
+function packCargo(container, items, opts){
+  var st = packInit(container, items, opts);
+  while(!packStepBatch(st, 1e9)){}
+  return packFinish(st);
+}
+
+/* ---------- โหมดแก้ไขด้วยตนเอง (Manual Edit) ---------- */
+function sumUnplaced(u){ var s=0; for(var k in u) s+=u[k]; return s; }
+
+/* วางทุกชิ้นลงตามแรงโน้มถ่วงใหม่ จากชั้นล่างขึ้นบน (คงตำแหน่ง x,z เดิม) */
+function reGravity(placed){
+  var order = placed.slice().sort(function(a,b){ return a.y-b.y; });
+  var done = [];
+  order.forEach(function(p){
+    var y = 0;
+    for(var i=0;i<done.length;i++){
+      var q = done[i];
+      if(_ovXZ(p.x,p.z,p.dx,p.dz,q) > 0){
+        var t = q.y+q.dy;
+        if(t > y) y = t;
+      }
+    }
+    p.y = y;
+    done.push(p);
+  });
+}
+
+function _coll3D(x,y,z,dx,dy,dz,q){
+  return x < q.x+q.dx-EPS && q.x < x+dx-EPS &&
+         y < q.y+q.dy-EPS && q.y < y+dy-EPS &&
+         z < q.z+q.dz-EPS && q.z < z+dz-EPS;
+}
+
+/* ขยับทีละก้าว — คืน null เมื่อสำเร็จ หรือข้อความเหตุผลเมื่อไม่ได้ */
+function manualNudge(p, mx, mz, cont, placed){
+  var nx = p.x+mx, nz = p.z+mz;
+  if(nx < -EPS || nz < -EPS || nx+p.dx > cont.L+EPS || nz+p.dz > cont.W+EPS) return 'err_wall';
+  for(var i=0;i<placed.length;i++){
+    var q = placed[i];
+    if(q !== p && _coll3D(nx,p.y,nz,p.dx,p.dy,p.dz,q)) return 'err_coll';
+  }
+  p.x = Math.max(0,nx); p.z = Math.max(0,nz);
+  reGravity(placed);
+  return null;
+}
+
+/* เลื่อนชิดจนสุด — หยุดที่ผนังหรือชิ้นแรกที่ขวาง (ระดับความสูงเดียวกัน) */
+function manualSweep(p, dir, cont, placed){
+  var yOv = function(q){ return q.y < p.y+p.dy-EPS && p.y < q.y+q.dy-EPS; };
+  var zOv = function(q){ return q.z < p.z+p.dz-EPS && p.z < q.z+q.dz-EPS; };
+  var xOv = function(q){ return q.x < p.x+p.dx-EPS && p.x < q.x+q.dx-EPS; };
+  var i, q, lim;
+  if(dir==='x-'){
+    lim = 0;
+    for(i=0;i<placed.length;i++){ q=placed[i];
+      if(q!==p && yOv(q) && zOv(q) && q.x+q.dx <= p.x+EPS && q.x+q.dx > lim) lim = q.x+q.dx; }
+    p.x = lim;
+  }else if(dir==='x+'){
+    lim = cont.L - p.dx;
+    for(i=0;i<placed.length;i++){ q=placed[i];
+      if(q!==p && yOv(q) && zOv(q) && q.x >= p.x+p.dx-EPS && q.x-p.dx < lim) lim = q.x-p.dx; }
+    p.x = Math.max(0, lim);
+  }else if(dir==='z-'){
+    lim = 0;
+    for(i=0;i<placed.length;i++){ q=placed[i];
+      if(q!==p && yOv(q) && xOv(q) && q.z+q.dz <= p.z+EPS && q.z+q.dz > lim) lim = q.z+q.dz; }
+    p.z = lim;
+  }else{
+    lim = cont.W - p.dz;
+    for(i=0;i<placed.length;i++){ q=placed[i];
+      if(q!==p && yOv(q) && xOv(q) && q.z >= p.z+p.dz-EPS && q.z-p.dz < lim) lim = q.z-p.dz; }
+    p.z = Math.max(0, lim);
+  }
+  reGravity(placed);
+}
+
+/* หมุน 90 องศารอบมุมเดิม (สลับกว้าง-ยาว) */
+function manualRotate(p, cont, placed){
+  if(p.shape==='cylinder' && p.orient!=='h') return 'err_rot_vstand';
+  var ndx = p.dz, ndz = p.dx;
+  if(p.x+ndx > cont.L+EPS || p.z+ndz > cont.W+EPS) return 'err_rot_wall';
+  for(var i=0;i<placed.length;i++){
+    var q = placed[i];
+    if(q !== p && _coll3D(p.x,p.y,p.z,ndx,p.dy,ndz,q)) return 'err_rot_coll';
+  }
+  p.dx = ndx; p.dz = ndz;
+  if(p.shape==='cylinder' && p.orient==='h') p.axis = (p.axis==='x') ? 'z' : 'x';
+  reGravity(placed);
+  return null;
+}
+
+/* ดูดขอบชิ้นเข้าหาผนังตู้และขอบชิ้นข้างเคียง ภายในระยะ snap (มม.) */
+function dragSnap(p, nx, nz, cont, placed, snap){
+  nx = Math.max(0, Math.min(cont.L - p.dx, nx));
+  nz = Math.max(0, Math.min(cont.W - p.dz, nz));
+  var bestX = nx, bdx = snap + 1, bestZ = nz, bdz = snap + 1;
+  var tryX = function(v){ var d = Math.abs(v - nx); if(d <= snap && d < bdx){ bdx = d; bestX = v; } };
+  var tryZ = function(v){ var d = Math.abs(v - nz); if(d <= snap && d < bdz){ bdz = d; bestZ = v; } };
+  tryX(0); tryX(cont.L - p.dx);
+  tryZ(0); tryZ(cont.W - p.dz);
+  for(var i=0; i<placed.length; i++){
+    var q = placed[i]; if(q === p) continue;
+    tryX(q.x + q.dx); tryX(q.x - p.dx); tryX(q.x); tryX(q.x + q.dx - p.dx);
+    tryZ(q.z + q.dz); tryZ(q.z - p.dz); tryZ(q.z); tryZ(q.z + q.dz - p.dz);
+  }
+  return {
+    x: Math.max(0, Math.min(cont.L - p.dx, bestX)),
+    z: Math.max(0, Math.min(cont.W - p.dz, bestZ))
+  };
+}
+
+/* พรีวิวผลการปล่อยชิ้น ณ (nx,nz): หา y ตามแรงโน้มถ่วง + ตรวจว่าวางได้ไหม
+   (เกินเพดานตู้ หรือจะไปนั่งทับชิ้นที่ติดธงห้ามวางทับ = วางไม่ได้) */
+function dragPreview(p, nx, nz, cont, placed){
+  var y = 0, i, q;
+  for(i=0; i<placed.length; i++){
+    q = placed[i];
+    if(q !== p && _ovXZ(nx, nz, p.dx, p.dz, q) > 0){
+      var t = q.y + q.dy;
+      if(t > y) y = t;
+    }
+  }
+  var valid = (y + p.dy <= cont.H + EPS);
+  if(valid && y > EPS){
+    for(i=0; i<placed.length; i++){
+      q = placed[i];
+      if(q !== p && q.noStack && Math.abs(q.y+q.dy - y) < EPS && _ovXZ(nx, nz, p.dx, p.dz, q) > 0){
+        valid = false; break;
+      }
+    }
+  }
+  return {x:nx, z:nz, y:y, valid:valid};
+}
+
+/* ลองวางชิ้นตกค้างเพิ่ม โดยไม่ขยับชิ้นที่วางอยู่แล้ว */
+function packMoreUnits(cont, placed, unplaced, items, order){
+  var units = [];
+  Object.keys(unplaced).forEach(function(k){
+    var it = items[+k]; if(!it || !unplaced[k]) return;
+    var horiz = (it.shape==='cylinder' && it.orient==='h');
+    var dims = (it.shape==='cylinder')
+      ? (horiz ? {dx:it.h, dz:it.dia, dy:it.dia} : {dx:it.dia, dz:it.dia, dy:it.h})
+      : {dx:it.l, dz:it.w, dy:it.h};
+    for(var q=0; q<unplaced[k]; q++){
+      units.push({idx:+k, shape:it.shape, orient:(it.shape==='cylinder' ? (it.orient||'v') : null),
+        weight:it.weight||0, dx:dims.dx, dz:dims.dz, dy:dims.dy,
+        rotatable:((it.shape==='box'||horiz) && !!it.rotatable), noStack:!!it.noStack});
+    }
+  });
+  if(!units.length) return {added:0, unplaced:unplaced};
+  if(order !== 'entry'){
+    units.sort(function(a,b){
+      return (b.weight-a.weight) || (b.dx*b.dy*b.dz - a.dx*a.dy*a.dz) || (a.idx-b.idx);
+    });
+  }
+
+  /* สร้าง candidate จากมุมของชิ้นที่วางอยู่ แล้วหา pointTop ของแต่ละจุด */
+  var cset = {'0_0':1}, cands = [{x:0, z:0, pointTop:0}];
+  placed.forEach(function(b){
+    [[b.x+b.dx, b.z], [b.x, b.z+b.dz], [b.x, b.z]].forEach(function(nc){
+      if(nc[0] < cont.L-EPS && nc[1] < cont.W-EPS){
+        var k = Math.round(nc[0])+'_'+Math.round(nc[1]);
+        if(!cset[k]){ cset[k]=1; cands.push({x:nc[0], z:nc[1], pointTop:0}); }
+      }
+    });
+  });
+  cands.forEach(function(cd){
+    var pt = 0;
+    for(var i=0;i<placed.length;i++){
+      var pp = placed[i];
+      if(cd.x > pp.x-EPS && cd.x < pp.x+pp.dx-EPS && cd.z > pp.z-EPS && cd.z < pp.z+pp.dz-EPS){
+        var t = pp.y+pp.dy; if(t > pt) pt = t;
+      }
+    }
+    cd.pointTop = pt;
+  });
+
+  var st = {container:cont, units:units, i:0, truncated:false, placed:placed, unplaced:{},
+    cands:cands, candSet:cset, candsSorted:false,
+    minDy: units.reduce(function(m,u){ return Math.min(m,u.dy); }, Infinity)};
+  var before = placed.length;
+  while(!packStepBatch(st, 1e9)){}
+  return {added: placed.length-before, unplaced: st.unplaced};
+}
+/* PURE-END */
+
+/* ============================================================
+   โลโก้ช่อง คุยกับไออี (ฝังในไฟล์ ไม่ต้องพึ่งอินเทอร์เน็ต)
+   ============================================================ */
+var CH_LOGO = 'data:image/jpeg;base64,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';
+var chLogoImg = new Image();
+chLogoImg.src = CH_LOGO;
+
+/* ============================================================
+   ข้อมูลตัวอย่าง (Mock) — งานส่งของโรงงานพลาสติก ด้วยรถ 6 ล้อ
+   ============================================================ */
+var MOCK_EN = ['200 L resin drum','Shrink film roll (lying)','Box A — molded parts','Box B — mold spares','Box C — packaging film','Box D — light goods'];
+var items = [
+  {name:'ถังเม็ดพลาสติก 200 ลิตร', shape:'cylinder', dia:580, h:900,  weight:80, qty:8,  color:'#FFC53D', rotatable:false, noStack:true,  orient:'v'},
+  {name:'ม้วนฟิล์มหด (วางนอน)',    shape:'cylinder', dia:300, h:1200, weight:25, qty:10, color:'#4FD8E0', rotatable:true,  noStack:false, orient:'h'},
+  {name:'กล่อง A ชิ้นงานฉีดสำเร็จ', shape:'box', l:600, w:400, h:400, weight:12, qty:40, color:'#3D8BFF', rotatable:true,  noStack:false},
+  {name:'กล่อง B อะไหล่แม่พิมพ์',   shape:'box', l:500, w:400, h:300, weight:15, qty:48, color:'#FF7A2F', rotatable:true,  noStack:false},
+  {name:'กล่อง C ฟิล์มแพ็คเกจจิ้ง', shape:'box', l:400, w:300, h:300, weight:6,  qty:60, color:'#3ECF8E', rotatable:true,  noStack:false},
+  {name:'กล่อง D สินค้าน้ำหนักเบา', shape:'box', l:450, w:450, h:350, weight:4,  qty:36, color:'#A06BFF', rotatable:true,  noStack:false}
+];
+var selectedContainerId = 'tr6';
+var lastResult = null;
+
+/* ============================================================
+   UI : ตู้ / รายการสินค้า / ฟอร์ม
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+
+function getContainer(){
+  var p = CONTAINER_PRESETS.find(function(c){ return c.id===selectedContainerId; });
+  if(p.id==='custom'){
+    return {name:T('cont_custom_name'), L:+$('ccL').value||1, W:+$('ccW').value||1,
+            H:+$('ccH').value||1, payload:+$('ccP').value||1};
+  }
+  return {name:(LANG==='en' && p.nameEn) ? p.nameEn : p.name, L:p.L, W:p.W, H:p.H, payload:p.payload};
+}
+
+function refreshContainerInfo(){
+  var c = getContainer();
+  $('containerInfo').textContent =
+    T('info_container', c.L, c.W, c.H, (c.L*c.W*c.H/1e9).toFixed(1), c.payload.toLocaleString());
+}
+
+function initContainerSel(){
+  var sel = $('containerSel');
+  initContainerSel.refresh = function(){
+    var keep = sel.value;
+    sel.innerHTML = '';
+    CONTAINER_PRESETS.forEach(function(c){
+      var o = document.createElement('option');
+      o.value = c.id;
+      o.textContent = (LANG==='en' && c.nameEn) ? c.nameEn : c.name;
+      sel.appendChild(o);
+    });
+    sel.value = keep;
+  };
+  CONTAINER_PRESETS.forEach(function(c){
+    var o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = (LANG==='en' && c.nameEn) ? c.nameEn : c.name;
+    sel.appendChild(o);
+  });
+  sel.value = selectedContainerId;
+  sel.onchange = function(){
+    selectedContainerId = sel.value;
+    $('customContainer').classList.toggle('hidden', sel.value!=='custom');
+    refreshContainerInfo();
+  };
+  ['ccL','ccW','ccH','ccP'].forEach(function(id){ $(id).oninput = refreshContainerInfo; });
+  refreshContainerInfo();
+}
+
+function initBoxPresetSel(){
+  var sel = $('boxPresetSel');
+  initBoxPresetSel.refresh = function(){
+    var keep = sel.value;
+    sel.innerHTML = '';
+    var o0 = document.createElement('option');
+    o0.value = ''; o0.textContent = T('bp_manual');
+    sel.appendChild(o0);
+    BOX_PRESETS.forEach(function(b, i){
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = (LANG==='en' && b.nameEn) ? b.nameEn : b.name;
+      sel.appendChild(o);
+    });
+    sel.value = keep;
+  };
+  var o0 = document.createElement('option');
+  o0.value = ''; o0.textContent = T('bp_manual');
+  sel.appendChild(o0);
+  BOX_PRESETS.forEach(function(b, i){
+    var o = document.createElement('option');
+    o.value = i;
+    o.textContent = (LANG==='en' && b.nameEn) ? b.nameEn : b.name;
+    sel.appendChild(o);
+  });
+  sel.onchange = function(){
+    if(sel.value==='') return;
+    var b = BOX_PRESETS[+sel.value];
+    $('fName').value = (LANG==='en' && b.nameEn) ? b.nameEn : b.name;
+    $('fShape').value = (b.shape==='box') ? 'box' : (b.orient==='h' ? 'cyl_h' : 'cyl_v');
+    $('fShape').onchange();
+    if(b.shape==='box'){ $('fL').value=b.l; $('fW').value=b.w; $('fH').value=b.h; }
+    else{ $('fDia').value=b.dia; $('fCH').value=b.h; }
+    $('fWt').value = b.weight;
+  };
+}
+
+function renderItemRows(){
+  var tb = $('itemRows');
+  tb.innerHTML = '';
+  if(items.length===0){
+    tb.innerHTML = '<tr><td class="dm" style="padding:12px 4px">'+T('it_empty')+'</td></tr>';
+    return;
+  }
+  items.forEach(function(it, i){
+    var tr = document.createElement('tr');
+    var dims = it.shape==='cylinder'
+      ? T('it_cyl', it.dia, (it.orient==='h' ? T('it_h_word') : T('it_v_word')), it.h)
+      : it.l+' × '+it.w+' × '+it.h+' '+(LANG==='en'?'mm':'มม.');
+    var tags = '';
+    if(it.shape==='cylinder') tags += '<span class="tag">'+(it.orient==='h' ? T('tag_h') : T('tag_v'))+'</span>';
+    if(it.noStack) tags += '<span class="tag">'+T('tag_nostack')+'</span>';
+    if(it.rotatable && (it.shape==='box' || it.orient==='h')) tags += '<span class="tag">'+T('tag_rot')+'</span>';
+    tr.innerHTML =
+      '<td style="width:20px"><span class="dot" style="background:'+it.color+'"></span></td>' +
+      '<td><div class="nm">'+it.name+'</div><div class="dm">'+dims+' · '+it.weight+' '+T('u_kg')+'/'+T('u_pcs')+'</div><div>'+tags+'</div></td>' +
+      '<td style="text-align:right; white-space:nowrap"><input type="number" class="qty-in" min="1" max="5000" value="'+it.qty+'" data-i="'+i+'" title="'+T('tt_qty')+'"> '+T('u_pcs')+'</td>' +
+      '<td style="width:52px; white-space:nowrap">' +
+        '<button class="del mvup" title="'+T('tt_up')+'" data-i="'+i+'">▲</button>' +
+        '<button class="del mvdn" title="'+T('tt_dn')+'" data-i="'+i+'">▼</button>' +
+      '</td>' +
+      '<td style="width:28px"><button class="del rm" title="'+T('tt_rm')+'" data-i="'+i+'">✕</button></td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('.qty-in').forEach(function(inp){
+    inp.onchange = function(){
+      var i = +inp.dataset.i;
+      var v = Math.max(1, Math.min(5000, Math.round(+inp.value || 1)));
+      inp.value = v;
+      if(items[i] && items[i].qty !== v){
+        items[i].qty = v;
+        track('edit_qty', {after_pack: !!lastResult});
+        schedulePack();   /* มีผลจัดเรียงอยู่ → คำนวณใหม่ให้เอง */
+      }
+    };
+    /* กันตารางถูกวาดใหม่ระหว่างพิมพ์ (เราอัปเดตเมื่อ change เท่านั้น) */
+    inp.onclick = function(e){ e.stopPropagation(); };
+  });
+  tb.querySelectorAll('.rm').forEach(function(b){
+    b.onclick = function(){ items.splice(+b.dataset.i, 1); renderItemRows(); };
+  });
+  tb.querySelectorAll('.mvup').forEach(function(b){
+    b.onclick = function(){
+      var i = +b.dataset.i;
+      if(i > 0){ var tmp = items[i-1]; items[i-1] = items[i]; items[i] = tmp; renderItemRows(); }
+    };
+  });
+  tb.querySelectorAll('.mvdn').forEach(function(b){
+    b.onclick = function(){
+      var i = +b.dataset.i;
+      if(i < items.length-1){ var tmp = items[i+1]; items[i+1] = items[i]; items[i] = tmp; renderItemRows(); }
+    };
+  });
+}
+
+var COLOR_CYCLE = ['#3D8BFF','#FF7A2F','#3ECF8E','#FFC53D','#A06BFF','#FF6191','#4FD8E0','#B5CC3B'];
+function initForm(){
+  var syncShapeUI = function(){
+    var v = $('fShape').value;
+    var cyl = (v !== 'box');
+    var vert = (v === 'cyl_v');
+    $('boxDims').classList.toggle('hidden', cyl);
+    $('cylDims').classList.toggle('hidden', !cyl);
+    $('fCHLabel').textContent = (v === 'cyl_h') ? T('lb_len') : T('lb_h');
+    /* แสดง checkbox หมุนทุกรูปทรงเพื่อความสม่ำเสมอ —
+       ทรงกระบอกวางตั้งฐานเป็นวงกลม การหมุนไม่มีผล จึงปิดใช้งานพร้อมอธิบาย */
+    if(vert){
+      $('fRot').checked = false;
+      $('fRot').disabled = true;
+      $('rotLabel').textContent = T('rot_lb_vstand');
+      $('rotWrap').style.opacity = '0.45';
+    }else{
+      $('fRot').disabled = false;
+      $('fRot').checked = true;
+      $('rotLabel').textContent = T('rot_lb_norm');
+      $('rotWrap').style.opacity = '1';
+    }
+  };
+  $('fShape').onchange = syncShapeUI;
+  $('btnAdd').onclick = function(){
+    var v = $('fShape').value;
+    var shape = (v === 'box') ? 'box' : 'cylinder';
+    var name = $('fName').value.trim() || (T('def_item')+' '+(items.length+1));
+    var it = {
+      name:name, shape:shape, color:$('fColor').value,
+      weight:Math.max(0, +$('fWt').value||0),
+      qty:Math.max(1, Math.round(+$('fQty').value||1)),
+      rotatable:$('fRot').checked, noStack:$('fNoStack').checked
+    };
+    if(shape==='cylinder'){
+      it.dia = Math.max(1, +$('fDia').value||1);
+      it.h   = Math.max(1, +$('fCH').value||1);
+      it.orient = (v === 'cyl_h') ? 'h' : 'v';
+      if(it.orient!=='h') it.rotatable = false;
+    }else{
+      it.l = Math.max(1, +$('fL').value||1);
+      it.w = Math.max(1, +$('fW').value||1);
+      it.h = Math.max(1, +$('fH').value||1);
+    }
+    items.push(it);
+    renderItemRows();
+    $('fName').value = '';
+    $('boxPresetSel').value = '';
+    $('fColor').value = COLOR_CYCLE[items.length % COLOR_CYCLE.length];
+  };
+}
+
+/* ============================================================
+   Three.js : ฉาก 3 มิติ
+   ============================================================ */
+var scene, camera, renderer, meshes = [], containerGroup = null, cargoGroup = null;
+var orbit = {theta:-0.9, phi:1.05, dist:10, target:new THREE.Vector3()};
+var S = 0.001; /* มม. → เมตร */
+
+function initThree(){
+  var canvas = $('c3d');
+  renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, 1, 0.05, 500);
+
+  scene.add(new THREE.HemisphereLight(0xEAF2FF, 0x30281E, 0.95));
+  var dir = new THREE.DirectionalLight(0xFFFFFF, 0.75);
+  dir.position.set(6, 10, 4);
+  scene.add(dir);
+  var dir2 = new THREE.DirectionalLight(0xFFD9B0, 0.25);
+  dir2.position.set(-5, 4, -6);
+  scene.add(dir2);
+
+  bindOrbit(canvas);
+  window.addEventListener('resize', resize3d);
+  resize3d();
+  (function loop(){ requestAnimationFrame(loop); applyOrbit(); renderer.render(scene, camera); })();
+}
+
+function resize3d(){
+  var canvas = $('c3d');
+  var w = canvas.clientWidth || canvas.parentElement.clientWidth;
+  var h = canvas.clientHeight || canvas.parentElement.clientHeight;
+  if(w===0 || h===0) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  camera.updateProjectionMatrix();
+}
+
+function applyOrbit(){
+  orbit.phi = Math.max(0.12, Math.min(Math.PI/2-0.02, orbit.phi));
+  var sp = Math.sin(orbit.phi), cp = Math.cos(orbit.phi);
+  camera.position.set(
+    orbit.target.x + orbit.dist*sp*Math.cos(orbit.theta),
+    orbit.target.y + orbit.dist*cp,
+    orbit.target.z + orbit.dist*sp*Math.sin(orbit.theta)
+  );
+  camera.lookAt(orbit.target);
+}
+
+var pieceDragActive = false;  /* true = กำลังลากชิ้นสินค้า → กล้องต้องนิ่ง */
+
+function bindOrbit(el){
+  var drag = false, px = 0, py = 0, pinch = 0;
+  el.addEventListener('mousedown', function(e){ if(pieceDragActive) return; drag=true; px=e.clientX; py=e.clientY; });
+  window.addEventListener('mouseup', function(){ drag=false; });
+  window.addEventListener('mousemove', function(e){
+    if(pieceDragActive){ drag=false; return; }
+    if(!drag) return;
+    orbit.theta += (e.clientX-px)*0.006;
+    orbit.phi   -= (e.clientY-py)*0.006;
+    px=e.clientX; py=e.clientY;
+  });
+  el.addEventListener('wheel', function(e){
+    e.preventDefault();
+    orbit.dist = Math.max(1.5, Math.min(80, orbit.dist * (e.deltaY>0 ? 1.1 : 0.9)));
+  }, {passive:false});
+  el.addEventListener('touchstart', function(e){
+    if(pieceDragActive){ drag=false; return; }
+    if(e.touches.length===1){ drag=true; px=e.touches[0].clientX; py=e.touches[0].clientY; }
+    else if(e.touches.length===2){
+      pinch = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+    }
+  }, {passive:true});
+  el.addEventListener('touchmove', function(e){
+    if(pieceDragActive){ drag=false; e.preventDefault(); return; }
+    if(e.touches.length===1 && drag){
+      orbit.theta += (e.touches[0].clientX-px)*0.007;
+      orbit.phi   -= (e.touches[0].clientY-py)*0.007;
+      px=e.touches[0].clientX; py=e.touches[0].clientY;
+    }else if(e.touches.length===2){
+      var d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      if(pinch>0) orbit.dist = Math.max(1.5, Math.min(80, orbit.dist * pinch/d));
+      pinch = d;
+    }
+    e.preventDefault();
+  }, {passive:false});
+  el.addEventListener('touchend', function(){ drag=false; pinch=0; });
+}
+
+function makeLabelSprite(text){
+  var cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 128;
+  var ctx = cv.getContext('2d');
+  ctx.font = '600 52px Kanit, Sarabun, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#FF7A2F';
+  ctx.fillText(text, 256, 64);
+  var tex = new THREE.CanvasTexture(cv);
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false}));
+  sp.scale.set(1.6, 0.4, 1);
+  return sp;
+}
+
+function buildContainerMesh(c){
+  if(containerGroup) scene.remove(containerGroup);
+  containerGroup = new THREE.Group();
+  var L=c.L*S, W=c.W*S, H=c.H*S;
+
+  var edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(L, H, W)),
+    new THREE.LineBasicMaterial({color:0xFF7A2F})
+  );
+  edges.position.set(L/2, H/2, W/2);
+  containerGroup.add(edges);
+
+  var floor = new THREE.Mesh(
+    new THREE.BoxGeometry(L, 0.02, W),
+    new THREE.MeshLambertMaterial({color:0x2A3648})
+  );
+  floor.position.set(L/2, -0.011, W/2);
+  containerGroup.add(floor);
+
+  /* ผนังหัวตู้ (x=0) โปร่งบาง เพื่อบอกทิศทาง */
+  var wall = new THREE.Mesh(
+    new THREE.PlaneGeometry(W, H),
+    new THREE.MeshBasicMaterial({color:0xFF7A2F, transparent:true, opacity:0.07, side:THREE.DoubleSide})
+  );
+  wall.rotation.y = Math.PI/2;
+  wall.position.set(0.001, H/2, W/2);
+  containerGroup.add(wall);
+
+  var lb = makeLabelSprite(T('spr_door'));
+  lb.position.set(L+0.35, H*0.55, W/2);
+  containerGroup.add(lb);
+
+  scene.add(containerGroup);
+  orbit.target.set(L/2, H/2.6, W/2);
+  orbit.dist = Math.max(L, W, H)*1.9 + 1.2;
+  orbit.theta = -0.85; orbit.phi = 1.02;
+}
+
+/* วาดชื่อสินค้าลงผิวกล่อง — สร้างครั้งเดียวต่อชนิดแล้วใช้ร่วมกันทุกชิ้น */
+var texCache = {};
+function itemTexture(idx){
+  var it = items[idx];
+  if(!it) return null;
+  var key = idx + '|' + it.color + '|' + it.name;
+  if(texCache[key]) return texCache[key];
+  var cv = document.createElement('canvas');
+  cv.width = 256; cv.height = 256;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = it.color;
+  ctx.fillRect(0, 0, 256, 256);
+  var c = new THREE.Color(it.color);
+  var lum = 0.299*c.r + 0.587*c.g + 0.114*c.b;
+  ctx.fillStyle = lum > 0.55 ? '#14202E' : '#FFFFFF';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var name = it.name, size = 46;
+  ctx.font = '600 '+size+'px Kanit, Tahoma, sans-serif';
+  while(ctx.measureText(name).width > 230 && size > 24){
+    size -= 3;
+    ctx.font = '600 '+size+'px Kanit, Tahoma, sans-serif';
+  }
+  if(ctx.measureText(name).width > 230){
+    /* ยังยาวเกิน → ตัดสองบรรทัด (พยายามตัดที่ช่องว่างกลางชื่อ) */
+    var cut = Math.ceil(name.length/2);
+    var sp = name.indexOf(' ', Math.max(0, cut-4));
+    if(sp > 0 && sp < name.length-1) cut = sp;
+    var l1 = name.slice(0, cut).trim(), l2 = name.slice(cut).trim();
+    while((ctx.measureText(l1).width > 230 || ctx.measureText(l2).width > 230) && size > 18){
+      size -= 3;
+      ctx.font = '600 '+size+'px Kanit, Tahoma, sans-serif';
+    }
+    if(ctx.measureText(l2).width > 230) l2 = l2.slice(0, 14) + '…';
+    ctx.fillText(l1, 128, 100);
+    ctx.fillText(l2, 128, 156);
+  }else{
+    ctx.fillText(name, 128, 128);
+  }
+  var tx = new THREE.CanvasTexture(cv);
+  tx.anisotropy = 4;
+  texCache[key] = tx;
+  return tx;
+}
+
+function buildCargoMeshes(result){
+  if(cargoGroup) scene.remove(cargoGroup);
+  cargoGroup = new THREE.Group();
+  meshes = [];
+  var many = result.placed.length > 1500;          /* ชิ้นเยอะมาก: ตัดเส้นขอบเพื่อความลื่น */
+  var seg = result.placed.length > 800 ? 12 : 24;   /* ลดความละเอียดทรงกระบอกเมื่อชิ้นเยอะ */
+  result.placed.forEach(function(p){
+    var col = new THREE.Color(items[p.idx] ? items[p.idx].color : '#888888');
+    var tex = itemTexture(p.idx);
+    /* มีเท็กซ์เจอร์ชื่อ = ใช้สีขาวเป็นฐานให้สีจริงมาจากภาพ, ไม่มี = ใช้สีตรง */
+    var matOpt = tex ? {color:0xFFFFFF, map:tex} : {color:col};
+    var geo, mesh;
+    if(p.shape==='cylinder' && p.orient==='h'){
+      var len = (p.axis==='z' ? p.dz : p.dx);
+      geo = new THREE.CylinderGeometry(p.dy*S/2*0.98, p.dy*S/2*0.98, len*S*0.985, seg);
+      mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(matOpt));
+      /* แกนทรงกระบอกเริ่มที่แนวตั้ง (Y) — หมุนให้นอนตามแกนที่วาง */
+      if(p.axis==='z') mesh.rotation.x = Math.PI/2;
+      else mesh.rotation.z = Math.PI/2;
+    }else if(p.shape==='cylinder'){
+      geo = new THREE.CylinderGeometry(p.dx*S/2*0.98, p.dx*S/2*0.98, p.dy*S*0.985, seg);
+      mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(matOpt));
+    }else{
+      geo = new THREE.BoxGeometry(p.dx*S*0.985, p.dy*S*0.985, p.dz*S*0.985);
+      mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial(matOpt));
+    }
+    mesh.position.set((p.x+p.dx/2)*S, (p.y+p.dy/2)*S, (p.z+p.dz/2)*S);
+    if(!many){
+      var eg = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({color:0x10161E, transparent:true, opacity:0.55})
+      );
+      mesh.add(eg);
+      mesh.userData.edge = eg;
+    }
+    cargoGroup.add(mesh);
+    meshes.push(mesh);
+  });
+  scene.add(cargoGroup);
+}
+
+function setVisibleCount(n){
+  meshes.forEach(function(m, i){ m.visible = i < n; });
+}
+
+function setDimRange(from, to){ /* ชิ้นก่อนหน้า from = จาง, [from,to) = เต็มสี, ตั้งแต่ to = ซ่อน */
+  meshes.forEach(function(m, i){
+    m.visible = i < to;
+    var dim = i < from;
+    m.material.transparent = dim;
+    m.material.opacity = dim ? 0.22 : 1;
+    if(m.userData.edge) m.userData.edge.material.opacity = dim ? 0.1 : 0.55;
+  });
+}
+
+function clearDim(){
+  meshes.forEach(function(m){
+    m.material.transparent = false;
+    m.material.opacity = 1;
+    if(m.userData.edge) m.userData.edge.material.opacity = 0.55;
+  });
+}
+
+/* ============================================================
+   โหมดแก้ไขด้วยตนเอง: เลือกชิ้นด้วยการคลิก + แผงควบคุม
+   ============================================================ */
+var selIdx = -1, raycaster = null;
+
+function selPiece(){
+  return (selIdx >= 0 && lastResult && selIdx < lastResult.placed.length)
+    ? lastResult.placed[selIdx] : null;
+}
+
+function setSelection(i){
+  meshes.forEach(function(m){ if(m.material.emissive) m.material.emissive.setHex(0x000000); });
+  selIdx = (i != null && i >= 0) ? i : -1;
+  var p = selPiece();
+  if(p && meshes[selIdx]){
+    meshes[selIdx].material.emissive.setHex(0x5A2A00);
+    var it = items[p.idx];
+    $('epName').textContent = it ? it.name : T('ep_item');
+    $('epDims').textContent = T('ep_dims', Math.round(p.dx), Math.round(p.dz), Math.round(p.dy),
+      Math.round(p.x), Math.round(p.z), Math.round(p.y));
+    $('epRotate').disabled = (p.shape==='cylinder' && p.orient!=='h');
+    $('epFlash').textContent = '';
+    $('editPanel').classList.remove('hidden');
+  }else{
+    selIdx = -1;
+    $('editPanel').classList.add('hidden');
+  }
+}
+
+function epFlash(msg){
+  $('epFlash').textContent = msg;
+  clearTimeout(epFlash._t);
+  epFlash._t = setTimeout(function(){ $('epFlash').textContent = ''; }, 3000);
+}
+
+function updatePlaceRestBtn(){
+  var n = lastResult ? sumUnplaced(lastResult.unplaced) : 0;
+  var b = $('btnPlaceRest');
+  b.classList.toggle('hidden', n === 0);
+  b.textContent = T('btn_rest', n);
+}
+
+/* คำนวณสถิติ/คำเตือน/ขั้นตอนใหม่ + วาดฉากใหม่ หลังการแก้ไขด้วยมือ */
+function refreshAfterManual(action){
+  var c = lastResult.container;
+  var keep = selIdx;
+  lastResult = packFinish({
+    container:c, placed:lastResult.placed, unplaced:lastResult.unplaced,
+    truncated:lastResult.truncated, order:lastResult.order,
+    units:{length: lastResult.placed.length + sumUnplaced(lastResult.unplaced)}
+  });
+  buildCargoMeshes(lastResult);
+  var sl = $('stepSlider');
+  var atMax = (+sl.value >= +sl.max);
+  sl.max = lastResult.placed.length;
+  if(atMax || +sl.value > lastResult.placed.length) sl.value = lastResult.placed.length;
+  updateStepLabel();
+  updateStats(c, lastResult);
+  updatePlaceRestBtn();
+  $('btnPdf').disabled = lastResult.placed.length === 0;
+  setSelection(keep);
+  if(action) track('manual_edit', {action:action});
+}
+
+function initPicking(canvas){
+  raycaster = new THREE.Raycaster();
+  var SNAP = 30;                 /* ระยะดูดเข้าชิดขอบ (มม.) */
+  var ds = null;                 /* สถานะการลากปัจจุบัน */
+  var dragPlane = new THREE.Plane();
+  var hitPt = new THREE.Vector3();
+
+  function ndc(e){
+    var r = canvas.getBoundingClientRect();
+    return new THREE.Vector2(((e.clientX-r.left)/r.width)*2 - 1, -((e.clientY-r.top)/r.height)*2 + 1);
+  }
+  function restoreMesh(idx){
+    var p = lastResult.placed[idx], m = meshes[idx];
+    if(!p || !m) return;
+    m.material.transparent = false; m.material.opacity = 1;
+    m.material.color.setHex(ds.baseColor);
+    m.position.set((p.x+p.dx/2)*S, (p.y+p.dy/2)*S, (p.z+p.dz/2)*S);
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    ds = null;
+    if(!lastResult || !meshes.length) return;
+    raycaster.setFromCamera(ndc(e), camera);
+    var vis = meshes.filter(function(m){ return m.visible; });
+    var hits = raycaster.intersectObjects(vis, false);
+    if(!hits.length){
+      ds = {empty:true, sx:e.clientX, sy:e.clientY};   /* กดพื้นที่ว่าง → ปล่อยให้หมุนกล้อง */
+      return;
+    }
+    var idx = meshes.indexOf(hits[0].object);
+    var p = lastResult.placed[idx];
+    pieceDragActive = true;                             /* กดบนชิ้น → กล้องนิ่ง เตรียมลาก */
+    if(canvas.setPointerCapture){ try{ canvas.setPointerCapture(e.pointerId); }catch(err){} }
+    ds = {
+      idx:idx, sx:e.clientX, sy:e.clientY, moved:false,
+      ox:p.x, oz:p.z, oy:p.y,
+      planeY:hits[0].point.y,
+      offX:hits[0].point.x - p.x*S, offZ:hits[0].point.z - p.z*S,
+      px:p.x, pz:p.z, py:p.y, valid:true,
+      baseColor:meshes[idx].material.color.getHex()
+    };
+  });
+
+  canvas.addEventListener('pointermove', function(e){
+    if(!ds || ds.empty) return;
+    if(!ds.moved && Math.hypot(e.clientX-ds.sx, e.clientY-ds.sy) <= 6) return;
+    ds.moved = true;
+    var p = lastResult.placed[ds.idx];
+    raycaster.setFromCamera(ndc(e), camera);
+    dragPlane.set(new THREE.Vector3(0,1,0), -ds.planeY);   /* ระนาบแนวนอน ณ จุดที่จับ */
+    if(!raycaster.ray.intersectPlane(dragPlane, hitPt)) return;
+    var cont = lastResult.container;
+    var sn = dragSnap(p, (hitPt.x-ds.offX)/S, (hitPt.z-ds.offZ)/S, cont, lastResult.placed, SNAP);
+    var pv = dragPreview(p, sn.x, sn.z, cont, lastResult.placed);
+    ds.px = pv.x; ds.pz = pv.z; ds.py = pv.y; ds.valid = pv.valid;
+    var m = meshes[ds.idx];
+    m.position.set((pv.x+p.dx/2)*S, (pv.y+p.dy/2)*S, (pv.z+p.dz/2)*S);
+    m.material.transparent = true;
+    m.material.opacity = 0.8;
+    m.material.color.setHex(pv.valid ? ds.baseColor : 0xFF5B5B);   /* แดง = ปล่อยไม่ได้ */
+  });
+
+  function endDrag(e){
+    if(!ds) return;
+    if(ds.empty){
+      if(Math.hypot(e.clientX-ds.sx, e.clientY-ds.sy) <= 6) setSelection(-1);
+      ds = null; return;
+    }
+    pieceDragActive = false;
+    var idx = ds.idx;
+    if(!ds.moved){ ds = null; setSelection(idx); return; }   /* แค่คลิก = เลือก */
+    var p = lastResult.placed[idx];
+    restoreMesh(idx);
+    if(ds.valid){
+      p.x = ds.px; p.z = ds.pz;
+      reGravity(lastResult.placed);
+      selIdx = idx;
+      ds = null;
+      refreshAfterManual('drag');
+    }else{
+      ds = null;
+      setSelection(idx);
+      epFlash(T('drag_invalid'));
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', function(){
+    pieceDragActive = false;
+    if(ds && !ds.empty && ds.idx != null) restoreMesh(ds.idx);
+    ds = null;
+  });
+}
+
+function initEditPanel(){
+  $('epClose').onclick = function(){ setSelection(-1); };
+  $('epRotate').onclick = function(){
+    var p = selPiece(); if(!p) return;
+    var err = manualRotate(p, lastResult.container, lastResult.placed);
+    if(err){ epFlash(T(err)); return; }
+    refreshAfterManual('rotate');
+  };
+  $('epRemove').onclick = function(){
+    var p = selPiece(); if(!p) return;
+    lastResult.placed.splice(selIdx, 1);
+    lastResult.unplaced[p.idx] = (lastResult.unplaced[p.idx]||0) + 1;
+    reGravity(lastResult.placed);
+    selIdx = -1;
+    refreshAfterManual('remove');
+  };
+  document.querySelectorAll('.ep-mv').forEach(function(b){
+    b.onclick = function(){
+      var p = selPiece(); if(!p) return;
+      manualSweep(p, b.dataset.dir, lastResult.container, lastResult.placed);
+      refreshAfterManual('sweep');
+    };
+  });
+  document.querySelectorAll('.ep-nd').forEach(function(b){
+    b.onclick = function(){
+      var p = selPiece(); if(!p) return;
+      var err = manualNudge(p, +b.dataset.mx, +b.dataset.mz, lastResult.container, lastResult.placed);
+      if(err){ epFlash(T(err)); return; }
+      refreshAfterManual('nudge');
+    };
+  });
+  $('btnPlaceRest').onclick = function(){
+    if(!lastResult) return;
+    var res = packMoreUnits(lastResult.container, lastResult.placed, lastResult.unplaced, items, lastResult.order);
+    lastResult.unplaced = res.unplaced;
+    refreshAfterManual('place_rest');
+    if(res.added === 0) alert(T('al_norest'));
+  };
+}
+
+/* ============================================================
+   ตัวนับผู้ใช้ + ออนไลน์ (ผ่าน Google Apps Script ตัวเดียวกับฟีดแบ็ค)
+   วิธีเปิดใช้: deploy ไฟล์ cargo-gas.gs แล้วนำ Web App URL มาวางใน
+   STATS_URL ด้านล่าง (ใช้ URL เดียวกับ FEEDBACK_URL ได้เลย)
+   ปล่อยว่าง = ไม่แสดงป้ายสถิติ โปรแกรมทำงานปกติทุกอย่าง
+   ============================================================ */
+var STATS_URL = 'https://script.google.com/macros/s/AKfycbyuxxlMu84zL3cG0N_FSEpno3fYKYK-nQKVBNgM4K20HoQxj7JBJHTCYNRDo_f16OIH/exec';
+
+var STATS_CID = null;
+try{
+  STATS_CID = localStorage.getItem('cl3d_cid');
+  if(!STATS_CID){
+    STATS_CID = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem('cl3d_cid', STATS_CID);
+  }
+}catch(e){ STATS_CID = 'c' + Math.random().toString(36).slice(2, 10); }
+
+/* รับผลจาก GAS แบบ JSONP (เลี่ยงข้อจำกัด CORS ของ script.google.com) */
+window.cl3dStats = function(d){
+  if(!d || typeof d.visits !== 'number') return;
+  var b = $('statsBadge');
+  $('statsText').textContent = T('stats_badge', d.visits.toLocaleString(), d.online);
+  b.title = T('stats_tip');
+  b.classList.remove('hidden');
+};
+
+function statsPing(action){
+  if(!STATS_URL) return;
+  try{
+    var s = document.createElement('script');
+    s.src = STATS_URL + (STATS_URL.indexOf('?')>=0 ? '&' : '?')
+      + 'action=' + action + '&cid=' + encodeURIComponent(STATS_CID)
+      + '&cb=cl3dStats&t=' + Date.now();
+    s.onload = s.onerror = function(){ s.remove(); };
+    document.body.appendChild(s);
+  }catch(e){}
+}
+
+function initStats(){
+  if(!STATS_URL) return;
+  var first = true;
+  try{ first = !sessionStorage.getItem('cl3d_hit'); if(first) sessionStorage.setItem('cl3d_hit','1'); }catch(e){}
+  statsPing(first ? 'hit' : 'beat');          /* นับยอดครั้งละ 1 ต่อ session */
+  setInterval(function(){ statsPing('beat'); }, 240000);   /* heartbeat ทุก 4 นาที */
+}
+
+/* ============================================================
+   ระบบฟีดแบ็คในเว็บ → Google Sheet (ผ่าน Google Apps Script)
+   วิธีเปิดใช้: deploy สคริปต์ GAS (ไฟล์ feedback-gas.gs) แล้วนำ
+   Web App URL มาวางใน FEEDBACK_URL ด้านล่าง
+   ถ้าปล่อยว่างไว้ ปุ่มฟีดแบ็คจะเปิด Google Form แบบเดิมโดยอัตโนมัติ
+   ============================================================ */
+var FEEDBACK_URL = 'https://script.google.com/macros/s/AKfycbyuxxlMu84zL3cG0N_FSEpno3fYKYK-nQKVBNgM4K20HoQxj7JBJHTCYNRDo_f16OIH/exec';
+
+var _fbLastSent = 0;
+
+function openFeedback(loc){
+  $('fbMsg').value = '';
+  $('fbStatus').textContent = '';
+  $('fbStatus').classList.remove('ok');
+  $('fbOverlay').classList.add('open');
+  track('feedback_open', {location: loc || 'unknown'});
+}
+
+function closeFeedback(){ $('fbOverlay').classList.remove('open'); }
+
+function submitFeedback(){
+  var stEl = $('fbStatus');
+  var msg = $('fbMsg').value.trim();
+  if($('fbWebsite').value){ closeFeedback(); return; }       /* honeypot: บอทกรอก = ทิ้งเงียบ ๆ */
+  if(!msg){ stEl.classList.remove('ok'); stEl.textContent = T('fb_need_msg'); return; }
+  if(Date.now() - _fbLastSent < 30000){ stEl.classList.remove('ok'); stEl.textContent = T('fb_wait'); return; }
+
+  var btn = $('fbSend');
+  btn.disabled = true; btn.textContent = T('fb_sending');
+
+  var meta = {
+    ver: APP_VER, lang: LANG,
+    container: lastResult ? lastResult.container.name : '-',
+    item_types: items.length,
+    total_units: lastResult ? lastResult.totalUnits : 0,
+    placed: lastResult ? lastResult.placed.length : 0,
+    util_pct: lastResult ? Math.round(lastResult.utilization*1000)/10 : 0,
+    order_mode: lastResult ? lastResult.order : '-',
+    ua: (navigator.userAgent || '').slice(0, 160)
+  };
+  var payload = {
+    type: $('fbType').value,
+    message: msg.slice(0, 1000),
+    contact: $('fbContact').value.trim().slice(0, 200),
+    meta: meta
+  };
+
+  /* ส่งแบบ text/plain เพื่อเลี่ยง CORS preflight — GAS อ่านจาก e.postData.contents */
+  fetch(FEEDBACK_URL, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  }).then(function(){
+    _fbLastSent = Date.now();
+    stEl.classList.add('ok');
+    stEl.textContent = T('fb_ok');
+    track('feedback_submit', {type: payload.type, has_contact: !!payload.contact});
+    $('fbMsg').value = ''; $('fbContact').value = '';
+    setTimeout(closeFeedback, 1400);
+  }).catch(function(){
+    stEl.classList.remove('ok');
+    stEl.textContent = T('fb_err');
+  }).finally(function(){
+    btn.disabled = false; btn.textContent = T('fb_send');
+  });
+}
+
+function initFeedback(){
+  document.querySelectorAll('.fb-link').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if(FEEDBACK_URL){
+        e.preventDefault();
+        openFeedback(a.dataset.loc);
+      }else{
+        track('click_feedback', {location: a.dataset.loc});   /* fallback: Google Form แบบเดิม */
+      }
+    });
+  });
+  $('fbClose').onclick = closeFeedback;
+  $('fbSend').onclick = submitFeedback;
+  $('fbOverlay').onclick = function(e){ if(e.target === $('fbOverlay')) closeFeedback(); };
+  $('fbAlt').onclick = function(){ track('click_feedback', {location:'modal_alt'}); };
+}
+
+/* จัดเรียงใหม่อัตโนมัติหลังแก้จำนวน — หน่วงสั้น ๆ กันยิงรัวระหว่างกดลูกศร */
+var _schedT = null;
+function schedulePack(){
+  if(!lastResult) return;                 /* ยังไม่เคยจัด ไม่ต้องคำนวณเอง */
+  clearTimeout(_schedT);
+  _schedT = setTimeout(function(){
+    if($('btnPack').disabled){ schedulePack(); return; }   /* รอบก่อนยังคำนวณอยู่ → รอ */
+    runPack();
+  }, 450);
+}
+
+/* ============================================================
+   จัดเรียง + อัปเดตสถิติ
+   ============================================================ */
+function runPack(){
+  if(items.length===0){ alert(T('al_noitem')); return; }
+  var c = getContainer();
+  var btn = $('btnPack');
+  btn.disabled = true; btn.textContent = T('btn_calc', 0);
+  $('btnPdf').disabled = true;
+
+  /* คำนวณทีละงวดผ่าน setTimeout เพื่อให้หน้าจอตอบสนองและแสดงความคืบหน้าได้
+     (แก้ปัญหาเบราว์เซอร์ขึ้น Page Unresponsive เมื่อจำนวนชิ้นมาก) */
+  var st = packInit(c, items, {order: $('sortMode').value});
+  var total = Math.max(1, st.units.length);
+  (function loop(){
+    var t0 = Date.now();
+    var done = false;
+    while(!done && Date.now()-t0 < 120){   /* คำนวณครั้งละ ~120ms แล้วคืนคิวให้หน้าจอ */
+      done = packStepBatch(st, 25);
+    }
+    if(!done){
+      btn.textContent = T('btn_calc', Math.round(st.i/total*100));
+      setTimeout(loop, 0);
+      return;
+    }
+    lastResult = packFinish(st);
+    setSelection(-1);
+    track('pack_cargo', {
+      container: c.name,
+      order_mode: lastResult.order,
+      item_types: items.length,
+      total_units: lastResult.totalUnits,
+      placed_units: lastResult.placed.length,
+      utilization_pct: Math.round(lastResult.utilization*100)
+    });
+    buildContainerMesh(c);
+    buildCargoMeshes(lastResult);
+    updateStats(c, lastResult);
+    updatePlaceRestBtn();
+
+    var sl = $('stepSlider');
+    sl.max = lastResult.placed.length;
+    sl.value = lastResult.placed.length;
+    sl.disabled = lastResult.placed.length===0;
+    updateStepLabel();
+
+    $('hint').style.display = 'none';
+    $('stats').style.display = 'flex';
+    $('btnPdf').disabled = lastResult.placed.length===0;
+    btn.disabled = false; btn.textContent = T('tb_pack');
+  })();
+}
+
+function updateStats(c, r){
+  var pct = Math.round(r.utilization*1000)/10;
+  $('stUtil').textContent = pct + ' %';
+  $('barUtil').style.width = Math.min(100, pct) + '%';
+
+  var wPct = c.payload>0 ? r.totalWeight/c.payload*100 : 0;
+  $('stWt').textContent = Math.round(r.totalWeight).toLocaleString() + ' / ' + c.payload.toLocaleString() + ' ' + T('u_kg');
+  var bw = $('barWt');
+  bw.style.width = Math.min(100, wPct) + '%';
+  bw.className = wPct>100 ? 'over' : '';
+
+  $('stCnt').textContent = r.placed.length + ' / ' + r.totalUnits + ' ' + T('u_pcs');
+
+  var un = Object.keys(r.unplaced);
+  var warn = [];
+  if(un.length){
+    var leftVol = 0;
+    un.forEach(function(k){
+      var it = items[k];
+      if(it){
+        var v = it.shape==='cylinder' ? Math.PI/4*it.dia*it.dia*it.h : it.l*it.w*it.h;
+        leftVol += v * r.unplaced[k];
+      }
+    });
+    warn.push(T('warn_space', r.placed.length, r.totalUnits,
+      un.map(function(k){ return (items[k]?items[k].name:'?')+' '+r.unplaced[k]+' '+T('u_pcs'); }).join(', '),
+      (leftVol/1e9).toFixed(1)));
+  }
+  if(wPct>100) warn.push(T('warn_over'));
+  if(r.hcylStack>0) warn.push(T('warn_hcyl', r.hcylStack));
+  if(r.vcylStack>0) warn.push(T('warn_vcyl', r.vcylStack));
+  if(r.truncated) warn.push(T('warn_trunc', MAX_UNITS.toLocaleString()));
+  $('stWarn').classList.toggle('hidden', warn.length===0);
+  $('stWarnTxt').innerHTML = warn.join('<br>');
+}
+
+function updateStepLabel(){
+  var sl = $('stepSlider');
+  $('stepLabel').textContent = sl.value + ' / ' + sl.max + ' ' + T('u_pcs');
+  setVisibleCount(+sl.value);
+}
+
+/* ============================================================
+   ส่งออก PDF ทีละขั้นตอน (วาดหน้าเอกสารด้วย canvas 2D เพื่อรองรับภาษาไทย)
+   ============================================================ */
+var PW = 1754, PH = 1240; /* A4 แนวนอน ~150dpi */
+
+function captureShot(w, h, camSetup){
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h;
+  camera.updateProjectionMatrix();
+  camSetup();
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/jpeg', 0.92);
+}
+
+function loadImg(src){
+  return new Promise(function(res){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.src = src;
+  });
+}
+
+function pageCanvas(){
+  var cv = document.createElement('canvas');
+  cv.width = PW; cv.height = PH;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, PW, PH);
+  return {cv:cv, ctx:ctx};
+}
+
+function pageHeader(ctx, title, sub, pageNo, pageTotal){
+  ctx.fillStyle = '#1D2733';
+  ctx.fillRect(0, 0, PW, 96);
+  ctx.fillStyle = '#FF7A2F';
+  ctx.fillRect(0, 96, PW, 6);
+  var tx = 46;
+  if(chLogoImg.complete && chLogoImg.naturalWidth > 0){
+    ctx.save();
+    ctx.beginPath(); ctx.arc(78, 48, 32, 0, Math.PI*2); ctx.clip();
+    ctx.drawImage(chLogoImg, 46, 16, 64, 64);
+    ctx.restore();
+    ctx.strokeStyle = '#FF7A2F'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(78, 48, 32, 0, Math.PI*2); ctx.stroke();
+    tx = 130;
+  }
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '600 40px Kanit, Sarabun, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(title, tx, 48);
+  ctx.fillStyle = '#FFB27A';
+  ctx.font = '400 24px Sarabun, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(sub, PW-46, 48);
+  ctx.fillStyle = '#8A97A5';
+  ctx.font = '400 20px Sarabun, sans-serif';
+  ctx.fillText(T('pdf_page', pageNo, pageTotal), PW-46, PH-30);
+  ctx.textAlign = 'left';
+  ctx.fillText(T('pdf_foot'), 46, PH-30);
+}
+
+async function exportPDF(){
+  if(!lastResult || lastResult.placed.length===0) return;
+  setSelection(-1);
+  var btn = $('btnPdf');
+  btn.disabled = true; btn.textContent = T('btn_pdf_busy');
+  var c = getContainer();
+  var r = lastResult;
+
+  /* เก็บสถานะเดิมไว้ก่อน */
+  var oldW = renderer.domElement.width / renderer.getPixelRatio();
+  var oldH = renderer.domElement.height / renderer.getPixelRatio();
+  var oldOrbit = {theta:orbit.theta, phi:orbit.phi, dist:orbit.dist};
+  renderer.setPixelRatio(1);
+
+  var L=c.L*S, W=c.W*S, H=c.H*S;
+  var center = new THREE.Vector3(L/2, H/2.8, W/2);
+  var isoCam = function(){
+    var d = Math.max(L, W, H)*1.85 + 1.1;
+    camera.up.set(0,1,0);
+    camera.position.set(center.x + d*0.72, center.y + d*0.62, center.z + d*0.72);
+    camera.lookAt(center);
+  };
+  var topCam = function(){
+    camera.up.set(-1,0,0);
+    camera.position.set(L/2, Math.max(L,W)*1.15 + H, W/2);
+    camera.lookAt(new THREE.Vector3(L/2, 0, W/2));
+  };
+
+  try{
+    var jsPDF = window.jspdf.jsPDF;
+    var pdf = new jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+    var pageTotal = r.steps.length + 1;
+    var dateStr = new Date().toLocaleDateString(LANG==='en' ? 'en-GB' : 'th-TH', {year:'numeric', month:'long', day:'numeric'});
+
+    /* ---------- หน้า 1 : สรุปแผน ---------- */
+    setDimRange(r.placed.length, r.placed.length);   /* แสดงทุกชิ้นเต็มสี */
+    var finalIso = await loadImg(captureShot(1250, 900, isoCam));
+    var pg = pageCanvas();
+    pageHeader(pg.ctx, T('pdf_title'), dateStr, 1, pageTotal);
+    var ctx = pg.ctx;
+
+    ctx.fillStyle = '#1D2733';
+    ctx.font = '600 30px Kanit, Sarabun, sans-serif';
+    ctx.fillText(c.name, 46, 156);
+    ctx.font = '400 23px Sarabun, sans-serif';
+    ctx.fillStyle = '#44515F';
+    ctx.fillText(T('pdf_dims', c.L, c.W, c.H, c.payload.toLocaleString()), 46, 194);
+
+    /* ตารางรายการ */
+    var ty = 250;
+    ctx.font = '600 22px Kanit, Sarabun, sans-serif';
+    ctx.fillStyle = '#8A5A2B';
+    ctx.fillText(T('pdf_items'), 46, ty-14);
+    ctx.font = '600 20px Sarabun, sans-serif';
+    ctx.fillStyle = '#44515F';
+    ctx.fillText(T('pdf_col_size'), 420, ty-14);
+    ctx.fillText(T('pdf_col_order'), 640, ty-14);
+    ctx.fillText(T('pdf_col_placed'), 710, ty-14);
+    ctx.fillText(T('pdf_col_wt'), 800, ty-14);
+    ctx.strokeStyle = '#D8DEE5';
+    ctx.beginPath(); ctx.moveTo(46, ty); ctx.lineTo(950, ty); ctx.stroke();
+
+    items.forEach(function(it, i){
+      ty += 42;
+      var placedN = r.placed.filter(function(p){ return p.idx===i; }).length;
+      ctx.fillStyle = it.color;
+      ctx.fillRect(46, ty-20, 22, 22);
+      ctx.fillStyle = '#1D2733';
+      ctx.font = '400 21px Sarabun, sans-serif';
+      ctx.fillText(it.name.slice(0, 24), 80, ty-4);
+      ctx.fillStyle = '#44515F';
+      var dm = it.shape==='cylinder' ? 'Ø'+it.dia+' × '+it.h : it.l+'×'+it.w+'×'+it.h;
+      ctx.fillText(dm, 420, ty-4);
+      ctx.fillText(String(it.qty), 640, ty-4);
+      ctx.fillStyle = placedN < it.qty ? '#C43D3D' : '#1D2733';
+      ctx.fillText(String(placedN), 710, ty-4);
+      ctx.fillStyle = '#44515F';
+      ctx.fillText((placedN*it.weight).toLocaleString(), 800, ty-4);
+    });
+
+    /* กล่องสรุปตัวเลข */
+    ty += 60;
+    var statY = ty;
+    [[T('pdf_s_util'), (Math.round(r.utilization*1000)/10)+' %'],
+     [T('pdf_s_wt'), T('pdf_s_wt_v', Math.round(r.totalWeight).toLocaleString())],
+     [T('pdf_s_cnt'), T('pdf_s_cnt_v', r.placed.length, r.totalUnits)],
+     [T('pdf_s_steps'), T('pdf_s_steps_v', r.steps.length)]].forEach(function(sIt, i){
+      var bx = 46 + i*232;
+      ctx.fillStyle = '#F2F4F7';
+      ctx.fillRect(bx, statY, 216, 96);
+      ctx.fillStyle = '#8A97A5';
+      ctx.font = '400 18px Sarabun, sans-serif';
+      ctx.fillText(sIt[0], bx+16, statY+32);
+      ctx.fillStyle = '#1D2733';
+      ctx.font = '600 32px Kanit, Sarabun, sans-serif';
+      ctx.fillText(sIt[1], bx+16, statY+72);
+    });
+
+    ctx.drawImage(finalIso, 990, 130, 720, 519);
+    ctx.fillStyle = '#8A97A5';
+    ctx.font = '400 19px Sarabun, sans-serif';
+    ctx.fillText(T('pdf_overview'), 990, 675);
+
+    pdf.addImage(pg.cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 297, 210);
+
+    /* ---------- หน้าขั้นตอน ---------- */
+    var cumW = 0;
+    for(var s=0; s<r.steps.length; s++){
+      var st = r.steps[s];
+      var it = items[st.idx];
+      var n = st.to - st.from;
+      for(var k=st.from; k<st.to; k++) cumW += r.placed[k].weight;
+
+      setDimRange(st.from, st.to);
+      var iso = await loadImg(captureShot(1250, 880, isoCam));
+      var top = await loadImg(captureShot(760, 560, topCam));
+
+      pg = pageCanvas(); ctx = pg.ctx;
+      pageHeader(ctx, T('pdf_step', s+1, r.steps.length), c.name, s+2, pageTotal);
+
+      /* ภาพหลัก */
+      ctx.drawImage(iso, 40, 130, 1090, 767);
+      ctx.strokeStyle = '#D8DEE5';
+      ctx.strokeRect(40, 130, 1090, 767);
+
+      /* คอลัมน์ขวา */
+      var rx = 1170;
+      ctx.fillStyle = it.color;
+      ctx.fillRect(rx, 140, 30, 30);
+      ctx.fillStyle = '#1D2733';
+      ctx.font = '600 30px Kanit, Sarabun, sans-serif';
+      ctx.fillText(T('pdf_place')+it.name.slice(0, 18), rx+44, 164);
+      ctx.font = '400 24px Sarabun, sans-serif';
+      ctx.fillStyle = '#44515F';
+      ctx.font = '400 23px Sarabun, sans-serif';
+      var dm2 = it.shape==='cylinder'
+        ? T('pdf_dm_cyl', (it.orient==='h' ? T('pdf_hword') : ''), it.dia, it.h)
+        : T('pdf_dm_box', it.l, it.w, it.h);
+      ctx.fillText(dm2, rx, 214);
+      ctx.fillStyle = '#B34700';
+      ctx.font = '600 46px Kanit, Sarabun, sans-serif';
+      ctx.fillText(T('pdf_qty', n), rx, 280);
+      ctx.fillStyle = '#44515F';
+      ctx.font = '400 23px Sarabun, sans-serif';
+      ctx.fillText(T('pdf_cum1', st.to, r.placed.length), rx, 330);
+      ctx.fillText(T('pdf_cum2', Math.round(cumW).toLocaleString()), rx, 366);
+      var wy = 406;
+      if(it.noStack){
+        ctx.fillStyle = '#C43D3D';
+        ctx.fillText(T('pdf_w_nostack'), rx, wy);
+      }
+      /* รวบรวมคำเตือนการวางทับทรงกระบอกของขั้นนี้ ไปแสดงใต้ภาพ Top View */
+      var stepHasHCyl = false, stepHasVCyl = false;
+      for(var k2=st.from; k2<st.to; k2++){
+        if(r.placed[k2].onHCyl) stepHasHCyl = true;
+        if(r.placed[k2].onVCyl) stepHasVCyl = true;
+      }
+      var warnLines = [];
+      if(stepHasHCyl){
+        warnLines.push(T('pdf_w_h1'));
+        warnLines.push(T('pdf_w_h2'));
+      }
+      if(stepHasVCyl){
+        warnLines.push(T('pdf_w_v1'));
+        warnLines.push(T('pdf_w_v2'));
+      }
+
+      ctx.drawImage(top, rx, 460, 540, 398);
+      ctx.strokeStyle = '#D8DEE5';
+      ctx.strokeRect(rx, 460, 540, 398);
+      ctx.fillStyle = '#8A97A5';
+      ctx.font = '400 19px Sarabun, sans-serif';
+      ctx.fillText(T('pdf_top'), rx, 884);
+      if(warnLines.length){
+        ctx.fillStyle = '#C43D3D';
+        ctx.font = '600 23px Sarabun, sans-serif';
+        warnLines.forEach(function(ln, wi){
+          ctx.fillText(ln, rx, 926 + wi*32);
+        });
+      }
+      ctx.fillStyle = '#8A97A5';
+      ctx.font = '400 19px Sarabun, sans-serif';
+      ctx.fillText(T('pdf_legend'), 40, 930);
+
+      pdf.addPage();
+      pdf.addImage(pg.cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 297, 210);
+    }
+
+    pdf.save('loading-plan.pdf');
+    track('export_pdf', {
+      container: c.name,
+      pages: pageTotal,
+      placed_units: r.placed.length
+    });
+  }catch(err){
+    alert(T('pdf_err') + err.message);
+  }finally{
+    /* คืนค่าฉากและมุมมอง */
+    clearDim();
+    setVisibleCount(+$('stepSlider').value);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(oldW, oldH, false);
+    camera.up.set(0,1,0);
+    camera.aspect = oldW/oldH;
+    camera.updateProjectionMatrix();
+    orbit.theta = oldOrbit.theta; orbit.phi = oldOrbit.phi; orbit.dist = oldOrbit.dist;
+    resize3d();
+    btn.disabled = false; btn.textContent = T('tb_pdf');
+  }
+}
+
+/* ============================================================
+   ประวัติการอัปเดต — เพิ่มรายการใหม่ไว้บนสุดทุกครั้งที่ปล่อยเวอร์ชัน
+   ============================================================ */
+
+/* ============================================================
+   ระบบสองภาษา (TH/EN) — ข้อความทั้งหมดรวมที่เดียว
+   ============================================================ */
+var LANG = 'th';
+try{
+  LANG = localStorage.getItem('cl3d_lang')
+      || ((navigator.language||'th').toLowerCase().indexOf('th')===0 ? 'th' : 'en');
+}catch(e){}
+window.APP_LANG = LANG;
+
+var I18N = {
+th:{
+  title:'Cargo Loader 3D — โปรแกรมวางแผนจัดเรียงสินค้าเข้าตู้/ขึ้นรถ',
+  hd_by:'โดยช่อง คุยกับไออี · โปรแกรมวางแผนจัดเรียงสินค้าเข้าตู้ / ขึ้นรถบรรทุก',
+  hd_home:'← คุยกับไออี', hd_yt:'▶ ติดตามช่อง คุยกับไออี', hd_manual:'📖 คู่มือการใช้งาน', hd_fb:'✎ แบบสอบถามฟีดแบ็ค',
+  s1:'1 · ตู้ / รถบรรทุก', s1_type:'เลือกประเภท',
+  s1_l:'ยาวภายใน (มม.)', s1_w:'กว้างภายใน (มม.)', s1_h:'สูงภายใน (มม.)', s1_p:'น้ำหนักบรรทุก (กก.)',
+  s2:'2 · รายการสินค้า', s2_order:'ลำดับการจัดเรียง',
+  s2_auto:'อัตโนมัติ — ของหนักอยู่ล่าง/ในสุด (แนะนำ)', s2_entry:'ตามลำดับรายการ บน → ล่าง',
+  sort_note_auto:'โปรแกรมเรียงของหนัก/ชิ้นใหญ่ลงก่อน เพื่อให้อยู่ชั้นล่างและลึกสุดของตู้',
+  sort_note_entry:'⚠ โหมดนี้วางตามลำดับรายการ (ใช้ปุ่ม ▲▼ จัดลำดับ) เหมาะกับงานเรียงตามจุดส่ง — จะไม่บังคับกฎของหนักอยู่ล่าง โปรดตรวจความมั่นคงเอง',
+  s3:'3 · เพิ่มสินค้า', s3_lib:'เลือกจากคลังมาตรฐาน (ไม่บังคับ)', s3_name:'ชื่อสินค้า', s3_ph:'เช่น กล่องสินค้า A',
+  s3_shape:'รูปทรง', sh_box:'กล่องสี่เหลี่ยม', sh_cv:'ทรงกระบอก — วางตั้ง (ถัง, ดรัม)', sh_ch:'ทรงกระบอก — วางนอน (ม้วน, ท่อ)',
+  s3_color:'สี', s3_bl:'ยาว (มม.)', s3_bw:'กว้าง (มม.)', s3_bh:'สูง (มม.)',
+  s3_dia:'เส้นผ่านศูนย์กลาง (มม.)', lb_h:'สูง (มม.)', lb_len:'ยาว (มม.)',
+  s3_wt:'น้ำหนัก/ชิ้น (กก.)', s3_qty:'จำนวน (ชิ้น)',
+  rot_lb_norm:'อนุญาตให้หมุนแนวนอนได้ (สลับกว้าง–ยาว)',
+  rot_lb_vstand:'อนุญาตให้หมุนแนวนอนได้ — ไม่มีผลกับทรงวางตั้ง เพราะฐานเป็นวงกลม',
+  s3_nostack:'ห้ามวางสินค้าอื่นทับด้านบน', s3_add:'＋ เพิ่มเข้ารายการ',
+  cc_desc:'แจกฟรีเครื่องมือดิจิทัลสำหรับโรงงาน SME · ถ้าโปรแกรมนี้มีประโยชน์ ฝากติดตามช่องและส่งฟีดแบ็คให้ด้วยนะครับ',
+  cc_manual:'📖 คู่มือ', cc_fb:'✎ ส่งฟีดแบ็ค',
+  pdpa:'เว็บนี้เก็บสถิติการใช้งานแบบไม่ระบุตัวตน (Google Analytics) เพื่อนำไปพัฒนาโปรแกรม · ข้อมูลสินค้าที่คุณกรอกประมวลผลในเครื่องของคุณเท่านั้น ไม่ถูกส่งออกไปที่ใด · ข้อความฟีดแบ็คที่คุณกดส่งจะถูกเก็บเพื่อพัฒนาโปรแกรม ช่องติดต่อกลับเป็นทางเลือกและใช้ตอบกลับเท่านั้น',
+  tb_pack:'▶ จัดเรียงสินค้า', tb_pdf:'⬇ ส่งออก PDF ทีละขั้นตอน', tb_view:'รีเซ็ตมุมมอง',
+  tb_tip:'💡 คลิกชิ้น = เลือก · ลากชิ้น = ย้าย', tb_step:'ดูทีละชิ้น',
+  btn_calc:'กำลังคำนวณ… {0}%', btn_rest:'⟲ วางชิ้นตกค้าง ({0})',
+  ep_rot:'⟳ หมุน 90°', ep_rm:'🗑 เอาออก', ep_snaplb:'เลื่อนชิดจนสุด',
+  ep_mx0:'⇤ ชิดหัวตู้', ep_mx1:'ชิดประตู ⇥', ep_mz0:'⇤ ชิดซ้าย', ep_mz1:'ชิดขวา ⇥',
+  ep_ndlb:'ขยับทีละ 50 มม.', ep_nx0:'◀ ไปหัวตู้', ep_nx1:'ไปประตู ▶', ep_nz0:'◀ ไปซ้าย', ep_nz1:'ไปขวา ▶',
+  ep_note:'ลากชิ้นในภาพเพื่อย้ายตำแหน่งได้โดยตรง (มีระบบดูดเข้าชิดอัตโนมัติ) · ใช้ปุ่มชุดนี้เก็บงานละเอียด · ชิ้นที่ "เอาออก" จะไปรอที่ปุ่ม "วางชิ้นตกค้าง"',
+  ep_dims:'{0} × {1} × {2} มม. · ห่างหัวตู้ {3} · ห่างซ้าย {4} · สูงจากพื้น {5} มม.',
+  ep_item:'สินค้า',
+  st_util:'การใช้พื้นที่ (UTILIZATION)', st_wt:'น้ำหนักรวม / พิกัดบรรทุก', st_cnt:'จำนวนที่วางได้', st_warn:'⚠ ข้อควรระวัง',
+  u_kg:'กก.', u_pcs:'ชิ้น', u_m3:'ลบ.ม.',
+  cl_title:'มีอะไรใหม่', cl_sub:'ประวัติการพัฒนาโปรแกรม Cargo Loader 3D — พัฒนาต่อเนื่องจากฟีดแบ็คผู้ใช้จริง',
+  cl_q:'อยากรู้เบื้องหลังการพัฒนา หรือมีไอเดียฟีเจอร์ใหม่?', cl_yt:'▶ ติดตามช่อง', cl_fb:'✎ ส่งไอเดีย', cl_ver:'เวอร์ชัน',
+  info_container:'ขนาดภายใน {0} × {1} × {2} มม. · ปริมาตร {3} ลบ.ม. · บรรทุกได้ {4} กก.',
+  cont_custom_name:'กำหนดเอง', bp_manual:'— กรอกเองด้านล่าง —',
+  it_empty:'ยังไม่มีสินค้า — เพิ่มจากฟอร์มด้านล่าง',
+  it_cyl:'ทรงกระบอก Ø{0} × {1} {2} มม.', it_h_word:'ยาว', it_v_word:'สูง',
+  tag_v:'วางตั้ง', tag_h:'วางนอน', tag_nostack:'ห้ามวางทับ', tag_rot:'หมุนได้',
+  def_item:'สินค้า', hint_ready:'กด "จัดเรียงสินค้า" เพื่อเริ่มคำนวณ',
+  hint_fail:'โหลดไลบรารี 3D ไม่สำเร็จ — กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วเปิดไฟล์ใหม่',
+  al_noitem:'กรุณาเพิ่มสินค้าอย่างน้อย 1 รายการ',
+  al_norest:'ยังวางเพิ่มไม่ได้ — ลองหมุน/ขยับชิ้นที่วางแล้วเพื่อเปิดพื้นที่ แล้วกดอีกครั้ง',
+  warn_space:'พื้นที่ตู้ไม่พอ — วางได้ {0} / {1} ชิ้น · ตกค้าง: {2} (ปริมาตรที่ขาดราว {3} ลบ.ม.) · แนะนำ: ใช้ตู้/รถใหญ่ขึ้น เพิ่มคัน หรือแบ่งรอบส่ง',
+  warn_over:'น้ำหนักเกินพิกัดบรรทุก!',
+  warn_hcyl:'มีการวางสินค้าทับทรงกระบอกแนวนอน {0} จุด — หน้างานต้องใช้ไม้หมอน/ลิ่มกันกลิ้งรองรับ',
+  warn_vcyl:'มีการวางสินค้าทับถัง/ทรงกระบอกวางตั้ง {0} จุด — ควรรองแผ่นไม้/พาเลทคั่นชั้นก่อนวาง',
+  warn_trunc:'จำนวนชิ้นรวมเกินขีดจำกัดการคำนวณ {0} ชิ้น — แสดงผลเฉพาะ {0} ชิ้นแรก · แนะนำ: แบ่งคำนวณทีละคัน/ทีละรอบส่ง',
+  err_wall:'ติดผนังตู้', err_coll:'ชนชิ้นอื่น',
+  err_rot_vstand:'ทรงกระบอกวางตั้งฐานเป็นวงกลม การหมุนไม่มีผล',
+  err_rot_wall:'หมุนไม่ได้ — ติดผนังตู้ ลองเลื่อนออกก่อน',
+  err_rot_coll:'หมุนไม่ได้ — ชนชิ้นอื่น ลองเลื่อนออกก่อน',
+  drag_invalid:'ปล่อยตรงนั้นไม่ได้ (เกินเพดานตู้หรือทับชิ้นห้ามวางทับ) — ชิ้นเด้งกลับที่เดิม',
+  btn_pdf_busy:'กำลังสร้าง PDF…', tt_up:'เลื่อนขึ้น', tt_dn:'เลื่อนลง', tt_rm:'ลบ', tt_qty:'แก้จำนวนได้เลย — จัดเรียงใหม่ให้อัตโนมัติ',
+  spr_door:'◀ ประตู / ท้ายรถ',
+  pdf_title:'แผนการจัดเรียงสินค้า (Loading Plan)',
+  pdf_dims:'ขนาดภายใน {0} × {1} × {2} มม. · พิกัดบรรทุก {3} กก.',
+  pdf_items:'รายการสินค้า', pdf_col_size:'ขนาด (มม.)', pdf_col_order:'สั่ง', pdf_col_placed:'วางได้', pdf_col_wt:'นน.รวม (กก.)',
+  pdf_s_util:'การใช้พื้นที่', pdf_s_wt:'น้ำหนักรวม', pdf_s_cnt:'จำนวนที่วางได้', pdf_s_steps:'จำนวนขั้นตอน',
+  pdf_s_wt_v:'{0} กก.', pdf_s_cnt_v:'{0} / {1} ชิ้น', pdf_s_steps_v:'{0} ขั้น',
+  pdf_overview:'ภาพรวมเมื่อจัดเรียงครบทุกชิ้น (มุมมองจากฝั่งประตู)',
+  pdf_step:'ขั้นตอนที่ {0} จาก {1}', pdf_place:'วาง: ',
+  pdf_dm_box:'ขนาด {0} × {1} × {2} มม.', pdf_dm_cyl:'ทรงกระบอก{0} Ø{1} × {2} มม.', pdf_hword:'วางนอน',
+  pdf_qty:'จำนวน {0} ชิ้น', pdf_cum1:'วางแล้วสะสม: {0} / {1} ชิ้น', pdf_cum2:'น้ำหนักสะสม: {0} กก.',
+  pdf_w_nostack:'⚠ ห้ามวางสินค้าอื่นทับด้านบน',
+  pdf_w_h1:'⚠ ขั้นนี้วางทับทรงกระบอกแนวนอน', pdf_w_h2:'    — ต้องใช้ไม้หมอน/ลิ่มกันกลิ้งรองรับ',
+  pdf_w_v1:'⚠ ขั้นนี้วางทับถัง/ทรงกระบอกวางตั้ง', pdf_w_v2:'    — ควรรองแผ่นไม้/พาเลทคั่นชั้นก่อนวาง',
+  pdf_top:'มุมมองด้านบน (Top View) — ประตูอยู่ด้านซ้าย',
+  pdf_legend:'ชิ้นสีจาง = วางไปแล้วในขั้นก่อนหน้า · สีเต็ม = วางในขั้นนี้',
+  pdf_page:'หน้า {0} / {1}',
+  pdf_foot:'จัดทำด้วยโปรแกรม Cargo Loader 3D · ช่อง คุยกับไออี — youtube.com/@_talkwithie.5264',
+  pdf_err:'เกิดข้อผิดพลาดในการสร้าง PDF: ',
+  fb_title:'ส่งฟีดแบ็คถึงผู้พัฒนา',
+  fb_sub:'อ่านทุกข้อความครับ — หลายฟีเจอร์ในโปรแกรมนี้มาจากฟีดแบ็คแบบนี้แหละ',
+  fb_type:'ประเภท',
+  fb_t_idea:'อยากได้ฟีเจอร์ / ข้อเสนอแนะ', fb_t_bug:'พบปัญหา / ใช้งานไม่ได้', fb_t_praise:'ชมเชย / กำลังใจ',
+  fb_msg_lb:'ข้อความ', fb_msg_ph:'เล่าได้เต็มที่เลยครับ ยิ่งละเอียดยิ่งช่วยได้ตรงจุด',
+  fb_contact_lb:'ช่องทางติดต่อกลับ (ไม่บังคับ)', fb_contact_ph:'อีเมล / LINE ID — กรอกถ้าอยากให้ตอบกลับ',
+  fb_meta_note:'ระบบแนบข้อมูลการใช้งานไปด้วย (เวอร์ชัน, ภาษา, ตู้ที่เลือก, จำนวนชิ้น) เพื่อช่วยให้แก้ปัญหาได้ตรงจุด',
+  fb_send:'ส่งฟีดแบ็ค', fb_sending:'กำลังส่ง…',
+  fb_ok:'✓ ส่งเรียบร้อย ขอบคุณมากครับ!',
+  fb_err:'ส่งไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วลองใหม่ หรือใช้ลิงก์ Google Form ด้านล่าง',
+  fb_need_msg:'กรุณาพิมพ์ข้อความก่อนส่งครับ',
+  fb_wait:'เพิ่งส่งไปเมื่อครู่ — รอสักครู่แล้วส่งได้อีกครั้ง',
+  fb_alt:'หรือส่งผ่าน Google Form แบบเดิม',
+  stats_badge:'ผู้ใช้ {0} ครั้ง · ออนไลน์ {1}',
+  stats_tip:'ยอดการใช้งานสะสม และจำนวนคนที่เปิดโปรแกรมอยู่ตอนนี้ (นับแบบไม่ระบุตัวตน)'
+},
+en:{
+  title:'Cargo Loader 3D — Container & Truck Loading Planner',
+  hd_by:'by Talk with IE channel · Container / truck load planning tool',
+  hd_home:'← Talk with IE', hd_yt:'▶ Follow Talk with IE', hd_manual:'📖 User Manual (TH)', hd_fb:'✎ Feedback Form',
+  s1:'1 · Container / Truck', s1_type:'Select type',
+  s1_l:'Inner length (mm)', s1_w:'Inner width (mm)', s1_h:'Inner height (mm)', s1_p:'Max payload (kg)',
+  s2:'2 · Cargo List', s2_order:'Packing order',
+  s2_auto:'Auto — heaviest at bottom/front (recommended)', s2_entry:'Follow list order, top → bottom',
+  sort_note_auto:'Heavier/larger items are placed first, so they sit at the bottom and deepest part of the container',
+  sort_note_entry:'⚠ Packs in list order (use ▲▼ to reorder) — good for multi-stop sequencing. The heavy-at-bottom rule is NOT enforced; check stability yourself',
+  s3:'3 · Add Cargo', s3_lib:'Pick from standard library (optional)', s3_name:'Item name', s3_ph:'e.g. Carton A',
+  s3_shape:'Shape', sh_box:'Rectangular box', sh_cv:'Cylinder — upright (drum, barrel)', sh_ch:'Cylinder — lying (roll, pipe)',
+  s3_color:'Color', s3_bl:'Length (mm)', s3_bw:'Width (mm)', s3_bh:'Height (mm)',
+  s3_dia:'Diameter (mm)', lb_h:'Height (mm)', lb_len:'Length (mm)',
+  s3_wt:'Weight/pc (kg)', s3_qty:'Quantity (pcs)',
+  rot_lb_norm:'Allow horizontal rotation (swap width–length)',
+  rot_lb_vstand:'Allow horizontal rotation — no effect for upright cylinders (circular base)',
+  s3_nostack:'Do not stack anything on top', s3_add:'＋ Add to list',
+  cc_desc:'Free digital tools for SME factories · If this helps you, please follow the channel and send feedback',
+  cc_manual:'📖 Manual', cc_fb:'✎ Feedback',
+  pdpa:'This site collects anonymous usage statistics (Google Analytics) to improve the tool · Your cargo data is processed entirely in your browser and never sent anywhere · Feedback you submit is stored to improve the tool; the contact field is optional and used only to reply',
+  tb_pack:'▶ Pack Cargo', tb_pdf:'⬇ Export Step-by-Step PDF', tb_view:'Reset View',
+  tb_tip:'💡 Click = select · Drag = move', tb_step:'Step through',
+  btn_calc:'Calculating… {0}%', btn_rest:'⟲ Place leftover ({0})',
+  ep_rot:'⟳ Rotate 90°', ep_rm:'🗑 Remove', ep_snaplb:'Slide until touching',
+  ep_mx0:'⇤ To front wall', ep_mx1:'To door ⇥', ep_mz0:'⇤ To left', ep_mz1:'To right ⇥',
+  ep_ndlb:'Nudge by 50 mm', ep_nx0:'◀ Frontward', ep_nx1:'Doorward ▶', ep_nz0:'◀ Left', ep_nz1:'Right ▶',
+  ep_note:'Drag items in the 3D view to move them (auto edge-snapping) · Use these buttons for fine-tuning · Removed items wait at the "Place leftover" button',
+  ep_dims:'{0} × {1} × {2} mm · from front {3} · from left {4} · height off floor {5} mm',
+  ep_item:'Item',
+  st_util:'SPACE UTILIZATION', st_wt:'TOTAL WEIGHT / PAYLOAD', st_cnt:'ITEMS PLACED', st_warn:'⚠ CAUTION',
+  u_kg:'kg', u_pcs:'pcs', u_m3:'m³',
+  cl_title:"What's New", cl_sub:'Cargo Loader 3D development history — continuously improved from real user feedback',
+  cl_q:'Curious about the development, or have a feature idea?', cl_yt:'▶ Follow channel', cl_fb:'✎ Send idea', cl_ver:'Version',
+  info_container:'Inner {0} × {1} × {2} mm · volume {3} m³ · payload {4} kg',
+  cont_custom_name:'Custom', bp_manual:'— enter manually below —',
+  it_empty:'No cargo yet — add items using the form below',
+  it_cyl:'Cylinder Ø{0} × {1} {2} mm', it_h_word:'long', it_v_word:'high',
+  tag_v:'upright', tag_h:'lying', tag_nostack:'no-stack', tag_rot:'rotatable',
+  def_item:'Item', hint_ready:'Press "Pack Cargo" to start',
+  hint_fail:'Failed to load 3D library — please check your internet connection and reload',
+  al_noitem:'Please add at least one cargo item',
+  al_norest:'Nothing could be placed — rotate/move placed items to open space, then try again',
+  warn_space:'Not enough space — placed {0} / {1} pcs · left over: {2} (≈{3} m³ short) · Tip: use a larger container, add a vehicle, or split shipments',
+  warn_over:'Total weight exceeds payload limit!',
+  warn_hcyl:'{0} spot(s) stack cargo on lying cylinders — use chocks/wedges on site',
+  warn_vcyl:'{0} spot(s) stack cargo on upright drums — place a board/pallet between layers',
+  warn_trunc:'Total quantity exceeds the {0}-piece calculation limit — only the first {0} are shown · Tip: calculate per vehicle/trip',
+  err_wall:'Blocked by container wall', err_coll:'Collides with another item',
+  err_rot_vstand:'Upright cylinders have a circular base — rotation has no effect',
+  err_rot_wall:'Cannot rotate — blocked by wall, move it away first',
+  err_rot_coll:'Cannot rotate — collides with another item, move it away first',
+  drag_invalid:'Cannot drop there (over ceiling or onto a no-stack item) — snapped back',
+  btn_pdf_busy:'Generating PDF…', tt_up:'Move up', tt_dn:'Move down', tt_rm:'Remove', tt_qty:'Edit quantity directly — repacks automatically',
+  spr_door:'◀ Door / rear',
+  pdf_title:'Loading Plan',
+  pdf_dims:'Inner {0} × {1} × {2} mm · payload {3} kg',
+  pdf_items:'Cargo list', pdf_col_size:'Size (mm)', pdf_col_order:'Qty', pdf_col_placed:'Placed', pdf_col_wt:'Wt. (kg)',
+  pdf_s_util:'Utilization', pdf_s_wt:'Total weight', pdf_s_cnt:'Items placed', pdf_s_steps:'Steps',
+  pdf_s_wt_v:'{0} kg', pdf_s_cnt_v:'{0} / {1} pcs', pdf_s_steps_v:'{0} steps',
+  pdf_overview:'Full load overview (viewed from the door side)',
+  pdf_step:'Step {0} of {1}', pdf_place:'Place: ',
+  pdf_dm_box:'Size {0} × {1} × {2} mm', pdf_dm_cyl:'Cylinder{0} Ø{1} × {2} mm', pdf_hword:' (lying)',
+  pdf_qty:'Quantity: {0} pcs', pdf_cum1:'Cumulative: {0} / {1} pcs', pdf_cum2:'Cumulative weight: {0} kg',
+  pdf_w_nostack:'⚠ Do not stack anything on top',
+  pdf_w_h1:'⚠ This step stacks onto lying cylinders', pdf_w_h2:'    — use chocks/wedges to secure',
+  pdf_w_v1:'⚠ This step stacks onto upright drums', pdf_w_v2:'    — place a board/pallet between layers',
+  pdf_top:'Top view — door on the left',
+  pdf_legend:'Faded = already loaded in earlier steps · solid = load in this step',
+  pdf_page:'Page {0} / {1}',
+  pdf_foot:'Created with Cargo Loader 3D · Talk with IE — youtube.com/@_talkwithie.5264',
+  pdf_err:'PDF export failed: ',
+  fb_title:'Send Feedback',
+  fb_sub:'I read every message — many features in this app came from feedback just like this',
+  fb_type:'Type',
+  fb_t_idea:'Feature request / suggestion', fb_t_bug:'Bug / something broke', fb_t_praise:'Praise / encouragement',
+  fb_msg_lb:'Message', fb_msg_ph:'Tell me everything — the more detail, the better I can help',
+  fb_contact_lb:'Contact (optional)', fb_contact_ph:'Email / LINE ID — only if you want a reply',
+  fb_meta_note:'Usage context is attached automatically (version, language, selected container, piece counts) to help diagnose issues',
+  fb_send:'Send Feedback', fb_sending:'Sending…',
+  fb_ok:'✓ Sent — thank you!',
+  fb_err:'Failed to send — check your connection and retry, or use the Google Form link below',
+  fb_need_msg:'Please type a message first',
+  fb_wait:'Just sent one — please wait a moment before sending again',
+  fb_alt:'or send via the classic Google Form',
+  stats_badge:'{0} visits · {1} online',
+  stats_tip:'Total visits and people using the app right now (counted anonymously)'
+}};
+
+function T(key){
+  var s = (I18N[LANG] && I18N[LANG][key]) || I18N.th[key] || key;
+  for(var i=1; i<arguments.length; i++){
+    s = s.split('{'+(i-1)+'}').join(arguments[i]);
+  }
+  return s;
+}
+
+function applyLang(){
+  window.APP_LANG = LANG;
+  document.documentElement.lang = LANG;
+  document.title = T('title');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    el.textContent = T(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    el.placeholder = T(el.getAttribute('data-i18n-ph'));
+  });
+  var lb = document.getElementById('langBtn');
+  if(lb) lb.textContent = (LANG==='th') ? 'EN' : 'ไทย';
+}
+
+var APP_VER = '2.1';
+var CHANGELOG = [
+  {ver:'2.1', date:{th:'พ.ย. 2569', en:'Nov 2026'}, items:{
+    th:['ป้ายสถิติข้างชื่อโปรแกรม: ยอดการใช้งานสะสม และจำนวนคนที่กำลังออนไลน์อยู่ตอนนี้ (นับแบบไม่ระบุตัวตน)'],
+    en:['Live stats badge next to the app title: total visits and how many people are using the app right now (anonymous counting)']}},
+  {ver:'2.0', date:{th:'พ.ย. 2569', en:'Nov 2026'}, items:{
+    th:['ระบบฟีดแบ็คในตัวโปรแกรม — กดส่งได้เลยไม่ต้องเด้งไป Google Form พร้อมแนบข้อมูลเวอร์ชัน/ตู้/จำนวนชิ้นให้อัตโนมัติ ช่วยให้ผู้พัฒนาแก้ปัญหาได้ตรงจุด',
+        'รองรับทั้งสองภาษา และยังมีลิงก์ Google Form แบบเดิมเป็นทางสำรอง'],
+    en:['Built-in feedback — send directly from the app (no more jumping to Google Forms), with version/container/piece-count context attached automatically',
+        'Fully bilingual, with the classic Google Form link kept as a backup']}},
+  {ver:'1.9', date:{th:'พ.ย. 2569', en:'Nov 2026'}, items:{
+    th:['แสดงชื่อสินค้าบนตัวกล่อง/ถังในภาพ 3 มิติและใน PDF — ไม่ต้องไล่เทียบสีอีกต่อไป',
+        'แก้จำนวนชิ้นได้โดยตรงในตารางรายการ แม้กดจัดเรียงไปแล้ว — โปรแกรมคำนวณใหม่ให้อัตโนมัติ'],
+    en:['Item names are now printed on boxes/drums in the 3D view and PDF — no more color matching',
+        'Edit quantities directly in the cargo list, even after packing — the plan recalculates automatically']}},
+  {ver:'1.8', date:{th:'ต.ค. 2569', en:'Oct 2026'}, items:{
+    th:['เพิ่มเวอร์ชันภาษาอังกฤษ — ปุ่ม TH/EN ที่มุมขวาบน สลับได้ทั้งหน้าจอ คำเตือน และเอกสาร PDF',
+        'เลือกภาษาอัตโนมัติตามเบราว์เซอร์ครั้งแรก และจำตัวเลือกไว้ให้'],
+    en:['Added English version — TH/EN button at top right switches the whole UI, warnings, and PDF output',
+        'Language auto-detected from your browser on first visit, and your choice is remembered']}},
+  {ver:'1.7', date:{th:'ต.ค. 2569', en:'Oct 2026'}, items:{
+    th:['ขยายขีดจำกัดจาก 2,000 เป็น 5,000 ชิ้น — ส่วนที่เกินความจุตู้ถูกสรุปเป็นรายการตกค้างทันที ไม่หน่วงเครื่อง',
+        'แจ้งชัดเจนว่าอะไรไม่พอ: ระบุชื่อสินค้า จำนวนชิ้นที่ตกค้าง และปริมาตรพื้นที่ที่ขาด (ลบ.ม.)',
+        'เพิ่มโหมด "จัดตามลำดับรายการ" พร้อมปุ่ม ▲▼ จัดลำดับสินค้า — เหมาะกับงานเรียงตามจุดส่ง',
+        'ภาพ 3 มิติลื่นขึ้นเมื่อชิ้นจำนวนมาก และ PDF คุมจำนวนขั้นตอนไม่ให้บาน'],
+    en:['Raised the limit from 2,000 to 5,000 pieces — overflow beyond container capacity is reported instantly as leftover',
+        'Clear shortage notice: item names, leftover counts, and missing volume (m³)',
+        'New "follow list order" mode with ▲▼ reordering — great for multi-stop loading',
+        'Smoother 3D with large counts, and PDF step count stays manageable']}},
+  {ver:'1.6', date:{th:'ต.ค. 2569', en:'Oct 2026'}, items:{
+    th:['ลากวางชิ้นสินค้าได้โดยตรงในภาพ 3 มิติ — กดค้างบนชิ้นแล้วลาก',
+        'พรีวิวตามแรงโน้มถ่วง ชิ้นย้อมแดงเมื่อปล่อยไม่ได้ และเด้งกลับอัตโนมัติ',
+        'ระบบดูดเข้าชิด (snap) เมื่อเข้าใกล้ผนังหรือชิ้นข้างเคียงในระยะ 30 มม.'],
+    en:['Drag & drop items directly in the 3D view — press and drag any piece',
+        'Live gravity preview; invalid drops turn red and bounce back automatically',
+        'Auto edge-snapping within 30 mm of walls and neighboring items']}},
+  {ver:'1.5', date:{th:'ต.ค. 2569', en:'Oct 2026'}, items:{
+    th:['โหมดแก้ไขด้วยตนเอง: คลิกชิ้นเพื่อหมุน 90° เลื่อนชิด ขยับละเอียด หรือเอาออก',
+        'ปุ่ม "วางชิ้นตกค้าง" — เครื่องเติมส่วนที่เหลือโดยไม่ขยับชิ้นที่จัดมือไว้',
+        'รองรับการจัดแบบ interlock เช่น พาเลท 1000×1200 ในตู้ 20 ฟุต ครบ 10 ใบ'],
+    en:['Manual edit mode: click an item to rotate 90°, slide-to-touch, nudge, or remove',
+        '"Place leftover" button — the solver fills remaining space without touching your manual layout',
+        'Enables interlock patterns, e.g. ten 1000×1200 pallets in a 20 ft container']}},
+  {ver:'1.4', date:{th:'ส.ค. 2569', en:'Aug 2026'}, items:{
+    th:['อัลกอริทึมเร็วขึ้นราว 20 เท่า แก้ปัญหาหน้าค้าง และแสดงเปอร์เซ็นต์ความคืบหน้า'],
+    en:['~20× faster algorithm, fixed page freezes, added progress percentage']}},
+  {ver:'1.3', date:{th:'ส.ค. 2569', en:'Aug 2026'}, items:{
+    th:['เตือนอัตโนมัติเมื่อวางสินค้าทับถัง/ทรงกระบอกวางตั้ง'],
+    en:['Automatic warning when cargo is stacked onto upright drums']}},
+  {ver:'1.2', date:{th:'ส.ค. 2569', en:'Aug 2026'}, items:{
+    th:['รองรับทรงกระบอกวางนอน (ม้วน, ท่อ) พร้อมคำเตือนไม้หมอน/ลิ่มกันกลิ้ง'],
+    en:['Lying cylinders (rolls, pipes) with chock/wedge safety warnings']}},
+  {ver:'1.1', date:{th:'ส.ค. 2569', en:'Aug 2026'}, items:{
+    th:['เพิ่มปุ่มคู่มือ ลิงก์ติดตามช่อง และระบบสถิติการใช้งาน'],
+    en:['Added manual button, channel links, and anonymous usage analytics']}},
+  {ver:'1.0', date:{th:'ส.ค. 2569', en:'Aug 2026'}, items:{
+    th:['เปิดตัวโปรแกรม: จัดเรียงอัตโนมัติ แสดงผล 3 มิติ และส่งออก PDF ทีละขั้นตอน'],
+    en:['Initial release: automatic packing, 3D visualization, and step-by-step PDF export']}}
+];
+
+function renderChangelog(){
+  var list = $('clList');
+  list.innerHTML = '';
+  CHANGELOG.forEach(function(v){
+    var d = document.createElement('div');
+    d.className = 'cl-ver';
+    d.innerHTML = '<div class="cv">'+T('cl_ver')+' '+v.ver+' <small>'+(v.date[LANG]||v.date.th)+'</small></div>'
+      + '<ul>' + (v.items[LANG]||v.items.th).map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ul>';
+    list.appendChild(d);
+  });
+}
+
+function initChangelog(){
+  $('verText').textContent = 'v' + APP_VER;
+
+  /* จุดส้ม = ยังไม่เคยเปิดดูเวอร์ชันนี้ (ใช้ localStorage แบบกัน error
+     เผื่อเบราว์เซอร์ปิดกั้น — ถ้าใช้ไม่ได้ให้แสดงจุดไว้เสมอ) */
+  var seen = null;
+  try{ seen = localStorage.getItem('cl3d_seen_ver'); }catch(e){}
+  if(seen !== APP_VER) $('verBadge').classList.add('has-new');
+
+  renderChangelog();
+
+  $('verBadge').onclick = function(){
+    $('clOverlay').classList.add('open');
+    $('verBadge').classList.remove('has-new');
+    try{ localStorage.setItem('cl3d_seen_ver', APP_VER); }catch(e){}
+    track('click_changelog', {version: APP_VER});
+  };
+  $('clClose').onclick = function(){ $('clOverlay').classList.remove('open'); };
+  $('clOverlay').onclick = function(e){
+    if(e.target === $('clOverlay')) $('clOverlay').classList.remove('open');
+  };
+}
+
+/* ============================================================
+   เริ่มต้นโปรแกรม
+   ============================================================ */
+window.addEventListener('load', function(){
+  if(typeof THREE === 'undefined'){
+    applyLang();
+    $('hint').textContent = T('hint_fail');
+    return;
+  }
+  $('chLogo').src = CH_LOGO;
+  $('chLogo2').src = CH_LOGO;
+  if(LANG === 'en'){ items.forEach(function(it, i){ if(MOCK_EN[i]) it.name = MOCK_EN[i]; }); }
+  applyLang();
+  $('langBtn').onclick = function(){
+    LANG = (LANG === 'th') ? 'en' : 'th';
+    try{ localStorage.setItem('cl3d_lang', LANG); }catch(e){}
+    applyLang();
+    initContainerSel.refresh();
+    initBoxPresetSel.refresh();
+    renderItemRows();
+    $('sortMode').onchange();
+    $('fShape').onchange();
+    renderChangelog();
+    refreshContainerInfo();
+    updateStepLabel();
+    if(lastResult){
+      updateStats(lastResult.container, lastResult);
+      updatePlaceRestBtn();
+      buildContainerMesh(lastResult.container);
+      buildCargoMeshes(lastResult);
+      setVisibleCount(+$('stepSlider').value);
+      setSelection(-1);
+    }else{
+      $('hint').textContent = T('hint_ready');
+    }
+    track('lang_switch', {to: LANG});
+  };
+  initChangelog();
+  initFeedback();
+  initStats();
+  initContainerSel();
+  initBoxPresetSel();
+  initForm();
+  var syncSortNote = function(){
+    $('sortNote').textContent = $('sortMode').value === 'entry'
+      ? T('sort_note_entry') : T('sort_note_auto');
+  };
+  $('sortMode').onchange = syncSortNote;
+  syncSortNote();
+  renderItemRows();
+  initThree();
+  initPicking($('c3d'));
+  initEditPanel();
+  $('btnPack').onclick = runPack;
+  $('btnPdf').onclick = exportPDF;
+  $('btnView').onclick = function(){
+    if(lastResult){
+      setSelection(-1);
+      buildContainerMesh(lastResult.container);
+      buildCargoMeshes(lastResult);
+      setVisibleCount(+$('stepSlider').value);
+    }
+  };
+  $('stepSlider').oninput = updateStepLabel;
+  $('hint').textContent = T('hint_ready');
+  runPack();   /* รันข้อมูลตัวอย่างทันทีเพื่อให้เห็นผลลัพธ์ */
+});
+</script>
+</body>
+</html>
