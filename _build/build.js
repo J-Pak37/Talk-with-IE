@@ -154,7 +154,8 @@ function checkImages(html, file) {
 
 /* ---------------------------------------------------------- ชิ้นส่วนหน้า */
 
-function head({ title, desc, url, prefix, css, extraMeta }) {
+function head({ title, desc, url, prefix, css, extraMeta, ogImage }) {
+  const share = SITE.base + (ogImage || SITE.ogImage);
   return `<!DOCTYPE html>
 <html lang="th">
 <head>
@@ -174,7 +175,7 @@ function head({ title, desc, url, prefix, css, extraMeta }) {
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE.base}${SITE.ogImage}">
+<meta property="og:image" content="${share}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -182,7 +183,7 @@ function head({ title, desc, url, prefix, css, extraMeta }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE.base}${SITE.ogImage}">
+<meta name="twitter:image" content="${share}">
 ${extraMeta || ''}
 <script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga}"></script>
 <script>
@@ -270,8 +271,12 @@ function siteFooter(prefix) {
 }
 
 function articleCard(a, prefix) {
+  const thumb = a.cover
+    ? `          <span class="art-thumb"><img src="${prefix.startsWith('articles/') ? '' : '../'}${a.cover}" alt="" loading="lazy" decoding="async"></span>
+`
+    : '';
   return `        <a class="art-card" href="${prefix}${a.slug}.html" data-cat="${a.category}">
-          <span class="cat-tag">${a.category} · ${esc(CATS[a.category])}</span>
+${thumb}          <span class="cat-tag">${a.category} · ${esc(CATS[a.category])}</span>
           <h3>${esc(a.title)}</h3>
           <p>${esc(a.description)}</p>
           <span class="art-foot"><span>${thaiDate(a.date)}</span><span>อ่าน ${a.minutes} นาที</span></span>
@@ -288,7 +293,7 @@ function articlePage(a, related) {
     description: a.description,
     datePublished: a.date,
     dateModified: a.updated || a.date,
-    image: SITE.base + SITE.ogImage,
+    image: SITE.base + (a.cover || SITE.ogImage),
     articleSection: CATS[a.category],
     inLanguage: 'th-TH',
     mainEntityOfPage: { '@type': 'WebPage', '@id': a.url },
@@ -306,6 +311,12 @@ function articlePage(a, related) {
 ${a.heads.map(h => `          <li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('\n')}
         </ol>
       </nav>
+` : '';
+
+  const cover = a.cover ? `
+      <figure class="art-cover">
+        <img src="../${a.cover}" alt="${esc(a.title)}" loading="eager" decoding="async">
+      </figure>
 ` : '';
 
   const video = a.youtube ? `
@@ -336,6 +347,7 @@ ${related.map(r => articleCard(r, '')).join('\n')}
     desc: a.description,
     url: a.url,
     prefix: '../',
+    ogImage: a.cover,
     extraMeta: `<meta property="og:type" content="article">
 <meta property="article:published_time" content="${a.date}">
 <meta property="article:section" content="${esc(CATS[a.category])}">
@@ -363,7 +375,7 @@ ${JSON.stringify(jsonld, null, 2)}
           <span>${a.category} · ${esc(CATS[a.category])}</span>
         </div>
       </div>
-${video}${toc}
+${cover}${video}${toc}
       <div class="prose">
 ${a.html}
       </div>

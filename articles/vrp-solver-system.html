@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบ VRP Solver บน Google Sheets ใช้งานยังไง | คุยกับไออี</title>
+<meta name="description" content="พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี">
+<link rel="canonical" href="https://talkwithie.com/articles/vrp-solver-system.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://talkwithie.com/articles/vrp-solver-system.html">
+<meta property="og:title" content="ระบบ VRP Solver บน Google Sheets ใช้งานยังไง | คุยกับไออี">
+<meta property="og:description" content="พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี">
+<meta property="og:image" content="https://talkwithie.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ระบบ VRP Solver บน Google Sheets ใช้งานยังไง | คุยกับไออี">
+<meta name="twitter:description" content="พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี">
+<meta name="twitter:image" content="https://talkwithie.com/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="โลจิสติกส์ &amp; คลังสินค้า">
+<meta property="article:tag" content="VRP">
+<meta property="article:tag" content="โลจิสติกส์">
+<meta property="article:tag" content="Google Sheets">
+<meta property="article:tag" content="ขนส่ง">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ระบบ VRP Solver บน Google Sheets ใช้งานยังไง",
+  "description": "พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "image": "https://talkwithie.com/assets/og-image.png",
+  "articleSection": "โลจิสติกส์ & คลังสินค้า",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://talkwithie.com/articles/vrp-solver-system.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://talkwithie.com/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-LG">โลจิสติกส์ &amp; คลังสินค้า</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-LG">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</a>
+        <h1>ระบบ VRP Solver บน Google Sheets ใช้งานยังไง</h1>
+        <p class="lead">พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี</p>
+        <div class="art-meta">
+          <time datetime="2026-12-17">17 ธ.ค. 2569</time>
+          <span>อ่าน 9 นาที</span>
+          <span>WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">รองรับเงื่อนไขอะไรบ้าง</a></li>
+          <li><a href="#h-2">คำนวณระยะทางยังไงโดยไม่ต้องจ่ายค่า API</a></li>
+          <li><a href="#h-3">สีของช่องบอกว่าต้องกรอกอะไร</a></li>
+          <li><a href="#h-4">ขั้นตอนใช้งาน 6 ขั้น</a></li>
+          <li><a href="#h-5">โหมดวางแผนเอง มีไว้ทำอะไร</a></li>
+          <li><a href="#h-6">ลองเล่นฉบับเรียนการสอน</a></li>
+          <li><a href="#h-7">เริ่มยังไงให้ไม่เสียของ</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>บทความนี้เจาะที่ <strong>ตัวระบบ</strong> ว่าข้างในทำอะไรและใช้ยังไงทีละขั้น ถ้าอยากรู้ก่อนว่าทำไมการจัดเส้นทางด้วยมือถึงแพงกว่าที่คิด อ่าน<a href="vrp-google-sheets.html">บทความปูพื้นเรื่อง VRP</a>ก่อนได้</p>
+<h2 id="h-1">รองรับเงื่อนไขอะไรบ้าง</h2>
+<p>โจทย์จัดรถส่งของในโรงงานจริงไม่ได้มีแค่ &quot;วิ่งให้ครบทุกจุด&quot; ระบบนี้จึงรับเงื่อนไขที่เจอบ่อยไว้ 4 แบบ</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>เงื่อนไข</th>
+<th>ชื่อทางวิชาการ</th>
+<th>ของจริงคือ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>จำกัดความจุรถและคลัง</td>
+<td>CVRP</td>
+<td>รถ 6 ล้อรับได้ 250 ลัง ใส่เกินไม่ได้</td>
+</tr>
+<tr>
+<td>กรอบเวลาส่งของลูกค้า</td>
+<td>VRPTW</td>
+<td>ร้านนี้รับของ 09:00–12:00 เท่านั้น</td>
+</tr>
+<tr>
+<td>รถหลายประเภท ความจุและต้นทุนต่างกัน</td>
+<td>Heterogeneous Fleet</td>
+<td>มีทั้ง 4 ล้อและ 6 ล้อ ค่าน้ำมันต่อกิโลไม่เท่ากัน</td>
+</tr>
+<tr>
+<td>มีคลังหรือจุดเริ่มได้หลายแห่ง</td>
+<td>Multi-depot</td>
+<td>ออกจากคลังหลักหรือคลังย่อยก็ได้</td>
+</tr>
+</tbody></table></div>
+<p>สี่ข้อนี้เปิดปิดได้ ถ้างานคุณง่ายกว่านั้นก็ปล่อยว่างไว้ ระบบจะใช้ค่าเริ่มต้นให้</p>
+<h2 id="h-2">คำนวณระยะทางยังไงโดยไม่ต้องจ่ายค่า API</h2>
+<p>นี่คือจุดที่ทำให้ใช้ฟรีได้จริง และเป็นจุดที่ควรเข้าใจก่อนเอาไปใช้ตัดสินใจ</p>
+<p>ระบบรับ<strong>พิกัดละติจูด/ลองจิจูด</strong>ของแต่ละจุด แล้วคำนวณระยะทางเส้นตรงบนผิวโลกด้วย<strong>สูตร Haversine</strong> จากนั้นคูณด้วยค่าที่เรียกว่า <strong>ตัวประกอบถนน</strong> เพื่อประมาณระยะทางถนนจริง</p>
+<pre><code>ระยะถนนโดยประมาณ = ระยะเส้นตรง (Haversine) × ตัวประกอบถนน
+</code></pre>
+<p>เหตุผลที่ต้องคูณ เพราะรถวิ่งตามถนนไม่ได้บินตรง ระยะถนนจริงจึงมากกว่าเส้นตรงเสมอ ค่าตัวประกอบปรับได้ในหน้าตั้งค่า</p>
+<blockquote>
+<p><strong>ข้อจำกัดที่ต้องรู้</strong> วิธีนี้เป็นการ<strong>ประมาณ</strong> ไม่ใช่ระยะถนนจริงจาก Google Maps ในเขตเมืองที่ถนนตัดเป็นตาราง หรือพื้นที่ที่มีแม่น้ำหรือทางด่วนคั่น ค่าที่ได้จะคลาดเคลื่อนมากกว่าพื้นที่โล่ง</p>
+<p>แต่สำหรับ<strong>การเปรียบเทียบว่าเส้นทางแบบไหนดีกว่ากัน</strong> มันใช้ได้ดี เพราะทุกเส้นทางถูกคิดด้วยมาตรฐานเดียวกัน และที่สำคัญคือ <strong>ไม่ต้องขอ Google Maps API ไม่ต้องผูกบัตร ไม่มีค่าใช้จ่ายรายเดือน</strong></p>
+</blockquote>
+<p>ส่วนแผนที่ที่โชว์ผลลัพธ์ใช้ <strong>OpenStreetMap</strong> ซึ่งก็ฟรีและไม่ต้องใช้ API key เหมือนกัน</p>
+<h2 id="h-3">สีของช่องบอกว่าต้องกรอกอะไร</h2>
+<p>ก่อนเริ่มกรอก ให้ดูสีช่องก่อน จะได้ไม่ไปแก้ช่องที่ระบบคำนวณให้</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>สี</th>
+<th>หมายถึง</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>เหลือง</td>
+<td>ช่องที่ต้องกรอก บังคับ</td>
+</tr>
+<tr>
+<td>เขียว</td>
+<td>ช่องทางเลือก ปล่อยว่างได้ ระบบจะใช้ค่าเริ่มต้น</td>
+</tr>
+<tr>
+<td>ดำ</td>
+<td>ช่องผลลัพธ์ที่ระบบสร้างให้ อย่าแก้เอง</td>
+</tr>
+</tbody></table></div>
+<p>กติกานี้ช่วยได้มากตอนส่งไฟล์ให้คนอื่นใช้ต่อ เพราะเขาจะรู้ทันทีว่าต้องแตะตรงไหน</p>
+<h2 id="h-4">ขั้นตอนใช้งาน 6 ขั้น</h2>
+<p><strong>1. หน้าคลังสินค้า</strong> ใส่คลังหรือศูนย์กระจายสินค้าพร้อมพิกัด ถ้ามีหลายคลังใส่ได้หมด</p>
+<p><strong>2. หน้ายานพาหนะ</strong> ใส่ประเภทรถ ความจุ จำนวนคัน และต้นทุนต่อกิโลเมตร ตรงนี้สำคัญ เพราะถ้าต้นทุนต่อกิโลของรถแต่ละแบบไม่ตรงความจริง ระบบจะเลือกรถผิดคัน</p>
+<p><strong>3. หน้าลูกค้า</strong> ใส่จุดส่งแต่ละราย พิกัด ปริมาณของ และกรอบเวลาถ้ามี</p>
+<p><strong>4. หน้าตั้งค่า</strong> ปรับตัวประกอบถนน ความเร็วเฉลี่ย และเวลาเริ่มงาน</p>
+<p><strong>5. สั่งคำนวณ</strong> เปิดเมนู VRP โซลเวอร์ แล้วให้ระบบจัดเส้นทางให้</p>
+<p><strong>6. ดูผล</strong> ผลออกมาสามหน้า — ผลลัพธ์เส้นทาง (รถคันไหนวิ่งจุดไหนตามลำดับ), ผลลัพธ์สรุป (ระยะทางและต้นทุนรวม) และแผนที่</p>
+<p>ผลบนแผนที่จะบอกแยกรายคัน เช่น</p>
+<pre><code>คัน 1 · รถ 6 ล้อ · 7 จุด · 129.16 กม. · โหลด 208/250
+คัน 2 · รถ 6 ล้อ · 5 จุด · 61.75 กม. · โหลด 153/250
+</code></pre>
+<p>เห็น &quot;โหลด 208/250&quot; แบบนี้มีประโยชน์มาก เพราะบอกว่ายังเหลือที่ว่างอีกเท่าไร ถ้าเหลือเยอะทุกคันแปลว่าอาจลดจำนวนรถลงได้</p>
+<h2 id="h-5">โหมดวางแผนเอง มีไว้ทำอะไร</h2>
+<p>ระบบมีหน้า <strong>วางแผนเอง</strong> ให้จัดเส้นทางด้วยมือแล้วเทียบกับที่ระบบจัดให้</p>
+<p>ฟีเจอร์นี้สำคัญกว่าที่คิด เพราะคนวางแผนที่ทำงานมาสิบปีจะไม่เชื่อโปรแกรมจนกว่าจะเห็นตัวเลขเทียบกับฝีมือตัวเอง การให้เขาลองจัดเองก่อนแล้วค่อยกดให้ระบบจัด เป็นวิธีที่ทำให้เขายอมรับได้ง่ายกว่าการบอกว่า &quot;โปรแกรมเก่งกว่า&quot;</p>
+<p>และบางครั้งคนวางแผนก็ชนะ เพราะเขารู้เรื่องที่ไม่ได้อยู่ในไฟล์ เช่น ร้านนี้รถใหญ่เข้าไม่ได้ หรือช่วงนี้ถนนปิดซ่อม</p>
+<h2 id="h-6">ลองเล่นฉบับเรียนการสอน</h2>
+<p>ถ้าอยากเห็นว่ามันทำงานยังไงก่อนเอาไปใช้จริง มีฉบับเต็มทำไว้สำหรับการเรียนการสอนโดยเฉพาะ เปิดผ่านเว็บได้เลยไม่ต้องคัดลอกไฟล์</p>
+<p><a href="https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec">เปิดฉบับเรียนการสอน</a></p>
+<p>ในหน้านี้ถ้า<strong>เปิดโหมดการสอน</strong> ระบบจะอธิบายทุกขั้นให้ดูว่ากำลังคิดอะไรอยู่ เหมาะกับคนที่อยากเข้าใจตรรกะเบื้องหลัง ไม่ใช่แค่กดแล้วได้คำตอบ เหมาะกับใช้สอนในห้องเรียนหรืออบรมในโรงงาน</p>
+<p>ส่วนใครที่อยากได้ไฟล์ไปใช้กับงานจริงของตัวเอง ดูวิธีรับ Template ได้ที่<a href="../tools/vrp-solver.html">หน้าเครื่องมือ VRP Solver</a></p>
+<h2 id="h-7">เริ่มยังไงให้ไม่เสียของ</h2>
+<p>อย่าเพิ่งเอาข้อมูลทั้งเดือนใส่ในวันแรก ลองแบบนี้แทน</p>
+<ol>
+<li>เลือกหนึ่งวันที่ของไม่เยอะ</li>
+<li>ให้คนวางแผนจัดด้วยมือตามปกติ แล้วจดระยะทางรวมไว้</li>
+<li>เอาข้อมูลชุดเดียวกันใส่ระบบ แล้วเทียบตัวเลข</li>
+<li>ถ้าดีกว่าจริงค่อยใช้จริงสัปดาห์ถัดไป</li>
+</ol>
+<p>ที่ต้องทำแบบนี้เพราะ <strong>ข้อมูลพิกัดที่ผิดคือสาเหตุอันดับหนึ่งที่ผลออกมาแปลก</strong> ลองกับข้อมูลชุดเล็กก่อนจะจับผิดได้ง่ายกว่ามาก เช่น พิกัดสลับละติจูดกับลองจิจูด หรือจุดส่งที่กลายเป็นอยู่กลางทะเล</p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 style="font-size:1.3rem">บทความที่เกี่ยวข้อง</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">WC-LG</span>
+      </div>
+      <div class="art-grid">
+        <a class="art-card" href="vrp-google-sheets.html" data-cat="WC-LG">
+          <span class="cat-tag">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+          <h3>จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม</h3>
+          <p>ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง</p>
+          <span class="art-foot"><span>14 ธ.ค. 2569</span><span>อ่าน 6 นาที</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:contact@talkwithie.com">contact@talkwithie.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

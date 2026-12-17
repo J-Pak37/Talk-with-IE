@@ -197,6 +197,15 @@ collections:
         required: false
         hint: ใส่หรือไม่ใส่ก็ได้
 
+      - label: รูปปกบทความ
+        name: cover
+        widget: image
+        required: false
+        hint: >-
+          ใส่หรือไม่ใส่ก็ได้ ถ้าใส่จะใช้เป็นภาพเปิดหัวบทความ
+          ภาพบนการ์ด และการ์ดตอนแชร์ลง Facebook/LINE
+          ขนาดที่เหมาะคือ 1200x630
+
       - label: รหัสคลิป YouTube
         name: youtube
         widget: string
