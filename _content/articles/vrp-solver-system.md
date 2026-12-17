@@ -9,7 +9,7 @@ tags:
   - โลจิสติกส์
   - Google Sheets
   - ขนส่ง
-cover: /assets/articles/VRP.jpg
+cover: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
 youtube: xPEoGn73m5w
 draft: false
 ---
