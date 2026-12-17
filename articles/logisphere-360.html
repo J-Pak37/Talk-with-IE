@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LogiSphere 360 — คลังสินค้าที่เดินดูได้จากภาพ 360 องศา | คุยกับไออี</title>
+<meta name="description" content="ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า ที่แก้ปัญหาซึ่งโปรแกรมสต๊อกทั่วไปแก้ไม่ได้ คือ &quot;ของอยู่ตรงไหน&quot; เปิดเข้าไปลองเดินดูคลังได้เลย">
+<link rel="canonical" href="https://talkwithie.com/articles/logisphere-360.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://talkwithie.com/articles/logisphere-360.html">
+<meta property="og:title" content="LogiSphere 360 — คลังสินค้าที่เดินดูได้จากภาพ 360 องศา | คุยกับไออี">
+<meta property="og:description" content="ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า ที่แก้ปัญหาซึ่งโปรแกรมสต๊อกทั่วไปแก้ไม่ได้ คือ &quot;ของอยู่ตรงไหน&quot; เปิดเข้าไปลองเดินดูคลังได้เลย">
+<meta property="og:image" content="https://talkwithie.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LogiSphere 360 — คลังสินค้าที่เดินดูได้จากภาพ 360 องศา | คุยกับไออี">
+<meta name="twitter:description" content="ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า ที่แก้ปัญหาซึ่งโปรแกรมสต๊อกทั่วไปแก้ไม่ได้ คือ &quot;ของอยู่ตรงไหน&quot; เปิดเข้าไปลองเดินดูคลังได้เลย">
+<meta name="twitter:image" content="https://talkwithie.com/assets/og-image.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:section" content="โลจิสติกส์ &amp; คลังสินค้า">
+<meta property="article:tag" content="คลังสินค้า">
+<meta property="article:tag" content="WMS">
+<meta property="article:tag" content="ติดตามสถานะสินค้า">
+<meta property="article:tag" content="Cloudflare">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LogiSphere 360 — คลังสินค้าที่เดินดูได้จากภาพ 360 องศา",
+  "description": "ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า ที่แก้ปัญหาซึ่งโปรแกรมสต๊อกทั่วไปแก้ไม่ได้ คือ \"ของอยู่ตรงไหน\" เปิดเข้าไปลองเดินดูคลังได้เลย",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "image": "https://talkwithie.com/assets/og-image.png",
+  "articleSection": "โลจิสติกส์ & คลังสินค้า",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://talkwithie.com/articles/logisphere-360.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://talkwithie.com/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-LG">โลจิสติกส์ &amp; คลังสินค้า</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-LG">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</a>
+        <h1>LogiSphere 360 — คลังสินค้าที่เดินดูได้จากภาพ 360 องศา</h1>
+        <p class="lead">ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า ที่แก้ปัญหาซึ่งโปรแกรมสต๊อกทั่วไปแก้ไม่ได้ คือ &quot;ของอยู่ตรงไหน&quot; เปิดเข้าไปลองเดินดูคลังได้เลย</p>
+        <div class="art-meta">
+          <time datetime="2026-12-17">17 ธ.ค. 2569</time>
+          <span>อ่าน 9 นาที</span>
+          <span>WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">คลิกที่ชั้นวาง แล้วเห็นของที่เก็บอยู่จริง</a></li>
+          <li><a href="#h-2">ส่วนที่เป็นงานคลังจริง ๆ ก็ครบ</a></li>
+          <li><a href="#h-3">ตัวชี้วัดที่บอกว่าคลังสุขภาพดีไหม</a></li>
+          <li><a href="#h-4">เรื่องเทคนิคที่น่าสนใจ</a></li>
+          <li><a href="#h-5">ลองเล่นได้เลย</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>โปรแกรมสต๊อกส่วนใหญ่ตอบได้ว่า <strong>&quot;มีของกี่ชิ้น&quot;</strong> แต่ตอบไม่ได้ว่า <strong>&quot;ของอยู่ตรงไหน&quot;</strong></p>
+<p>คำถามที่สองนี่แหละที่กินเวลาหน้างานจริงมากกว่า พนักงานใหม่เดินหาของ 20 นาทีทั้งที่ระบบบอกว่ามีอยู่ หรือคนเดียวในทีมที่รู้ว่าของวางตรงไหนลาออกไป แล้วความรู้นั้นหายไปพร้อมกัน</p>
+<p>LogiSphere 360 เป็นระบบตัวอย่างที่ลองแก้โจทย์นี้ โดยเอา <strong>ภาพถ่าย 360 องศาของคลังจริง</strong> มาเป็นหน้าจอหลักแทนที่จะเป็นตาราง</p>
+<p><a href="https://logisphere.talkwithie.com/">เปิดเข้าไปลองเดินดูคลัง</a></p>
+<h2 id="h-1">คลิกที่ชั้นวาง แล้วเห็นของที่เก็บอยู่จริง</h2>
+<p>หน้าจอหลักคือภาพคลังแบบหมุนดูได้รอบตัว บนภาพมีจุดข้อมูลให้คลิก 3 แบบ</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>จุด</th>
+<th>ทำอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>◉ ตำแหน่งจัดเก็บ</td>
+<td>คลิกแล้วเห็นรายการสินค้าที่เก็บอยู่จริง ณ ตำแหน่งนั้น พร้อมยอดคงเหลือ</td>
+</tr>
+<tr>
+<td>↗ นำทาง</td>
+<td>เดินไปยังจุดถ่ายภาพอื่นในคลัง เหมือน Street View</td>
+</tr>
+<tr>
+<td>ⓘ ป้ายข้อมูล</td>
+<td>ข้อความอธิบายติดไว้บนภาพ เช่น กฎการวางของในโซนนั้น</td>
+</tr>
+</tbody></table></div>
+<p>พอคลิกที่ตำแหน่งจัดเก็บ จะเห็น <strong>จำนวน SKU · ยอดรวม · มูลค่า</strong> ของตำแหน่งนั้น แยกรายล็อตพร้อมวันหมดอายุ และกดรับเข้าหรือจ่ายออกจากตำแหน่งนั้นได้ทันทีโดยไม่ต้องย้อนกลับไปหน้าอื่น</p>
+<p><strong>จุดข้อมูลเหล่านี้ตั้งเองได้</strong> อัปโหลดภาพ 360° ของคลังตัวเอง แล้วคลิกวางจุดบนภาพ ผูกจุดเข้ากับตำแหน่งจัดเก็บในฐานข้อมูล ย้ายหรือลบได้ และส่งออกเป็น JSON เก็บไว้ได้</p>
+<blockquote>
+<p>นี่คือจุดที่ต่างจากโปรแกรมสต๊อกทั่วไปจริง ๆ — มันเปลี่ยน &quot;ความรู้ว่าของอยู่ไหน&quot; จากสิ่งที่อยู่ในหัวคน ให้กลายเป็นสิ่งที่อยู่ในระบบและส่งต่อได้</p>
+</blockquote>
+<h2 id="h-2">ส่วนที่เป็นงานคลังจริง ๆ ก็ครบ</h2>
+<p>ภาพ 360° เป็นหน้าบ้าน แต่หลังบ้านทำงานเหมือนระบบคลังเต็มรูปแบบ</p>
+<p><strong>เอกสารเคลื่อนไหว</strong> รับเข้า · จ่ายออก · โอนย้าย · ปรับยอด ระบบออกเลขที่เอกสารให้อัตโนมัติ มีผู้บันทึก เวลาบันทึก เอกสารอ้างอิง คู่ค้าหรือปลายทาง และยกเลิกเอกสารได้โดยยังเห็นร่องรอยว่าเคยมี</p>
+<p>ทุกบรรทัดเก็บ <strong>ยอดหลังรายการ</strong> ไว้ด้วย ซึ่งสำคัญมากเวลาต้องสอบย้อนหลังว่ายอดเพี้ยนตั้งแต่เอกสารใบไหน</p>
+<p><strong>ตรวจนับ</strong> เปิดรอบนับได้ 4 ขอบเขต</p>
+<pre><code>ทั้งคลัง (Stock Count)    นับทั้งหมด ปีละครั้งสองครั้ง
+เฉพาะโซน (Cycle Count)    หมุนนับทีละโซน ไม่ต้องหยุดคลัง
+เฉพาะตำแหน่ง              เจาะจุดที่สงสัย
+เฉพาะสินค้า               ตามรายการที่มีปัญหา
+</code></pre>
+<p>พอเปิดรอบ ระบบ<strong>คัดลอกยอดคงเหลือ ณ เวลานั้นไว้เป็นยอดระบบ</strong> แล้วให้กรอกยอดที่นับได้ เทียบผลต่าง ดาวน์โหลดใบนับเป็น CSV ไปนับหน้างานได้ พอปิดรอบระบบจะออกเอกสารปรับยอดให้เอง</p>
+<p>การล็อกยอดไว้ตอนเปิดรอบนี่สำคัญ เพราะถ้าไม่ล็อก ระหว่างที่เดินนับของก็ยังเคลื่อนไหวอยู่ ผลต่างที่ได้จะไม่มีความหมาย</p>
+<p><strong>การแจ้งเตือน</strong> ต้องสั่งซื้อเพิ่ม · ใกล้หมดอายุ · หมดอายุแล้ว · ค้างสต็อก โดยดูจากจุดสั่งซื้อและสำรองขั้นต่ำที่ตั้งไว้ พร้อมบอกว่าขาดอยู่เท่าไรและแนะนำว่าควรสั่งเท่าไร</p>
+<p><strong>สแกนด้วยกล้องมือถือ</strong> เล็งกล้องที่ป้ายรหัสสินค้าได้เลย มีไฟฉายให้เปิดตอนอยู่ในคลังที่แสงน้อย และพิมพ์รหัสเองได้ถ้าป้ายเสีย</p>
+<h2 id="h-3">ตัวชี้วัดที่บอกว่าคลังสุขภาพดีไหม</h2>
+<p>หน้ารายงานมีตัวชี้วัดที่ตรงกับที่ใช้วัดคลังกันจริง เลือกดูได้ 7 / 30 / 90 วัน</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ตัวชี้วัด</th>
+<th>บอกอะไร</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ความถูกต้องของสินค้าคงคลัง</td>
+<td>ยอดในระบบตรงกับของจริงแค่ไหน ตัวเลขนี้ต่ำแปลว่าทุกการตัดสินใจที่ใช้ข้อมูลนี้เชื่อไม่ได้</td>
+</tr>
+<tr>
+<td>การใช้พื้นที่จัดเก็บ</td>
+<td>ใช้พื้นที่คุ้มไหม ว่างเยอะแปลว่าจ่ายค่าเช่าเกินจำเป็น</td>
+</tr>
+<tr>
+<td>สินค้าค้างสต็อก</td>
+<td>ของที่นิ่งไม่ขยับ คือเงินที่จมอยู่บนชั้น</td>
+</tr>
+<tr>
+<td>สินค้าเคลื่อนไหวสูงสุด</td>
+<td>ควรย้ายมาวางใกล้ประตูเพื่อลดระยะเดิน</td>
+</tr>
+</tbody></table></div>
+<p>สี่ตัวนี้ต่อกันเป็นเรื่องเดียว — รู้ว่าอะไรเคลื่อนไหวเยอะ ก็ย้ายมาใกล้ประตู พื้นที่ถูกใช้ดีขึ้น ของค้างถูกเขี่ยออก และความถูกต้องดีขึ้นเพราะของอยู่ในที่ที่ควรอยู่</p>
+<h2 id="h-4">เรื่องเทคนิคที่น่าสนใจ</h2>
+<p>ระบบนี้ไม่มีเซิร์ฟเวอร์ให้ดูแล ใช้ของบน Cloudflare ทั้งหมด</p>
+<ul>
+<li><strong>D1</strong> เก็บข้อมูลสินค้า เอกสาร และยอดคงเหลือ</li>
+<li><strong>R2</strong> เก็บภาพ 360° ซึ่งไฟล์ใหญ่และต้องโหลดเร็ว</li>
+</ul>
+<p>แปลว่าไม่ต้องมีเครื่องเซิร์ฟเวอร์ในโรงงาน ไม่ต้องมีคนคอยแพตช์ และเปิดใช้จากที่ไหนก็ได้ที่มีเน็ต — ซึ่งเป็นรูปแบบที่เหมาะกับ SME ที่ไม่มีฝ่าย IT ของตัวเอง</p>
+<p>ส่วนการเข้าใช้งานกำหนดสิทธิ์รายคนได้ ผูกกับบัญชี Google จำกัดได้ว่าใครเห็นคลังไหน</p>
+<h2 id="h-5">ลองเล่นได้เลย</h2>
+<p><a href="https://logisphere.talkwithie.com/">เปิด LogiSphere 360</a></p>
+<p>ตอนเข้าครั้งแรกจะมีช่องให้กรอกชื่อกับอีเมล ใช้เพื่อให้ผู้จัดทำรู้ว่ามีใครเข้ามาชมระบบตัวอย่างบ้างเท่านั้น</p>
+<p><strong>ข้อมูลในระบบเป็นข้อมูลตัวอย่าง</strong> ไม่ใช่ของจริงจากคลังไหน เข้าไปกดดูได้เต็มที่ ลองคลิกจุดบนภาพ เปิดรอบตรวจนับ หรือกดดูรายงาน</p>
+<p>ถ้าสนใจวางระบบแบบนี้กับคลังของตัวเอง หรืออยากให้ไปบรรยายเรื่องการวางระบบคลังดิจิทัล <a href="../index.html#contact">ติดต่อมาได้</a></p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 style="font-size:1.3rem">บทความที่เกี่ยวข้อง</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">WC-LG</span>
+      </div>
+      <div class="art-grid">
+        <a class="art-card" href="vrp-solver-system.html" data-cat="WC-LG">
+          <span class="art-thumb"><img src="../assets/articles/VRP ฉบับการเรียนการสอน.jpg" alt="" loading="lazy" decoding="async"></span>
+          <span class="cat-tag">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+          <h3>ระบบ VRP Solver บน Google Sheets ใช้งานยังไง</h3>
+          <p>พาดูทีละขั้นว่าระบบจัดเส้นทางขนส่งบน Google Sheets ทำงานยังไง รองรับเงื่อนไขอะไรบ้าง คำนวณระยะทางโดยไม่ต้องจ่ายค่า Map API ได้ยังไง และมีฉบับเรียนการสอนให้ลองเล่นฟรี</p>
+          <span class="art-foot"><span>17 ธ.ค. 2569</span><span>อ่าน 11 นาที</span></span>
+        </a>
+        <a class="art-card" href="vrp-google-sheets.html" data-cat="WC-LG">
+          <span class="cat-tag">WC-LG · โลจิสติกส์ &amp; คลังสินค้า</span>
+          <h3>จัดเส้นทางส่งของด้วย Google Sheets ไม่ต้องซื้อโปรแกรม</h3>
+          <p>ปัญหาจัดเส้นทางรถส่งของหลายจุด (VRP) คืออะไร ทำไมจัดด้วยมือถึงไม่คุ้ม และใช้เครื่องมือฟรีบน Google Sheets แทนได้ยังไง</p>
+          <span class="art-foot"><span>14 ธ.ค. 2569</span><span>อ่าน 6 นาที</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:contact@talkwithie.com">contact@talkwithie.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -23,6 +23,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://talkwithie.com/articles/logisphere-360.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://talkwithie.com/articles/vrp-solver-system.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
