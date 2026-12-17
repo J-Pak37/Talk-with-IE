@@ -55,7 +55,7 @@ groups:
         status: ready
         status_text: ● เปิดให้เข้าชม
         icon: stock
-        image: /assets/articles/สกรีนช็อต 2026-12-17 221306.png
+        image: /assets/articles/สกรีนช็อต 2026-12-17 221306.jpg
         image_alt: ''
   - enabled: true
     title: แอป AppSheet สำเร็จรูป
