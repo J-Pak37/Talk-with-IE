@@ -104,6 +104,12 @@ const fixPaths = html => html.replace(/(src|href)="\/?(assets\/)/g, '$1="../$2')
  */
 const fixPathsHome = html => html.replace(/(src|href)="\/(assets\/)/g, '$1="$2');
 
+/**
+ * ทำ path ของรูปปกให้อยู่ในรูป assets/... เสมอ
+ * CMS เขียนมาเป็น /assets/... ส่วนคนพิมพ์เองมักเขียน assets/...
+ */
+const coverPath = c => (c || '').replace(/^\/+/, '');
+
 /** รูปโหลดเมื่อเลื่อนถึง ช่วยให้หน้าเปิดเร็วบนมือถือ */
 const lazyImages = html =>
   html.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
@@ -272,7 +278,7 @@ function siteFooter(prefix) {
 
 function articleCard(a, prefix) {
   const thumb = a.cover
-    ? `          <span class="art-thumb"><img src="${prefix.startsWith('articles/') ? '' : '../'}${a.cover}" alt="" loading="lazy" decoding="async"></span>
+    ? `          <span class="art-thumb"><img src="${prefix.startsWith('articles/') ? '' : '../'}${coverPath(a.cover)}" alt="" loading="lazy" decoding="async"></span>
 `
     : '';
   return `        <a class="art-card" href="${prefix}${a.slug}.html" data-cat="${a.category}">
@@ -293,7 +299,7 @@ function articlePage(a, related) {
     description: a.description,
     datePublished: a.date,
     dateModified: a.updated || a.date,
-    image: SITE.base + (a.cover || SITE.ogImage),
+    image: SITE.base + (coverPath(a.cover) || SITE.ogImage),
     articleSection: CATS[a.category],
     inLanguage: 'th-TH',
     mainEntityOfPage: { '@type': 'WebPage', '@id': a.url },
@@ -315,7 +321,7 @@ ${a.heads.map(h => `          <li><a href="#${h.id}">${esc(h.text)}</a></li>`).j
 
   const cover = a.cover ? `
       <figure class="art-cover">
-        <img src="../${a.cover}" alt="${esc(a.title)}" loading="eager" decoding="async">
+        <img src="../${coverPath(a.cover)}" alt="${esc(a.title)}" loading="eager" decoding="async">
       </figure>
 ` : '';
 
@@ -347,7 +353,7 @@ ${related.map(r => articleCard(r, '')).join('\n')}
     desc: a.description,
     url: a.url,
     prefix: '../',
-    ogImage: a.cover,
+    ogImage: coverPath(a.cover),
     extraMeta: `<meta property="og:type" content="article">
 <meta property="article:published_time" content="${a.date}">
 <meta property="article:section" content="${esc(CATS[a.category])}">
@@ -654,6 +660,12 @@ function main() {
     const slug = f.replace(/\.md$/, '');
     const { html, heads } = postProcess(fixPaths(marked.parse(body)));
     imageWarnings.push(...checkImages(html, f));
+    if (meta.cover) {
+      const cp = path.join(ROOT, decodeURIComponent(coverPath(meta.cover)));
+      if (!fs.existsSync(cp)) {
+        imageWarnings.push(`    ! ${f}: ไม่พบไฟล์รูปปก ${coverPath(meta.cover)}`);
+      }
+    }
 
     articles.push(Object.assign({}, meta, {
       slug, html, heads,
