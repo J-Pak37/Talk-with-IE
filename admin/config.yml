@@ -235,6 +235,79 @@ collections:
             required: false
             hint: ใส่ตัวหนาได้ด้วย <b>ข้อความ</b> ปล่อยว่างถ้าไม่ต้องการกล่องนี้
 
+  # ---------- หัวข้อความรู้ = ต้นทางของหมวดบทความทั้งเว็บ ----------
+  - name: topics
+    label: หัวข้อความรู้
+    files:
+      - name: list
+        label: หัวข้อความรู้ 8 หมวด
+        file: _content/topics.yml
+        description: >-
+          การ์ดหมวดความรู้บนหน้าแรก และเป็นต้นทางของ "หมวด" ที่เลือกตอนเขียนบทความ
+          ถ้าเปลี่ยนรหัสหมวดแล้วมีบทความเก่าใช้รหัสเดิมอยู่ ระบบจะฟ้องให้แก้ก่อน
+          ไม่ปล่อยให้ขึ้นเว็บพัง
+        fields:
+          - { label: หัวข้อส่วน, name: title, widget: string }
+          - { label: ป้ายมุมขวา, name: label, widget: string, required: false }
+          - label: หมวด
+            name: items
+            widget: list
+            label_singular: หมวด
+            summary: '{{fields.code}}  {{fields.name}}'
+            fields:
+              - label: รหัสหมวด
+                name: code
+                widget: string
+                hint: >-
+                  ตัวพิมพ์ใหญ่ เช่น WC-QC ใช้เป็นรหัสหมวดของบทความด้วย
+                  ตั้งแล้วอย่าเปลี่ยนถ้ามีบทความใช้อยู่
+                pattern: ['^[A-Z][A-Z0-9-]{1,11}$', 'ตัวพิมพ์ใหญ่ ตัวเลข และขีดกลาง 2-12 ตัว']
+              - { label: ชื่อหมวด, name: name, widget: string }
+              - { label: คำอธิบายสั้น, name: text, widget: text }
+              - label: ไอคอน
+                name: icon
+                widget: select
+                required: false
+                options:
+                  - { label: 'ตรวจคุณภาพ', value: qc }
+                  - { label: 'แผนงาน จัดคิว', value: gantt }
+                  - { label: 'รถบรรทุก', value: truck }
+                  - { label: 'ตาราง Excel', value: sheet }
+                  - { label: 'จำลองระบบ', value: network }
+                  - { label: 'แอปมือถือ', value: mobile }
+                  - { label: 'ดิจิทัล AI', value: chip }
+                  - { label: 'ฝึกอบรม', value: present }
+                  - { label: 'เส้นทางขนส่ง', value: route }
+                  - { label: 'กล่องสามมิติ', value: box3d }
+                  - { label: 'QR Code', value: qr }
+                  - { label: 'คลังสินค้า', value: stock }
+                  - { label: 'ขายหน้าร้าน POS', value: pos }
+                  - { label: 'กราฟ แดชบอร์ด', value: chart }
+                  - { label: 'เฟือง ตั้งค่า', value: gear }
+
+  # ---------- กล่องเกี่ยวกับช่อง ----------
+  - name: about
+    label: เกี่ยวกับช่อง
+    files:
+      - name: box
+        label: กล่องเกี่ยวกับช่อง
+        file: _content/about.yml
+        fields:
+          - { label: หัวข้อ, name: title, widget: string }
+          - label: ย่อหน้า
+            name: paragraphs
+            widget: list
+            label_singular: ย่อหน้า
+            field: { label: ข้อความ, name: text, widget: text }
+          - label: ตารางข้อมูลด้านขวา
+            name: spec
+            widget: list
+            label_singular: บรรทัด
+            summary: '{{fields.label}}'
+            fields:
+              - { label: หัวข้อย่อย, name: label, widget: string }
+              - { label: ค่า, name: value, widget: string }
+
   - name: articles
     label: บทความ
     label_singular: บทความ

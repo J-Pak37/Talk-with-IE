@@ -25,17 +25,24 @@ const SITE = {
   ogImage: 'assets/og-image.png'
 };
 
-/* หมวดต้องตรงกับการ์ด "หัวข้อความรู้" บนหน้าแรก */
-const CATS = {
-  'WC-QC':  'ควบคุมคุณภาพ',
-  'WC-PL':  'วางแผนการผลิต',
-  'WC-LG':  'โลจิสติกส์ & คลังสินค้า',
-  'WC-XL':  'Excel สำหรับงานโรงงาน',
-  'WC-SIM': 'FlexSim Simulation',
-  'WC-AS':  'AppSheet สร้างแอปโรงงาน',
-  'WC-DX':  'Digital & AI ในโรงงาน',
-  'WC-TR':  'วิทยากรฝึกอบรม'
-};
+/** อ่านไฟล์เนื้อหาใน _content/ แบบ YAML */
+function readContent(name) {
+  const p = path.join(ROOT, '_content', name);
+  if (!fs.existsSync(p)) throw new Error(`ไม่พบ _content/${name}`);
+  try {
+    return yaml.load(fs.readFileSync(p, 'utf8')) || {};
+  } catch (e) {
+    throw new Error(`_content/${name} ไม่ใช่ YAML ที่ถูกต้อง -> ${e.message}`);
+  }
+}
+
+/* หมวดบทความมาจาก _content/topics.yml ที่เดียว
+   การ์ดหัวข้อบนหน้าแรกกับหมวดของบทความจึงตรงกันเสมอ */
+const TOPICS = readContent('topics.yml');
+const TOPIC_ITEMS = (TOPICS.items || []).filter(t => t && t.code);
+if (!TOPIC_ITEMS.length) throw new Error('_content/topics.yml: ไม่มีหัวข้อเลย');
+
+const CATS = Object.fromEntries(TOPIC_ITEMS.map(t => [t.code, t.name]));
 
 const TH_MONTH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.',
                   'ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -650,6 +657,62 @@ ${blocks}${note}
 `;
 }
 
+/** ส่วนหัวข้อความรู้ สร้างจาก _content/topics.yml */
+function topicsSection(sectionTitle) {
+  const cards = TOPIC_ITEMS.map(t => {
+    const icon = ICONS[t.icon]
+      ? `\n          <svg class="topic-icon" viewBox="0 0 24 24">${ICONS[t.icon]}</svg>`
+      : '';
+    return `        <a class="topic" href="articles/index.html?cat=${esc(t.code)}">
+          <span class="mono">${esc(t.code)}</span>${icon}
+          <h3>${esc(t.name)}</h3>
+          <p>${esc(t.text || '')}</p>
+        </a>`;
+  }).join('\n');
+
+  return `  <!-- TOPICS -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>${esc(sectionTitle || TOPICS.title || '')}</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${esc(TOPICS.label || '')}</span>
+      </div>
+      <div class="topics">
+${cards}
+      </div>
+    </div>
+  </section>
+
+`;
+}
+
+/** กล่องเกี่ยวกับช่อง สร้างจาก _content/about.yml */
+function aboutSection(sectionTitle) {
+  const cfg = readContent('about.yml');
+  const paras = (cfg.paragraphs || []).map(p => `          <p>${esc(p)}</p>`).join('\n');
+  const spec = (cfg.spec || [])
+    .map(r => `          <dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd>`)
+    .join('\n');
+
+  return `  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-box">
+        <div>
+          <h2>${esc(sectionTitle || cfg.title || '')}</h2>
+${paras}
+        </div>
+        <dl class="spec-sheet">
+${spec}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+`;
+}
+
 /** ประกอบ index.html จาก _content/home.yml */
 function buildHome(articles) {
   const cfgPath = path.join(ROOT, '_content', 'home.yml');
@@ -685,8 +748,13 @@ function buildHome(articles) {
     }
     used.push(sec.type);
 
-    let html = sec.type === 'tools'
-      ? toolsSection(sec.title)
+    const builders = {
+      tools: toolsSection,
+      topics: topicsSection,
+      about: aboutSection
+    };
+    let html = builders[sec.type]
+      ? builders[sec.type](sec.title)
       : setHeading(readPartial(sec.type), sec.title);
 
     if (sec.type === 'articles') {
@@ -703,13 +771,41 @@ function buildHome(articles) {
     return html;
   }).join('');
 
-  const page = readPartial('_head') + out + readPartial('_tail');
+  /* ส่วนท้ายหน้าขึ้นต้นด้วยบรรทัดว่างอยู่แล้ว ตัดบรรทัดว่างส่วนเกิน
+     ท้ายส่วนสุดท้ายออก ไม่งั้นได้บรรทัดว่างซ้อนกันตามลำดับที่ผู้ใช้จัด */
+  const page = readPartial('_head') + out.replace(/\s+$/, '\n') + readPartial('_tail');
   fs.writeFileSync(path.join(ROOT, 'index.html'), page, 'utf8');
 
   const shown = sections.filter(x => x.enabled !== false);
   console.log('  + index.html  (' + shown.map(x => x.type === 'custom'
     ? 'custom:' + (x.title || '-') : x.type).join(' > ') + ')');
   return shown.length;
+}
+
+/** หมวดในหน้าแอดมินต้องตรงกับ topics.yml ไม่งั้นเลือกหมวดตอนเขียนบทความจะเพี้ยน */
+function checkAdminCategories() {
+  const p = path.join(ROOT, 'admin', 'config.yml');
+  if (!fs.existsSync(p)) return;
+  let cfg;
+  try {
+    cfg = yaml.load(fs.readFileSync(p, 'utf8'));
+  } catch {
+    return;
+  }
+  const col = (cfg.collections || []).find(c => c.name === 'articles');
+  const field = col && (col.fields || []).find(f => f.name === 'category');
+  if (!field || !field.options) return;
+
+  const inAdmin = field.options.map(o => o.value);
+  const inTopics = TOPIC_ITEMS.map(t => t.code);
+  const missing = inTopics.filter(c => !inAdmin.includes(c));
+  const extra = inAdmin.filter(c => !inTopics.includes(c));
+  if (missing.length || extra.length) {
+    console.log('\nหมวดในหน้าแอดมินไม่ตรงกับ _content/topics.yml');
+    if (missing.length) console.log('    ! ขาดในหน้าแอดมิน: ' + missing.join(', '));
+    if (extra.length) console.log('    ! เกินมาในหน้าแอดมิน: ' + extra.join(', '));
+    console.log('      แก้ตัวเลือก "หมวด" ใน admin/config.yml ให้ตรงกัน');
+  }
 }
 
 /* ---------------------------------------------------------- main */
@@ -776,6 +872,8 @@ function main() {
     console.log('\nเรื่องที่ควรแก้เกี่ยวกับรูป');
     imageWarnings.forEach(w => console.log(w));
   }
+
+  checkAdminCategories();
 
   console.log(`\nเสร็จ: ${articles.length} บทความ${skipped ? ` (ข้าม draft ${skipped})` : ''}`);
   console.log('อัปเดตแล้ว: articles/index.html, sitemap.xml, index.html');
