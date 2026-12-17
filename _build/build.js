@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const marked = require('./marked.min.js');
 const yaml = require('./js-yaml.min.js');
+const ICONS = require('./icons.js');
 
 const ROOT = path.join(__dirname, '..');
 const SRC_DIR = path.join(ROOT, '_content', 'articles');
@@ -567,6 +568,88 @@ ${body}${cards}    </div>
 `;
 }
 
+/** การ์ดเครื่องมือหนึ่งใบ */
+function toolCard(item, code, index, suffix) {
+  const ready = item.status !== 'soon';
+  const no = `${code}-${String(index).padStart(3, '0')}`
+    + (suffix ? ` \u00b7 ${esc(suffix)}` : '');
+
+  const statusText = item.status_text || (ready ? '\u25cf \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19' : '\u25cb \u0e40\u0e23\u0e47\u0e27\u0e46 \u0e19\u0e35\u0e49');
+  const status = `<span class="tag-status${ready ? '' : ' soon'}">${esc(statusText)}</span>`;
+
+  const icon = ICONS[item.icon]
+    ? `\n          <svg class="card-icon" viewBox="0 0 24 24">${ICONS[item.icon]}</svg>`
+    : '';
+
+  const img = item.image
+    ? `\n          <span class="tag-thumb"><img src="${esc(coverPath(item.image))}" alt="${esc(item.image_alt || item.title)}" loading="lazy" decoding="async"></span>`
+    : '';
+
+  const inner = `${img}
+          <span class="tag-no">${no}</span>${icon}
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.text || '')}</p>
+          ${status}`;
+
+  /* ไม่มีลิงก์ = ยังไม่พร้อมใช้ ทำเป็น div ไม่ใช่ลิงก์ที่กดแล้วไม่ไปไหน */
+  if (!item.link) {
+    return `        <div class="tag-card off">${inner}
+        </div>`;
+  }
+  const external = /^https?:/i.test(item.link);
+  const attrs = external ? ' target="_blank" rel="noopener"' : '';
+  return `        <a class="tag-card" href="${esc(item.link)}"${attrs}>${inner}
+        </a>`;
+}
+
+/** ส่วนเครื่องมือทั้งหมด สร้างจาก _content/tools.yml */
+function toolsSection(sectionTitle) {
+  const cfgPath = path.join(ROOT, '_content', 'tools.yml');
+  if (!fs.existsSync(cfgPath)) {
+    throw new Error('ไม่พบ _content/tools.yml');
+  }
+  let cfg;
+  try {
+    cfg = yaml.load(fs.readFileSync(cfgPath, 'utf8')) || {};
+  } catch (e) {
+    throw new Error('_content/tools.yml ไม่ใช่ YAML ที่ถูกต้อง -> ' + e.message);
+  }
+
+  const groups = (cfg.groups || []).filter(g => g && g.enabled !== false);
+  if (!groups.length) throw new Error('_content/tools.yml: ไม่มีกลุ่มเครื่องมือเลย');
+
+  const blocks = groups.map((g, gi) => {
+    const items = (g.items || []).filter(it => it && it.enabled !== false);
+    const code = g.code || 'ITEM';
+    const heading = gi === 0
+      ? `      <div class="sec-head">
+        <h2>${esc(gi === 0 && sectionTitle ? sectionTitle : g.title)}</h2>`
+      : `      <div class="sec-head" style="margin-top:56px">
+        <h2 style="font-size:1.3rem">${esc(g.title)}</h2>`;
+
+    return `${heading}
+        <span class="sec-rule"></span>
+        <span class="mono">${esc(g.label || '')}</span>
+      </div>
+      <div class="tags-grid">
+${items.map((it, i) => toolCard(it, code, i + 1, g.code_suffix)).join('\n')}
+      </div>`;
+  }).join('\n\n');
+
+  const note = cfg.note
+    ? `\n      <div class="note">\n        ${cfg.note.trim()}\n      </div>`
+    : '';
+
+  return `  <!-- TOOLS -->
+  <section id="tools">
+    <div class="wrap">
+${blocks}${note}
+    </div>
+  </section>
+
+`;
+}
+
 /** ประกอบ index.html จาก _content/home.yml */
 function buildHome(articles) {
   const cfgPath = path.join(ROOT, '_content', 'home.yml');
@@ -602,7 +685,9 @@ function buildHome(articles) {
     }
     used.push(sec.type);
 
-    let html = setHeading(readPartial(sec.type), sec.title);
+    let html = sec.type === 'tools'
+      ? toolsSection(sec.title)
+      : setHeading(readPartial(sec.type), sec.title);
 
     if (sec.type === 'articles') {
       const n = Number.isInteger(sec.count) ? Math.max(1, Math.min(9, sec.count)) : 3;

@@ -135,6 +135,106 @@ collections:
                         required: false
                         hint: 'เขียนจากหน้าแรก เช่น articles/index.html หรือ #contact'
 
+  # ---------- เครื่องมือและแอปบนหน้าแรก ----------
+  - name: tools
+    label: เครื่องมือ
+    files:
+      - name: list
+        label: เครื่องมือและแอป
+        file: _content/tools.yml
+        description: >-
+          การ์ดในส่วน "เครื่องมือแจกฟรี" และ "แอป AppSheet สำเร็จรูป" บนหน้าแรก
+          ลากสลับลำดับได้ทั้งกลุ่มและการ์ด รหัสการ์ดอย่าง TOOL-001 ระบบใส่ให้เอง
+          ตามลำดับ ไม่ต้องกรอกและไม่ต้องไล่แก้เวลาสลับที่
+        fields:
+          - label: กลุ่ม
+            name: groups
+            widget: list
+            label_singular: กลุ่ม
+            summary: '{{fields.title}}'
+            fields:
+              - { label: แสดงกลุ่มนี้, name: enabled, widget: boolean, default: true }
+              - { label: หัวข้อกลุ่ม, name: title, widget: string }
+              - label: ป้ายมุมขวา
+                name: label
+                widget: string
+                required: false
+                hint: ตัวอักษรสั้น ๆ มุมขวาของหัวข้อ เช่น COPY & USE
+              - label: รหัสนำหน้าการ์ด
+                name: code
+                widget: string
+                default: TOOL
+                hint: ใช้สร้างรหัสอัตโนมัติ เช่น TOOL จะได้ TOOL-001, TOOL-002 ไล่ไป
+                pattern: ['^[A-Z0-9-]{2,10}$', 'ตัวพิมพ์ใหญ่ ตัวเลข และขีดกลาง 2-10 ตัว']
+              - label: ต่อท้ายรหัส
+                name: code_suffix
+                widget: string
+                required: false
+                hint: 'ถ้าใส่ APPSHEET จะได้ APP-001 · APPSHEET'
+
+              - label: การ์ดในกลุ่ม
+                name: items
+                widget: list
+                label_singular: การ์ด
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: แสดงการ์ดนี้, name: enabled, widget: boolean, default: true }
+                  - { label: ชื่อเครื่องมือ, name: title, widget: string }
+                  - { label: คำอธิบาย, name: text, widget: text }
+                  - label: ลิงก์เมื่อกด
+                    name: link
+                    widget: string
+                    required: false
+                    hint: >-
+                      ลิงก์ในเว็บเขียนจากหน้าแรก เช่น tools/vrp-solver.html
+                      ลิงก์นอกเว็บใส่ https:// เต็ม ระบบจะเปิดแท็บใหม่ให้เอง
+                      ปล่อยว่างถ้ายังไม่พร้อม การ์ดจะกดไม่ได้
+                  - label: สถานะ
+                    name: status
+                    widget: select
+                    default: ready
+                    options:
+                      - { label: 'พร้อมใช้งาน (ป้ายเขียว)', value: ready }
+                      - { label: 'เร็วๆ นี้ (ป้ายเทา จาง)', value: soon }
+                  - label: ข้อความบนป้าย
+                    name: status_text
+                    widget: string
+                    required: false
+                    hint: 'ปล่อยว่างจะใช้ค่าตามสถานะ เช่น ● พร้อมใช้งาน'
+                  - label: ไอคอน
+                    name: icon
+                    widget: select
+                    required: false
+                    options:
+                      - { label: 'เส้นทางขนส่ง', value: route }
+                      - { label: 'กล่องสามมิติ', value: box3d }
+                      - { label: 'ตรวจคุณภาพ', value: qc }
+                      - { label: 'QR Code', value: qr }
+                      - { label: 'คลังสินค้า', value: stock }
+                      - { label: 'รถบรรทุก', value: truck }
+                      - { label: 'ปฏิทิน จองห้อง', value: calendar }
+                      - { label: 'ขายหน้าร้าน POS', value: pos }
+                      - { label: 'ตาราง Excel', value: sheet }
+                      - { label: 'แอปมือถือ', value: mobile }
+                      - { label: 'กราฟ แดชบอร์ด', value: chart }
+                      - { label: 'เฟือง ตั้งค่า', value: gear }
+                  - label: รูปบนการ์ด
+                    name: image
+                    widget: image
+                    required: false
+                    hint: ใส่หรือไม่ใส่ก็ได้ สัดส่วนที่พอดีคือ 16:9 ถ้าไม่ใส่จะแสดงไอคอนแทน
+                  - label: คำอธิบายรูป
+                    name: image_alt
+                    widget: string
+                    required: false
+                    hint: สำหรับคนที่เปิดเว็บด้วยโปรแกรมอ่านหน้าจอ ปล่อยว่างจะใช้ชื่อเครื่องมือ
+
+          - label: หมายเหตุท้ายส่วน
+            name: note
+            widget: text
+            required: false
+            hint: ใส่ตัวหนาได้ด้วย <b>ข้อความ</b> ปล่อยว่างถ้าไม่ต้องการกล่องนี้
+
   - name: articles
     label: บทความ
     label_singular: บทความ
