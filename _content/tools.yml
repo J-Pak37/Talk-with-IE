@@ -6,86 +6,97 @@
 # ============================================================
 
 groups:
-  - code: TOOL
+  - enabled: true
     title: เครื่องมือแจกฟรี
     label: 'FORM: IE-TOOL / REV.02'
+    code: TOOL
+    code_suffix: ''
     items:
       - enabled: true
         title: VRP Solver บน Google Sheets
         text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม
         link: tools/vrp-solver.html
-        icon: route
         status: ready
+        status_text: ''
+        icon: route
         image: assets/articles/VRP.jpg
         image_alt: ปกโปรแกรม VRP Solver บน Google Sheets แจก Template ฟรี
-
       - enabled: true
         title: Cargo Loading 3D
         text: วางแผนจัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้ง
         link: tools/cargo-loader.html
-        icon: box3d
         status: ready
+        status_text: ''
+        icon: box3d
         image: assets/tools/cargo-loader.jpg
         image_alt: ตัวอย่างผลการจัดเรียงสินค้าลงตู้คอนเทนเนอร์แบบ 3 มิติ
-
-      - enabled: true
-        title: ระบบบันทึกของเสีย QC
-        text: บันทึก defect หน้างานผ่านมือถือด้วย AppSheet เก็บข้อมูลเป็นระบบ ดูสรุปได้ทันที
-        icon: qc
-        status: soon
-
-      - enabled: true
+      - enabled: false
         title: ติดตามงานผลิตด้วย QR Code
         text: สแกนติดตามสถานะ MO ทุกขั้นตอน พร้อมแดชบอร์ดผังโรงงานแบบเรียลไทม์
-        icon: qr
+        link: ''
         status: soon
-
+        status_text: ''
+        icon: qr
+        image: ''
+        image_alt: ''
+      - enabled: false
+        title: ระบบบันทึกของเสีย QC
+        text: บันทึก defect หน้างานผ่านมือถือด้วย AppSheet เก็บข้อมูลเป็นระบบ ดูสรุปได้ทันที
+        link: ''
+        status: soon
+        status_text: ''
+        icon: qc
+        image: ''
+        image_alt: ''
       - enabled: true
         title: LogiSphere 360 — ระบบคลังสินค้า
         text: ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า เดินดูคลังจากภาพ 360 องศา คลิกที่ชั้นวางแล้วเห็นของที่เก็บอยู่จริง
         link: https://logisphere.talkwithie.com/
-        icon: stock
         status: ready
         status_text: ● เปิดให้เข้าชม
-
-  - code: APP
-    code_suffix: APPSHEET
+        icon: stock
+        image: /assets/articles/สกรีนช็อต 2026-12-17 221306.png
+        image_alt: ''
+  - enabled: true
     title: แอป AppSheet สำเร็จรูป
     label: COPY & USE
+    code: APP
+    code_suffix: APPSHEET
     items:
       - enabled: true
         title: Stock Store Demo
         text: ระบบจัดการสต๊อกสินค้า รับเข้า-เบิกออก ดูยอดคงเหลือได้จากมือถือ
         link: https://www.appsheet.com/Template/AppDef?appName=StockStoreDemo-78454426&utm_source=share_app_link
-        icon: stock
         status: ready
         status_text: ● กด Copy ใช้ได้เลย
-
+        icon: stock
+        image: ''
+        image_alt: ''
       - enabled: true
         title: TMS Delivery
         text: เพิ่มงานส่งของและติดตามสถานะการจัดส่งแต่ละงานแบบเรียลไทม์
         link: https://www.appsheet.com/Template/AppDef?appName=AddingJobNCheckStatusv1-78454426&utm_source=share_app_link
-        icon: truck
         status: ready
         status_text: ● กด Copy ใช้ได้เลย
-
+        icon: truck
+        image: ''
+        image_alt: ''
       - enabled: true
         title: รายงานและจองห้องประชุม
         text: จองห้องประชุมและดูรายงานการใช้ห้อง ลดปัญหาจองซ้ำซ้อน
         link: https://www.appsheet.com/Template/AppDef?appName=รายงานและจองห้องประชุม-78454426&utm_source=share_app_link
-        icon: calendar
         status: ready
         status_text: ● กด Copy ใช้ได้เลย
-
+        icon: calendar
+        image: ''
+        image_alt: ''
       - enabled: true
         title: My POS With Inventory
         text: คิดเงินหน้าร้านพร้อมตัดสต๊อกคลังสินค้าแบบเรียลไทม์ในแอปเดียว
         link: https://www.appsheet.com/Template/AppDef?appName=MyPOSWithInventoryv5-78454426&utm_source=share_app_link
-        icon: pos
         status: ready
         status_text: ● กด Copy ใช้ได้เลย
-
-note: >-
-  <b>วิธีนำแอปไปใช้:</b> เปิดลิงก์แล้วกดปุ่ม <b>Copy app</b> ที่อยู่ด้านล่างไอคอน Deploy
-  (รูปจรวด) เพื่อคัดลอกแอปไปเป็นของตัวเอง — อย่าลืม<b>ลงชื่อเข้าใช้ด้วย Gmail</b> ก่อน
-  เพื่อให้คุณเป็นผู้ดูแลแอปและใช้ Google Sheets ของคุณเองเป็นฐานข้อมูล
+        icon: pos
+        image: ''
+        image_alt: ''
+note: <b>วิธีนำแอปไปใช้:</b> เปิดลิงก์แล้วกดปุ่ม <b>Copy app</b> ที่อยู่ด้านล่างไอคอน Deploy (รูปจรวด) เพื่อคัดลอกแอปไปเป็นของตัวเอง — อย่าลืม<b>ลงชื่อเข้าใช้ด้วย Gmail</b> ก่อน เพื่อให้คุณเป็นผู้ดูแลแอปและใช้ Google Sheets ของคุณเองเป็นฐานข้อมูล
