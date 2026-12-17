@@ -9,7 +9,7 @@ tags:
   - โลจิสติกส์
   - Google Sheets
   - ขนส่ง
-cover: /assets/articles/VRP.png
+cover: /assets/articles/VRP.jpg
 youtube: xPEoGn73m5w
 draft: false
 ---
@@ -96,7 +96,7 @@ draft: false
 
 [เปิดฉบับเรียนการสอน](https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec)
 
-<figure><a href="https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec"><img src="/assets/articles/VRP%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%99.png" alt="VRP ฉบับการเรียนการสอน" title="VRP ฉบับการเรียนการสอน"></a><figcaption>VRP ฉบับการเรียนการสอน</figcaption></figure>
+<figure><a href="https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec"><img src="/assets/articles/VRP%20%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%99.jpg" alt="VRP ฉบับการเรียนการสอน" title="VRP ฉบับการเรียนการสอน"></a><figcaption>VRP ฉบับการเรียนการสอน</figcaption></figure>
 
 ในหน้านี้ถ้า**เปิดโหมดการสอน** ระบบจะอธิบายทุกขั้นให้ดูว่ากำลังคิดอะไรอยู่ เหมาะกับคนที่อยากเข้าใจตรรกะเบื้องหลัง ไม่ใช่แค่กดแล้วได้คำตอบ เหมาะกับใช้สอนในห้องเรียนหรืออบรมในโรงงาน
 
