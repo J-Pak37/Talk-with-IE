@@ -21,15 +21,6 @@ groups:
         icon: route
         image: assets/articles/VRP.jpg
         image_alt: ปกโปรแกรม VRP Solver บน Google Sheets แจก Template ฟรี
-      - enabled: false
-        title: VRP Solver Full options สำหรับการเรียนการสอน
-        text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม สำหรับการเรียนการสอนเพื่อเปรียบเทียบการหาเส้นทางที่ดีที่สุด ของทั้ง 4 แนวทาง
-        link: tools/vrp-solver.html
-        status: ready
-        status_text: ''
-        icon: route
-        image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
-        image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
       - enabled: true
         title: Cargo Loading 3D
         text: วางแผนจัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้ง
@@ -39,7 +30,16 @@ groups:
         icon: box3d
         image: assets/tools/cargo-loader.jpg
         image_alt: ตัวอย่างผลการจัดเรียงสินค้าลงตู้คอนเทนเนอร์แบบ 3 มิติ
-      - enabled: false
+      - enabled: true
+        title: VRP Solver Full options สำหรับการเรียนการสอน
+        text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม สำหรับการเรียนการสอนเพื่อเปรียบเทียบการหาเส้นทางที่ดีที่สุด ของทั้ง 4 แนวทาง
+        link: https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec
+        status: ready
+        status_text: พร้อมใช้งาน
+        icon: route
+        image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
+        image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
+      - enabled: true
         title: ติดตามงานผลิตด้วย QR Code
         text: สแกนติดตามสถานะ MO ทุกขั้นตอน พร้อมแดชบอร์ดผังโรงงานแบบเรียลไทม์
         link: ''
