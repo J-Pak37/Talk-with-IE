@@ -39,15 +39,6 @@ groups:
         icon: route
         image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
         image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
-      - enabled: true
-        title: ติดตามงานผลิตด้วย QR Code
-        text: สแกนติดตามสถานะ MO ทุกขั้นตอน พร้อมแดชบอร์ดผังโรงงานแบบเรียลไทม์
-        link: ''
-        status: soon
-        status_text: ''
-        icon: qr
-        image: ''
-        image_alt: ''
       - enabled: false
         title: ระบบบันทึกของเสีย QC
         text: บันทึก defect หน้างานผ่านมือถือด้วย AppSheet เก็บข้อมูลเป็นระบบ ดูสรุปได้ทันที
@@ -55,6 +46,15 @@ groups:
         status: soon
         status_text: ''
         icon: qc
+        image: ''
+        image_alt: ''
+      - enabled: true
+        title: ติดตามงานผลิตด้วย QR Code
+        text: สแกนติดตามสถานะ MO ทุกขั้นตอน พร้อมแดชบอร์ดผังโรงงานแบบเรียลไทม์
+        link: ''
+        status: soon
+        status_text: ''
+        icon: qr
         image: ''
         image_alt: ''
       - enabled: true
