@@ -1,0 +1,54 @@
+/* ============================================================
+   admin.css — ปรับระยะในฟอร์มของหน้าแอดมิน
+
+   ใช้ตัวแปรสีของ Sveltia เอง (--sui-*) ไม่ได้ฮาร์ดโค้ดสี
+   สลับธีมมืด-สว่างแล้วจึงยังถูกต้อง
+
+   คลาสที่อ้างถึงเป็นชื่อของ Sveltia UI (.item-list, .item-wrapper,
+   .item-body, .field) ไม่ใช่คลาสที่สุ่มมา ถ้าวันหนึ่งอัปเดต CMS
+   แล้วหน้าตาเพี้ยน ให้ลบไฟล์นี้ออกจาก admin/index.html ก่อนเป็นอันดับแรก
+   ============================================================ */
+
+/* ---------- แต่ละรายการในลิสต์เป็นการ์ดของตัวเอง ---------- */
+/* Sveltia ตั้ง gap ไว้ 16px ด้วยสไตล์ที่เฉพาะเจาะจงกว่านี้
+   จึงเพิ่มระยะด้วย margin แทนการไปสู้ specificity หรือใช้ !important */
+.item-list > .item-wrapper + .item-wrapper {
+  margin-top: 8px;
+}
+
+.item-list > .item-wrapper > .item {
+  border: 1px solid var(--sui-secondary-border-color);
+  border-radius: 8px;
+  background: var(--sui-secondary-background-color);
+  overflow: hidden;
+}
+
+/* แถบหัวที่มีปุ่มลากและปุ่มลบ ให้แยกจากเนื้อข้างในด้วยเส้น */
+.item-list > .item-wrapper > .item > .header {
+  background: var(--sui-tertiary-background-color);
+  border-bottom: 1px solid var(--sui-secondary-border-color);
+  padding: 2px 6px;
+}
+
+.item-list > .item-wrapper > .item > .item-body {
+  padding: 6px 14px 14px;
+}
+
+/* ---------- ลิสต์ซ้อนในลิสต์ ให้เห็นว่าอยู่ข้างใน ---------- */
+/* การ์ดในกลุ่มเครื่องมือ ขีดซ้ายสีเน้นบอกว่าเป็นของลูก */
+.item-body .item-list > .item-wrapper > .item {
+  border-left: 3px solid var(--sui-primary-accent-color);
+}
+
+/* ---------- ระยะระหว่างช่องกรอกในรายการเดียวกัน ---------- */
+.item-body > .field + .field {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--sui-secondary-border-color);
+}
+
+/* ช่องที่เป็นลิสต์ซ้อน ให้หายใจมากกว่าช่องธรรมดา */
+.item-body > .field:has(.item-list) {
+  margin-top: 16px;
+  padding-top: 18px;
+}
