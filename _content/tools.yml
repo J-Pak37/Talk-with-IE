@@ -47,7 +47,7 @@ groups:
         status_text: ● เปิดให้ใช้ฟรี
         icon: chart
         image: /assets/articles/รวมหน้าปก youtube (4).png
-        image_alt: ''
+        image_alt: พยากรณ์ยอดขายด้วยค่าสถิติ
       - enabled: true
         title: LogiSphere 360 — ระบบคลังสินค้า
         text: ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า เดินดูคลังจากภาพ 360 องศา คลิกที่ชั้นวางแล้วเห็นของที่เก็บอยู่จริง
