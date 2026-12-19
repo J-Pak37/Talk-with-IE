@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด | คุยกับไออี</title>
+<meta name="description" content="เครื่องมือทดลองใช้ฟรี ที่เลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุนแทนเกณฑ์ความแม่นยำ แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเมื่อไร คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง">
+<link rel="canonical" href="https://talkwithie.com/articles/forecast-cost-based.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://talkwithie.com/articles/forecast-cost-based.html">
+<meta property="og:title" content="ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด | คุยกับไออี">
+<meta property="og:description" content="เครื่องมือทดลองใช้ฟรี ที่เลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุนแทนเกณฑ์ความแม่นยำ แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเมื่อไร คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง">
+<meta property="og:image" content="https://talkwithie.com/assets/tools/forecast-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด | คุยกับไออี">
+<meta name="twitter:description" content="เครื่องมือทดลองใช้ฟรี ที่เลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุนแทนเกณฑ์ความแม่นยำ แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเมื่อไร คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง">
+<meta name="twitter:image" content="https://talkwithie.com/assets/tools/forecast-cost.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:section" content="วางแผนการผลิต">
+<meta property="article:tag" content="พยากรณ์ยอดขาย">
+<meta property="article:tag" content="สินค้าคงคลัง">
+<meta property="article:tag" content="จุดสั่งซื้อ">
+<meta property="article:tag" content="Safety Stock">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด",
+  "description": "เครื่องมือทดลองใช้ฟรี ที่เลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุนแทนเกณฑ์ความแม่นยำ แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเมื่อไร คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "image": "https://talkwithie.com/assets/tools/forecast-cost.png",
+  "articleSection": "วางแผนการผลิต",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://talkwithie.com/articles/forecast-cost-based.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://talkwithie.com/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-PL">วางแผนการผลิต</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-PL">WC-PL · วางแผนการผลิต</a>
+        <h1>ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด</h1>
+        <p class="lead">เครื่องมือทดลองใช้ฟรี ที่เลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุนแทนเกณฑ์ความแม่นยำ แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเมื่อไร คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง</p>
+        <div class="art-meta">
+          <time datetime="2026-12-19">19 ธ.ค. 2569</time>
+          <span>อ่าน 13 นาที</span>
+          <span>WC-PL · วางแผนการผลิต</span>
+        </div>
+      </div>
+
+      <figure class="art-cover">
+        <img src="../assets/tools/forecast-cost.png" alt="ทายยอดแม่นที่สุด ไม่ได้แปลว่าสั่งของได้ถูกที่สุด" loading="eager" decoding="async">
+      </figure>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">ทำไมถึงเป็นแบบนั้น</a></li>
+          <li><a href="#h-2">แล้วควรวัดด้วยอะไรแทน</a></li>
+          <li><a href="#h-3">เครื่องมือที่ทำให้ลองได้จริง</a></li>
+          <li><a href="#h-4">ข้อมูลของคุณไม่ออกจากเครื่อง</a></li>
+          <li><a href="#h-5">ตัวเลขที่เอาไปใช้ได้จริง</a></li>
+          <li><a href="#h-6">มีกราฟให้ดูทีละตัว</a></li>
+          <li><a href="#h-7">เครื่องมือที่บอกด้วยว่าเมื่อไรไม่ควรเชื่อมัน</a></li>
+          <li><a href="#h-8">มีหน้าเรียนรู้ให้อ่านก่อน</a></li>
+          <li><a href="#h-9">มีข้อมูลตัวอย่างให้ลองก่อน</a></li>
+          <li><a href="#h-10">ที่มาของเครื่องมือ</a></li>
+          <li><a href="#h-11">วิธีใช้ที่ปลอดภัยที่สุด</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>ลองนึกภาพสินค้าตัวหนึ่ง ขายได้เฉลี่ยสัปดาห์ละ 10 ชิ้น มีสองวิธีพยากรณ์ให้เลือก</p>
+<ul>
+<li><strong>วิธี ก</strong> ทายพลาดเฉลี่ยสัปดาห์ละ 2 ชิ้น แต่มักพลาดแบบ<em>ทายต่ำ</em></li>
+<li><strong>วิธี ข</strong> ทายพลาดเฉลี่ยสัปดาห์ละ 3 ชิ้น แต่มักพลาดแบบ<em>ทายสูง</em></li>
+</ul>
+<p>ถ้าวัดด้วยความแม่นยำ วิธี ก ชนะขาด พลาดน้อยกว่าชัดเจน</p>
+<p>แต่ถ้าของขาดแล้วลูกค้าเดินออกจากร้านไปซื้อที่อื่น การทายต่ำของวิธี ก จะทำให้ของขาดบ่อยกว่า และกำไรที่เสียไปอาจมากกว่าค่าเก็บของที่วิธี ข ต้องจ่าย</p>
+<p><strong>ในกรณีนี้ วิธีที่แม่นกว่า กลับทำให้เสียเงินมากกว่า</strong></p>
+<h2 id="h-1">ทำไมถึงเป็นแบบนั้น</h2>
+<p>เพราะเครื่องวัดความแม่นยำที่ใช้กันทั่วโลก ไม่ว่าจะเป็น MAPE, RMSE หรือ MAE ล้วนวัดอย่างเดียวคือ <strong>ค่าพยากรณ์ห่างจากของจริงแค่ไหน</strong></p>
+<p>ไม่มีที่ไหนในสูตรที่รับข้อมูลว่า <em>ของขาดแพงกว่าของค้างกี่เท่า</em></p>
+<p>แปลว่าเครื่องวัดเหล่านี้ให้คำตอบเดียวกันกับทุกกิจการ ไม่ว่าคุณจะขายปูนซีเมนต์ที่ลูกค้ารอได้ หรือขายน้ำแข็งที่ลูกค้าไม่รอแม้แต่นาทีเดียว</p>
+<p>ซึ่งขัดกับความจริงที่ทุกคนหน้างานรู้ดี — ว่าของสองอย่างนี้ต้องสต็อกไม่เหมือนกัน</p>
+<h2 id="h-2">แล้วควรวัดด้วยอะไรแทน</h2>
+<p>วัดด้วย<strong>เงิน</strong></p>
+<p>แทนที่จะถามว่า &quot;วิธีไหนทายใกล้ที่สุด&quot; ให้ถามว่า <strong>&quot;ถ้าสั่งของตามวิธีนี้จริง ๆ ตลอดสองปีที่ผ่านมา จะเสียเงินรวมเท่าไร&quot;</strong></p>
+<p>เงินก้อนนั้นมีสามส่วน</p>
+<ol>
+<li><strong>ค่าเก็บของ</strong> ของที่ค้างในคลัง คือเงินที่จมอยู่</li>
+<li><strong>ค่าของขาด</strong> กำไรที่หายไปเมื่อลูกค้ามาแล้วไม่มีของขาย</li>
+<li><strong>ค่าสั่งซื้อ</strong> ค่าดำเนินการต่อครั้งที่สั่ง</li>
+</ol>
+<p>พอวัดแบบนี้ คำตอบจะเปลี่ยนไปตามกิจการ เพราะกิจการแต่ละแห่งมีสัดส่วนระหว่างค่าเก็บของกับค่าของขาดไม่เท่ากัน</p>
+<h2 id="h-3">เครื่องมือที่ทำให้ลองได้จริง</h2>
+<p><a href="https://forecast.talkwithie.com/">เปิดเครื่องมือเลือกวิธีพยากรณ์ตามต้นทุน</a></p>
+<p>อัปโหลดไฟล์ยอดขายย้อนหลังของคุณเอง ระบบจะ</p>
+<ol>
+<li>พยากรณ์ด้วย <strong>7 วิธี</strong> พร้อมกัน</li>
+<li><strong>ย้อนกลับไปจำลองการสั่งซื้อ</strong> ตามแต่ละวิธี ว่าของจะค้างกี่ชิ้น ขาดกี่ครั้ง สั่งกี่รอบ</li>
+<li>รวมเป็นเงิน แล้วบอกว่าวิธีไหนถูกที่สุดสำหรับข้อมูลของคุณ</li>
+<li>คำนวณให้ด้วยว่า<strong>สินค้าแต่ละตัวควรสั่งกี่ชิ้น</strong> และเหลือเท่าไรถึงต้องสั่ง</li>
+</ol>
+<p>ไม่ต้องติดตั้งอะไร ไม่ต้องสมัครสมาชิก เปิดจากมือถือก็ได้</p>
+<h2 id="h-4">ข้อมูลของคุณไม่ออกจากเครื่อง</h2>
+<p>ข้อนี้สำคัญ และเป็นเหตุผลที่ผมเลือกทำแบบนี้ตั้งแต่ต้น</p>
+<p>เว็บนี้<strong>คำนวณด้วยตัวเบราว์เซอร์เอง</strong> ไฟล์ยอดขายที่คุณเลือกไม่ถูกอัปโหลดไปที่ไหนทั้งสิ้น ไม่มีเซิร์ฟเวอร์ตัวไหนเห็นข้อมูลของคุณ</p>
+<p>พิสูจน์ได้ง่าย ๆ — เปิดหน้าเว็บให้โหลดเสร็จ แล้ว<strong>ตัดอินเทอร์เน็ต</strong> เครื่องมือจะยังทำงานได้ตามปกติ</p>
+<p>สำหรับ SME ที่ลังเลจะเอายอดขายจริงขึ้นเว็บไหน นี่คือข้อแตกต่างที่ใหญ่ที่สุด</p>
+<h2 id="h-5">ตัวเลขที่เอาไปใช้ได้จริง</h2>
+<p>ผลลัพธ์ไม่ได้หยุดที่ &quot;วิธีไหนดีกว่า&quot; แต่เดินต่อไปถึงใบสั่งซื้อ</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>คอลัมน์</th>
+<th>ใช้ตอบคำถาม</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ควรสั่ง (ชิ้น)</strong></td>
+<td>รอบนี้ต้องสั่งกี่ชิ้น</td>
+</tr>
+<tr>
+<td><strong>พอขายราว</strong></td>
+<td>ของล็อตนี้อยู่ได้กี่วัน</td>
+</tr>
+<tr>
+<td><strong>เหลือเท่านี้ต้องสั่ง</strong></td>
+<td>ของลดถึงระดับไหนต้องรีบสั่ง</td>
+</tr>
+<tr>
+<td><strong>สั่งให้มีถึงระดับนี้</strong></td>
+<td>ถึงรอบทบทวนแล้วเติมให้ถึงเท่าไร</td>
+</tr>
+</tbody></table></div>
+<p>กรอกของที่มีอยู่ตอนนี้เข้าไป แล้วระบบคำนวณจำนวนที่ต้องสั่งให้ทันที จะพิมพ์เองทีละตัว หรืออัปโหลดไฟล์สต็อกทั้งคลังก็ได้</p>
+<p>มีจุดหนึ่งที่ผมอยากเน้น เพราะเป็นความผิดพลาดที่เจอบ่อยที่สุดเวลานำระบบจุดสั่งซื้อไปใช้จริง</p>
+<blockquote>
+<p>ของที่เอาไปลบ ต้องเป็น <strong>ของในมือ + ของที่สั่งไปแล้วยังไม่มาถึง</strong></p>
+<p>ถ้านับแต่ของในมือ จะสั่งซ้ำกับของที่กำลังเดินทางมา แล้วของจะล้นคลัง</p>
+</blockquote>
+<p>เครื่องมือมีช่องแยกให้กรอกทั้งสองอย่าง</p>
+<h2 id="h-6">มีกราฟให้ดูทีละตัว</h2>
+<p>เลือกสินค้าตัวไหนก็ได้ แล้วดูเส้นยอดขายจริงเทียบกับเส้นพยากรณ์ของแต่ละวิธี</p>
+<p>จุดที่ควรดูคือ<strong>เส้นสีพลาดไปทางไหน</strong> เส้นที่อยู่ใต้เส้นดำเป็นประจำคือวิธีที่ทายต่ำ จะทำให้ของขาด ส่วนเส้นที่อยู่เหนือเป็นประจำคือทายสูง จะทำให้ของค้าง</p>
+<p>และมีพยากรณ์ล่วงหน้าให้ด้วย เลือกได้ตั้งแต่ 1 เดือนถึง 1 ปี ใช้วางแผนงบจัดซื้อ</p>
+<h2 id="h-7">เครื่องมือที่บอกด้วยว่าเมื่อไรไม่ควรเชื่อมัน</h2>
+<p>ข้อนี้คือสิ่งที่ผมคิดว่าสำคัญที่สุด และเป็นสิ่งที่เครื่องมือเชิงพาณิชย์ส่วนใหญ่ไม่ทำ</p>
+<p><strong>เครื่องมือที่ตอบอย่างมั่นใจเกินหลักฐาน อันตรายกว่าเครื่องมือที่ไม่ตอบ</strong></p>
+<p>ในหน้าผลลัพธ์จึงมีค่า <strong>ρ</strong> แสดงไว้ตลอด ซึ่งบอกว่า <em>ช่วงที่ใช้เลือกวิธี กับช่วงที่ใช้วัดผล ให้คำตอบตรงกันแค่ไหน</em></p>
+<p>ถ้าค่านี้ต่ำกว่า 0.5 แปลว่าสิ่งที่เห็นในอดีตไม่ได้บอกอนาคต คำแนะนำเรื่องวิธีจะเชื่อถือไม่ได้ และระบบจะขึ้นคำเตือนให้เห็นชัด ๆ แทนที่จะเงียบไว้</p>
+<p>ข้อจำกัดอื่นก็บอกตรง ๆ เช่นกัน</p>
+<ul>
+<li>ตัวเลขที่ป้อนคือ<strong>ยอดขาย</strong> ไม่ใช่<strong>ความต้องการซื้อ</strong> วันที่ของหมด ลูกค้าที่มาแล้วไม่ได้ซื้อไม่ถูกบันทึกไว้ ผลจึงประเมินต่ำกว่าความจริงสำหรับสินค้าที่เคยขาดบ่อย</li>
+<li>ผลการวิจัยที่อ้างอิงทดสอบบนชุดข้อมูลสาธารณะสามชุด <strong>ไม่ได้ทดสอบกับกิจการของคุณ</strong></li>
+</ul>
+<h2 id="h-8">มีหน้าเรียนรู้ให้อ่านก่อน</h2>
+<p>ถ้ายังไม่คุ้นกับศัพท์พวกจุดสั่งซื้อหรือสต็อกสำรอง มี<a href="https://forecast.talkwithie.com/learn">หน้าเรียนรู้ก่อนใช้งาน</a> ให้อ่านก่อน ใช้เวลาราวสิบนาที</p>
+<p>ครอบคลุมตั้งแต่ต้องเตรียมข้อมูลแบบไหน ค่าแต่ละตัวที่ต้องกรอกหมายถึงอะไร อ่านผลอย่างไรไม่ให้สรุปผิด ไปจนถึงหัวข้อสุดท้ายคือ <em>เมื่อไรไม่ควรเชื่อผลลัพธ์</em></p>
+<p>ศัพท์บนหน้าจอเปลี่ยนเป็นภาษาที่คนหน้างานใช้จริงหมดแล้ว แต่ยังวงเล็บศัพท์เดิมไว้ให้ด้วย เผื่อต้องเทียบกับตำราหรือคุยกับที่ปรึกษา</p>
+<h2 id="h-9">มีข้อมูลตัวอย่างให้ลองก่อน</h2>
+<p>ยังไม่ต้องเอาข้อมูลจริงมาก็ลองได้ มีชุดตัวอย่างให้สามชุด</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ชุด</th>
+<th>เหมาะกับ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ร้านวัสดุก่อสร้าง รายสัปดาห์</td>
+<td>ลองครั้งแรก เบาและเร็ว</td>
+</tr>
+<tr>
+<td>คลังอะไหล่ซ่อมบำรุงโรงงาน รายเดือน</td>
+<td>งานซ่อมบำรุง ของที่นาน ๆ เบิกที</td>
+</tr>
+<tr>
+<td>โรงงานเครื่องดื่ม รายเดือน</td>
+<td>ชุดสำหรับสอน สัญญาณเชื่อถือได้</td>
+</tr>
+</tbody></table></div>
+<p>ชุดที่สามทำไว้สำหรับห้องเรียนโดยเฉพาะ เพราะเป็นชุดเดียวที่ค่า ρ ผ่านเกณฑ์ จึงได้เห็นกรณีที่คำแนะนำเชื่อถือได้ และที่สำคัญคือ<strong>วิธีที่ถูกที่สุดกับวิธีที่แม่นที่สุดเป็นคนละวิธี</strong> ซึ่งเป็นหัวใจของเรื่องนี้พอดี</p>
+<h2 id="h-10">ที่มาของเครื่องมือ</h2>
+<p>เครื่องมือนี้สร้างจากงานวิจัยที่ตีพิมพ์ในเปเปอร์ <a href="https://ieeexplore.ieee.org/document/11833412">IEEE 11833412</a> ว่าด้วยการเลือกวิธีพยากรณ์ด้วยเกณฑ์ต้นทุน</p>
+<p>ตัวเลขทุกตัวบนหน้าจอมาจากโมดูลเดียวกับที่ใช้ในงานวิจัย ไม่ได้เขียนสูตรขึ้นใหม่ให้หน้าเว็บโดยเฉพาะ</p>
+<p>จัดทำเพื่อการศึกษาและการวิจัย ให้ใช้งานตามสภาพที่เป็นอยู่ <strong>การตัดสินใจสั่งซื้อและกำหนดระดับสินค้าคงคลัง เป็นความรับผิดชอบของผู้ใช้เอง</strong></p>
+<h2 id="h-11">วิธีใช้ที่ปลอดภัยที่สุด</h2>
+<p>อย่าเพิ่งเปลี่ยนระบบสั่งซื้อทั้งหมดในครั้งเดียว</p>
+<p>ให้<strong>ทดลองคู่ขนานกับวิธีเดิมอย่างน้อยหนึ่งรอบฤดูกาล</strong> จดไว้ว่าถ้าสั่งตามเครื่องมือจะเป็นเท่าไร แล้วเทียบกับที่สั่งจริง ครบรอบแล้วค่อยดูว่าอันไหนดีกว่าสำหรับกิจการของคุณจริง ๆ</p>
+<p>และเริ่มจากสินค้ากลุ่ม A ไม่กี่ตัวก่อน ไม่ใช่ทั้งคลัง</p>
+<p><a href="https://forecast.talkwithie.com/">ลองเลย</a> · <a href="https://forecast.talkwithie.com/learn">อ่านก่อนใช้</a></p>
+<p>ถ้าสนใจวางระบบพยากรณ์และนโยบายสินค้าคงคลังกับกิจการของตัวเอง หรืออยากให้ไปบรรยายเรื่องนี้ <a href="../index.html#contact">ติดต่อมาได้</a></p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:contact@talkwithie.com">contact@talkwithie.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
