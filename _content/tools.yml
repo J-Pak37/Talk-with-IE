@@ -46,7 +46,7 @@ groups:
         status: ready
         status_text: ● เปิดให้ใช้ฟรี
         icon: chart
-        image: /assets/articles/รวมหน้าปก youtube (4).png
+        image: /assets/articles/รวมหน้าปก youtube (4).jpg
         image_alt: พยากรณ์ยอดขายด้วยค่าสถิติ
       - enabled: true
         title: LogiSphere 360 — ระบบคลังสินค้า
