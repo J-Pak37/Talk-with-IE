@@ -13,6 +13,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://talkwithie.com/tools/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://talkwithie.com/tools/vrp-solver.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -1,111 +1,139 @@
 # ============================================================
 # เครื่องมือและแอปบนหน้าแรก — แก้ผ่าน /admin/ หัวข้อ "เครื่องมือ"
 #
+# แบ่งกลุ่มตามปัญหาที่เครื่องมือนั้นแก้ มิใช่ตามเทคโนโลยีที่ใช้สร้าง
+# เพราะคนเข้าเว็บมาพร้อมปัญหา ไม่ได้มาพร้อมความชอบเทคโนโลยี
+#
+# featured: true  คือให้ขึ้นหน้าแรก ซึ่งมีที่ว่างแค่หกการ์ด
+# ที่เหลือจะอยู่ในหน้ารวม /tools/ ซึ่งมีปุ่มกรองตามกลุ่ม
+#
 # ลากสลับลำดับได้ทั้งกลุ่มและการ์ดในกลุ่ม
-# รหัสการ์ด (TOOL-001, APP-001) ระบบใส่ให้เองตามลำดับ ไม่ต้องกรอก
+# รหัสการ์ด (LOGI-001, STOCK-001) ระบบใส่ให้เองตามลำดับ ไม่ต้องกรอก
 # ============================================================
 
 groups:
+- enabled: true
+  title: ขนส่งและจัดเส้นทาง
+  label: 'FORM: IE-LOGI / REV.01'
+  code: LOGI
+  code_suffix: ''
+  items:
   - enabled: true
-    title: เครื่องมือแจกฟรี
-    label: 'FORM: IE-TOOL / REV.02'
-    code: TOOL
-    code_suffix: ''
-    items:
-      - enabled: true
-        title: VRP Solver บน Google Sheets
-        text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม
-        link: tools/vrp-solver.html
-        status: ready
-        status_text: ''
-        icon: route
-        image: assets/articles/VRP.jpg
-        image_alt: ปกโปรแกรม VRP Solver บน Google Sheets แจก Template ฟรี
-      - enabled: true
-        title: Cargo Loading 3D
-        text: วางแผนจัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้ง
-        link: tools/cargo-loader.html
-        status: ready
-        status_text: ''
-        icon: box3d
-        image: assets/tools/cargo-loader.jpg
-        image_alt: ตัวอย่างผลการจัดเรียงสินค้าลงตู้คอนเทนเนอร์แบบ 3 มิติ
-      - enabled: true
-        title: VRP Solver Full options สำหรับการเรียนการสอน
-        text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม สำหรับการเรียนการสอนเพื่อเปรียบเทียบการหาเส้นทางที่ดีที่สุด ของทั้ง 4 แนวทาง
-        link: https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec
-        status: ready
-        status_text: พร้อมใช้งาน
-        icon: route
-        image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
-        image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
-      - enabled: true
-        title: พยากรณ์ยอดขายด้วยค่าสถิติ
-        text: อัปโหลดยอดขายย้อนหลังเป็น Excel หรือ CSV ระบบตรวจให้ว่าสินค้ามีฤดูกาลหรือไม่ แล้วเทียบวิธีพยากรณ์ 12 วิธี พร้อมพยากรณ์ล่วงหน้าถึง 12 เดือน · เปิดปุ๊บใช้ได้ทันที ข้อมูลไม่ออกจากเครื่อง
-        link: https://forecast.talkwithie.com/stat
-        status: ready
-        status_text: ● เปิดให้ใช้ฟรี
-        icon: chart
-        image: /assets/articles/รวมหน้าปก youtube (4).jpg
-        image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีแยกส่วนประกอบอนุกรมเวลา เห็นรูปฤดูกาลซ้ำทุกปี
-      - enabled: true
-        title: LogiSphere 360 — ระบบคลังสินค้า
-        text: ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า เดินดูคลังจากภาพ 360 องศา คลิกที่ชั้นวางแล้วเห็นของที่เก็บอยู่จริง
-        link: https://logisphere.talkwithie.com/
-        status: ready
-        status_text: ● เปิดให้เข้าชม
-        icon: stock
-        image: /assets/articles/สกรีนช็อต 2026-12-17 221306.jpg
-        image_alt: ''
-      - enabled: true
-        title: เลือกวิธีพยากรณ์ตามต้นทุน
-        text: อัปโหลดยอดขายย้อนหลัง ระบบเทียบ 7 วิธีพยากรณ์ด้วยเกณฑ์ต้นทุน แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเหลือเท่าไรต้องสั่ง · คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง
-        link: https://forecast.talkwithie.com/
-        status: ready
-        status_text: ● เปิดให้ทดลองใช้
-        icon: chart
-        image: assets/tools/forecast-cost.png
-        image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีที่ถูกที่สุดและวิธีที่แม่นที่สุด
+    title: VRP Solver บน Google Sheets
+    text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม
+    link: tools/vrp-solver.html
+    status: ready
+    status_text: ''
+    icon: route
+    image: assets/articles/VRP.jpg
+    image_alt: ปกโปรแกรม VRP Solver บน Google Sheets แจก Template ฟรี
+    featured: true
   - enabled: true
-    title: แอป AppSheet สำเร็จรูป
-    label: COPY & USE
-    code: APP
-    code_suffix: APPSHEET
-    items:
-      - enabled: true
-        title: Stock Store Demo
-        text: ระบบจัดการสต๊อกสินค้า รับเข้า-เบิกออก ดูยอดคงเหลือได้จากมือถือ
-        link: https://www.appsheet.com/Template/AppDef?appName=StockStoreDemo-78454426&utm_source=share_app_link
-        status: ready
-        status_text: ● กด Copy ใช้ได้เลย
-        icon: stock
-        image: ''
-        image_alt: ''
-      - enabled: true
-        title: TMS Delivery
-        text: เพิ่มงานส่งของและติดตามสถานะการจัดส่งแต่ละงานแบบเรียลไทม์
-        link: https://www.appsheet.com/Template/AppDef?appName=AddingJobNCheckStatusv1-78454426&utm_source=share_app_link
-        status: ready
-        status_text: ● กด Copy ใช้ได้เลย
-        icon: truck
-        image: ''
-        image_alt: ''
-      - enabled: true
-        title: รายงานและจองห้องประชุม
-        text: จองห้องประชุมและดูรายงานการใช้ห้อง ลดปัญหาจองซ้ำซ้อน
-        link: https://www.appsheet.com/Template/AppDef?appName=รายงานและจองห้องประชุม-78454426&utm_source=share_app_link
-        status: ready
-        status_text: ● กด Copy ใช้ได้เลย
-        icon: calendar
-        image: ''
-        image_alt: ''
-      - enabled: true
-        title: My POS With Inventory
-        text: คิดเงินหน้าร้านพร้อมตัดสต๊อกคลังสินค้าแบบเรียลไทม์ในแอปเดียว
-        link: https://www.appsheet.com/Template/AppDef?appName=MyPOSWithInventoryv5-78454426&utm_source=share_app_link
-        status: ready
-        status_text: ● กด Copy ใช้ได้เลย
-        icon: pos
-        image: ''
-        image_alt: ''
+    title: Cargo Loading 3D
+    text: วางแผนจัดเรียงสินค้าลงตู้คอนเทนเนอร์และรถบรรทุกแบบ 3 มิติ ใช้ฟรีผ่านเว็บ ไม่ต้องติดตั้ง
+    link: tools/cargo-loader.html
+    status: ready
+    status_text: ''
+    icon: box3d
+    image: assets/tools/cargo-loader.jpg
+    image_alt: ตัวอย่างผลการจัดเรียงสินค้าลงตู้คอนเทนเนอร์แบบ 3 มิติ
+    featured: true
+  - enabled: true
+    title: VRP Solver Full options สำหรับการเรียนการสอน
+    text: จัดเส้นทางส่งของหลายจุดอัตโนมัติ พร้อมเชื่อม Google Maps ใช้ได้เลยไม่ต้องติดตั้งโปรแกรม สำหรับการเรียนการสอนเพื่อเปรียบเทียบการหาเส้นทางที่ดีที่สุด ของทั้ง 4 แนวทาง
+    link: https://script.google.com/macros/s/AKfycbww5JKd2gNjOYOPqdsb95fCUovb57ySZ0qNbSZYg0HKQY7z-r5jBa3q1SK9CY_DiqlzzA/exec
+    status: ready
+    status_text: พร้อมใช้งาน
+    icon: route
+    image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
+    image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
+    featured: false
+  - enabled: true
+    title: TMS Delivery
+    text: เพิ่มงานส่งของและติดตามสถานะการจัดส่งแต่ละงานแบบเรียลไทม์
+    link: https://www.appsheet.com/Template/AppDef?appName=AddingJobNCheckStatusv1-78454426&utm_source=share_app_link
+    status: ready
+    status_text: ● กด Copy ใช้ได้เลย
+    icon: truck
+    image: ''
+    image_alt: ''
+    featured: false
+- enabled: true
+  title: คลังสินค้าและสต๊อก
+  label: 'FORM: IE-STOCK / REV.01'
+  code: STOCK
+  code_suffix: ''
+  items:
+  - enabled: true
+    title: LogiSphere 360 — ระบบคลังสินค้า
+    text: ระบบตัวอย่างบริหารคลังและติดตามสถานะสินค้า เดินดูคลังจากภาพ 360 องศา คลิกที่ชั้นวางแล้วเห็นของที่เก็บอยู่จริง
+    link: https://logisphere.talkwithie.com/
+    status: ready
+    status_text: ● เปิดให้เข้าชม
+    icon: stock
+    image: /assets/articles/สกรีนช็อต 2026-12-17 221306.jpg
+    image_alt: ''
+    featured: true
+  - enabled: true
+    title: Stock Store Demo
+    text: ระบบจัดการสต๊อกสินค้า รับเข้า-เบิกออก ดูยอดคงเหลือได้จากมือถือ
+    link: https://www.appsheet.com/Template/AppDef?appName=StockStoreDemo-78454426&utm_source=share_app_link
+    status: ready
+    status_text: ● กด Copy ใช้ได้เลย
+    icon: stock
+    image: ''
+    image_alt: ''
+    featured: true
+  - enabled: true
+    title: My POS With Inventory
+    text: คิดเงินหน้าร้านพร้อมตัดสต๊อกคลังสินค้าแบบเรียลไทม์ในแอปเดียว
+    link: https://www.appsheet.com/Template/AppDef?appName=MyPOSWithInventoryv5-78454426&utm_source=share_app_link
+    status: ready
+    status_text: ● กด Copy ใช้ได้เลย
+    icon: pos
+    image: ''
+    image_alt: ''
+    featured: false
+- enabled: true
+  title: วางแผนและพยากรณ์
+  label: 'FORM: IE-PLAN / REV.01'
+  code: PLAN
+  code_suffix: ''
+  items:
+  - enabled: true
+    title: พยากรณ์ยอดขายด้วยค่าสถิติ
+    text: อัปโหลดยอดขายย้อนหลังเป็น Excel หรือ CSV ระบบตรวจให้ว่าสินค้ามีฤดูกาลหรือไม่ แล้วเทียบวิธีพยากรณ์ 12 วิธี พร้อมพยากรณ์ล่วงหน้าถึง 12 เดือน · เปิดปุ๊บใช้ได้ทันที ข้อมูลไม่ออกจากเครื่อง
+    link: https://forecast.talkwithie.com/stat
+    status: ready
+    status_text: ● เปิดให้ใช้ฟรี
+    icon: chart
+    image: /assets/tools/forecast-statistics.png
+    image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีแยกส่วนประกอบอนุกรมเวลา เห็นรูปฤดูกาลซ้ำทุกปี
+    featured: true
+  - enabled: true
+    title: เลือกวิธีพยากรณ์ตามต้นทุน
+    text: อัปโหลดยอดขายย้อนหลัง ระบบเทียบ 7 วิธีพยากรณ์ด้วยเกณฑ์ต้นทุน แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเหลือเท่าไรต้องสั่ง · คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง
+    link: https://forecast.talkwithie.com/
+    status: ready
+    status_text: ● เปิดให้ทดลองใช้
+    icon: chart
+    image: /assets/tools/forecast-cost.png
+    image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีที่ถูกที่สุดและวิธีที่แม่นที่สุด
+    featured: true
+- enabled: true
+  title: งานสำนักงาน
+  label: 'FORM: IE-OFFICE / REV.01'
+  code: OFFICE
+  code_suffix: ''
+  items:
+  - enabled: true
+    title: รายงานและจองห้องประชุม
+    text: จองห้องประชุมและดูรายงานการใช้ห้อง ลดปัญหาจองซ้ำซ้อน
+    link: https://www.appsheet.com/Template/AppDef?appName=รายงานและจองห้องประชุม-78454426&utm_source=share_app_link
+    status: ready
+    status_text: ● กด Copy ใช้ได้เลย
+    icon: calendar
+    image: ''
+    image_alt: ''
+    featured: false
 note: <b>วิธีนำแอปไปใช้:</b> เปิดลิงก์แล้วกดปุ่ม <b>Copy app</b> ที่อยู่ด้านล่างไอคอน Deploy (รูปจรวด) เพื่อคัดลอกแอปไปเป็นของตัวเอง — อย่าลืม<b>ลงชื่อเข้าใช้ด้วย Gmail</b> ก่อน เพื่อให้คุณเป็นผู้ดูแลแอปและใช้ Google Sheets ของคุณเองเป็นฐานข้อมูล

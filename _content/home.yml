@@ -6,7 +6,7 @@
 #
 # ชนิดที่มี:
 #   hero      หัวเว็บพร้อมภาพผังโรงงาน
-#   tools     เครื่องมือแจกฟรี + แอป AppSheet
+#   tools     เครื่องมือเด่นหกการ์ด ที่เหลืออยู่ในหน้ารวม /tools/
 #   articles  บทความล่าสุด (ดึงมาอัตโนมัติ)
 #   topics    หัวข้อความรู้ 8 หมวด
 #   about     เกี่ยวกับช่อง
@@ -19,6 +19,7 @@ sections:
 
   - type: tools
     enabled: true
+    title: เครื่องมือและแอป
 
   - type: articles
     enabled: true

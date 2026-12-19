@@ -510,6 +510,7 @@ function writeSitemap(articles) {
   const urls = [
     { loc: SITE.base, freq: 'weekly', pri: '1.0', mod: newest },
     { loc: SITE.base + 'articles/', freq: 'weekly', pri: '0.9', mod: newest },
+    { loc: SITE.base + 'tools/', freq: 'weekly', pri: '0.9' },
     { loc: SITE.base + 'tools/vrp-solver.html', freq: 'monthly', pri: '0.8' },
     { loc: SITE.base + 'tools/cargo-loader.html', freq: 'monthly', pri: '0.8' }
   ].concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
@@ -576,7 +577,8 @@ ${body}${cards}    </div>
 }
 
 /** การ์ดเครื่องมือหนึ่งใบ */
-function toolCard(item, code, index, suffix) {
+function toolCard(item, code, index, suffix, prefix) {
+  const pre = prefix || '';
   const ready = item.status !== 'soon';
   const no = `${code}-${String(index).padStart(3, '0')}`
     + (suffix ? ` \u00b7 ${esc(suffix)}` : '');
@@ -589,7 +591,7 @@ function toolCard(item, code, index, suffix) {
     : '';
 
   const img = item.image
-    ? `\n          <span class="tag-thumb"><img src="${esc(coverPath(item.image))}" alt="${esc(item.image_alt || item.title)}" loading="lazy" decoding="async"></span>`
+    ? `\n          <span class="tag-thumb"><img src="${esc(pre + coverPath(item.image))}" alt="${esc(item.image_alt || item.title)}" loading="lazy" decoding="async"></span>`
     : '';
 
   const inner = `${img}
@@ -598,19 +600,27 @@ function toolCard(item, code, index, suffix) {
           <p>${esc(item.text || '')}</p>
           ${status}`;
 
+  /* ติดรหัสกลุ่มไว้ให้ปุ่มกรองบนหน้ารวมใช้ได้ โดยไม่ต้องวาดการ์ดใหม่ */
+  const grp = item._code ? ` data-group="${esc(item._code)}"` : '';
+
   /* ไม่มีลิงก์ = ยังไม่พร้อมใช้ ทำเป็น div ไม่ใช่ลิงก์ที่กดแล้วไม่ไปไหน */
   if (!item.link) {
-    return `        <div class="tag-card off">${inner}
+    return `        <div class="tag-card off"${grp}>${inner}
         </div>`;
   }
   const external = /^https?:/i.test(item.link);
   const attrs = external ? ' target="_blank" rel="noopener"' : '';
-  return `        <a class="tag-card" href="${esc(item.link)}"${attrs}>${inner}
+  const href = external ? item.link : pre + item.link;
+  return `        <a class="tag-card" href="${esc(href)}"${attrs}${grp}>${inner}
         </a>`;
 }
 
-/** ส่วนเครื่องมือทั้งหมด สร้างจาก _content/tools.yml */
-function toolsSection(sectionTitle) {
+/** อ่าน _content/tools.yml แล้วคืนกลุ่มที่เปิดใช้ พร้อมรหัสการ์ดที่คงที่
+ *
+ *  รหัสการ์ดต้องคำนวณจากลำดับในกลุ่มเต็มเสมอ มิใช่จากลำดับที่บังเอิญถูกแสดง
+ *  ไม่งั้นการ์ดเดียวกันจะมีรหัสไม่ตรงกันระหว่างหน้าแรกกับหน้ารวม
+ */
+function loadTools() {
   const cfgPath = path.join(ROOT, '_content', 'tools.yml');
   if (!fs.existsSync(cfgPath)) {
     throw new Error('ไม่พบ _content/tools.yml');
@@ -622,26 +632,44 @@ function toolsSection(sectionTitle) {
     throw new Error('_content/tools.yml ไม่ใช่ YAML ที่ถูกต้อง -> ' + e.message);
   }
 
-  const groups = (cfg.groups || []).filter(g => g && g.enabled !== false);
+  const groups = (cfg.groups || []).filter(g => g && g.enabled !== false)
+    .map(g => {
+      const code = g.code || 'ITEM';
+      const items = (g.items || [])
+        .filter(it => it && it.enabled !== false)
+        .map((it, i) => Object.assign({}, it, {
+          _code: code,
+          _index: i + 1,
+          _suffix: g.code_suffix,
+          _group: g.title,
+        }));
+      return Object.assign({}, g, { code, items });
+    });
+
   if (!groups.length) throw new Error('_content/tools.yml: ไม่มีกลุ่มเครื่องมือเลย');
+  const all = groups.flatMap(g => g.items);
+  const featured = all.filter(it => it.featured);
+  return { cfg, groups, all, featured };
+}
 
-  const blocks = groups.map((g, gi) => {
-    const items = (g.items || []).filter(it => it && it.enabled !== false);
-    const code = g.code || 'ITEM';
-    const heading = gi === 0
-      ? `      <div class="sec-head">
-        <h2>${esc(gi === 0 && sectionTitle ? sectionTitle : g.title)}</h2>`
-      : `      <div class="sec-head" style="margin-top:56px">
-        <h2 style="font-size:1.3rem">${esc(g.title)}</h2>`;
+const card = (it, prefix) => toolCard(it, it._code, it._index, it._suffix, prefix);
 
-    return `${heading}
-        <span class="sec-rule"></span>
-        <span class="mono">${esc(g.label || '')}</span>
-      </div>
-      <div class="tags-grid">
-${items.map((it, i) => toolCard(it, code, i + 1, g.code_suffix)).join('\n')}
-      </div>`;
-  }).join('\n\n');
+/* หน้าแรกโชว์ได้กี่การ์ด · สองแถวพอดีบนจอคอม
+   มากกว่านี้ส่วนบทความซึ่งเป็นตัวดึงคนจากกูเกิลจะถูกดันลงไปไกลเกิน */
+const HOME_TOOLS = 6;
+
+/** ส่วนเครื่องมือบนหน้าแรก โชว์เฉพาะที่ติดธงว่าให้ขึ้นหน้าแรก */
+function toolsSection(sectionTitle) {
+  const { cfg, all, featured } = loadTools();
+
+  /* ถ้ายังไม่มีใครติดธงเลย ให้หยิบตัวที่พร้อมใช้งานมาก่อน
+     หน้าแรกจะได้ไม่ว่างเปล่าเพียงเพราะลืมตั้งค่า */
+  const pick = (featured.length ? featured : all.filter(it => it.status !== 'soon'))
+    .slice(0, HOME_TOOLS);
+
+  const more = all.length > pick.length
+    ? `\n        <a class="mono" href="tools/index.html" style="text-decoration:none;border-bottom:2px solid var(--safety)">ดูทั้งหมด ${all.length} ชิ้น &rarr;</a>`
+    : `\n        <span class="mono">${esc(cfg.label || '')}</span>`;
 
   const note = cfg.note
     ? `\n      <div class="note">\n        ${cfg.note.trim()}\n      </div>`
@@ -650,11 +678,119 @@ ${items.map((it, i) => toolCard(it, code, i + 1, g.code_suffix)).join('\n')}
   return `  <!-- TOOLS -->
   <section id="tools">
     <div class="wrap">
-${blocks}${note}
+      <div class="sec-head">
+        <h2>${esc(sectionTitle || 'เครื่องมือและแอป')}</h2>
+        <span class="sec-rule"></span>${more}
+      </div>
+      <div class="tags-grid">
+${pick.map(it => card(it, '')).join('\n')}
+      </div>${note}
     </div>
   </section>
 
 `;
+}
+
+/** หน้ารวมเครื่องมือทั้งหมด พร้อมปุ่มกรองตามกลุ่ม
+ *  ใช้โครงเดียวกับหน้ารวมบทความ ผู้ใช้จึงไม่ต้องเรียนรู้รูปแบบใหม่ */
+function toolsIndexPage() {
+  const { groups, all } = loadTools();
+  const names = Object.fromEntries(groups.map(g => [g.code, g.title]));
+
+  const filters = [`<button class="filter" data-cat="all" aria-pressed="true">ทั้งหมด (${all.length})</button>`]
+    .concat(groups.map(g =>
+      `<button class="filter" data-cat="${esc(g.code)}" aria-pressed="false">${esc(g.title)} (${g.items.length})</button>`));
+
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'เครื่องมือและแอป — ' + SITE.name,
+    url: SITE.base + 'tools/',
+    inLanguage: 'th-TH',
+    hasPart: all.filter(it => it.link).map(it => ({
+      '@type': 'SoftwareApplication',
+      name: it.title,
+      applicationCategory: 'BusinessApplication',
+      url: /^https?:/i.test(it.link) ? it.link : SITE.base + it.link
+    }))
+  };
+
+  return head({
+    title: `เครื่องมือและแอปสำหรับงานโรงงาน | ${SITE.name}`,
+    desc: 'รวมเครื่องมือฟรีสำหรับงานวิศวกรรมอุตสาหการ จัดเส้นทางส่งของ จัดเรียงตู้คอนเทนเนอร์ พยากรณ์ยอดขาย บริหารคลังสินค้า และแอป AppSheet ที่ก๊อปไปใช้ได้เลย',
+    url: SITE.base + 'tools/',
+    prefix: '../',
+    extraMeta: `<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+${JSON.stringify(jsonld, null, 2)}
+</script>
+`
+  }) + siteHeader('../') + `
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>เครื่องมือและแอป</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${all.length} ชิ้น</span>
+      </div>
+
+      <p class="lead-sm">ทุกตัวใช้ฟรี ไม่ต้องสมัครสมาชิก · ตัวที่เป็นเว็บเปิดใช้ได้เลยจากมือถือ
+         ส่วนแอป AppSheet กด Copy ไปแก้เป็นของตัวเองได้</p>
+
+      <div class="filters" role="group" aria-label="กรองตามกลุ่ม">
+        ${filters.join('\n        ')}
+      </div>
+
+      <div class="tags-grid" id="toolGrid">
+${all.map(it => card(it, '../')).join('\n')}
+      </div>
+      <p class="empty" id="emptyMsg" hidden>ยังไม่มีเครื่องมือในกลุ่มนี้</p>
+    </div>
+  </section>
+</main>
+
+<script>
+var GROUP_NAMES = ${JSON.stringify(Object.fromEntries(groups.map(g => [g.code, g.title])))};
+/* กรองตามกลุ่ม — รองรับลิงก์ตรงแบบ tools/?cat=TOOL และปุ่มย้อนกลับ */
+(function(){
+  var grid = document.getElementById('toolGrid');
+  var empty = document.getElementById('emptyMsg');
+  var buttons = [].slice.call(document.querySelectorAll('.filter'));
+  var cards = [].slice.call(grid.children);
+
+  function apply(cat, push){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (cat === 'all' || c.getAttribute('data-group') === cat);
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    if(shown === 0){
+      empty.textContent = 'ยังไม่มีเครื่องมือในกลุ่ม ' + (GROUP_NAMES[cat] || 'นี้');
+    }
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false');
+    });
+    if(push){
+      var url = cat === 'all' ? location.pathname : location.pathname + '?cat=' + cat;
+      history.pushState({cat:cat}, '', url);
+    }
+  }
+  function fromUrl(){
+    var cat = new URLSearchParams(location.search).get('cat');
+    apply(cat && GROUP_NAMES[cat] ? cat : 'all', false);
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-cat'), true); });
+  });
+  window.addEventListener('popstate', fromUrl);
+  fromUrl();
+})();
+</script>
+` + siteFooter('../');
 }
 
 /** ส่วนหัวข้อความรู้ สร้างจาก _content/topics.yml */
@@ -865,6 +1001,13 @@ function main() {
   }
 
   fs.writeFileSync(path.join(OUT_DIR, 'index.html'), indexPage(articles), 'utf8');
+
+  /* หน้ารวมเครื่องมือ · โฟลเดอร์ tools/ มีหน้าเครื่องมือรายตัวอยู่แล้ว */
+  const toolsDir = path.join(ROOT, 'tools');
+  if (!fs.existsSync(toolsDir)) fs.mkdirSync(toolsDir, { recursive: true });
+  fs.writeFileSync(path.join(toolsDir, 'index.html'), toolsIndexPage(), 'utf8');
+  console.log('  + tools/index.html');
+
   writeSitemap(articles);
   buildHome(articles);
 

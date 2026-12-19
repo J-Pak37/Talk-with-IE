@@ -112,42 +112,6 @@
   .hero-bg svg{width:140%;right:-30%;opacity:.18}
 }
 
-/* ---------- tools as job tags ---------- */
-.tags-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.tag-card{
-  background:var(--card);border:2px solid var(--ink);
-  padding:22px 22px 18px 22px;position:relative;
-  transition:transform .15s, box-shadow .15s;
-  text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;
-}
-.tag-card::before{ /* punched hole like a factory traveler tag */
-  content:"";position:absolute;top:14px;right:14px;width:14px;height:14px;border-radius:50%;
-  background:var(--tag-hole);border:2px solid var(--ink);z-index:1;
-}
-/* รูปตัวอย่างบนการ์ด — ชนขอบการ์ดทั้งสามด้าน ใส่หรือไม่ใส่ก็ได้ */
-.tag-thumb{
-  display:block;margin:-22px -22px 16px;
-  border-bottom:2px solid var(--ink);background:#141B24;
-  aspect-ratio:16/9;overflow:hidden;
-}
-.tag-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.tag-card:hover,.tag-card:focus-visible{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--safety)}
-.tag-no{font-family:'IBM Plex Mono';font-size:.72rem;color:var(--steel);letter-spacing:.06em}
-.tag-card h3{font-size:1.15rem;margin:6px 0 8px}
-.tag-card p{font-size:.94rem;color:var(--steel);margin-bottom:14px}
-.tag-status{
-  /* margin-top:auto ดันป้ายสถานะไปชิดก้นการ์ด ทุกใบในแถวจึงตรงกัน
-     แม้การ์ดที่มีรูปจะสูงกว่า */
-  display:inline-block;margin-top:auto;font-family:'IBM Plex Mono';font-size:.72rem;
-  padding:3px 10px;border:1.5px solid var(--andon);color:var(--andon);
-}
-.tag-status.soon{border-color:var(--steel);color:var(--steel)}
-.tag-card.off{opacity:.72;cursor:default}
-.tag-card.off:hover{transform:none;box-shadow:none}
-
-/* icons */
-.card-icon{width:34px;height:34px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:10px 0 6px}
-.topic-icon{width:26px;height:26px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;margin:8px 0 4px}
 
 /* note */
 .note{margin-top:22px;border-left:4px solid var(--safety);background:var(--card);border-top:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 22px;font-size:.95rem}
