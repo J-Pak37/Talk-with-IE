@@ -39,24 +39,6 @@ groups:
         icon: route
         image: /assets/articles/VRP ฉบับการเรียนการสอน.jpg
         image_alt: ปกโปรแกรม VRP Solver Full options สำหรับการเรียนการสอน
-      - enabled: false
-        title: ระบบบันทึกของเสีย QC
-        text: บันทึก defect หน้างานผ่านมือถือด้วย AppSheet เก็บข้อมูลเป็นระบบ ดูสรุปได้ทันที
-        link: ''
-        status: soon
-        status_text: ''
-        icon: qc
-        image: ''
-        image_alt: ''
-      - enabled: true
-        title: ติดตามงานผลิตด้วย QR Code
-        text: สแกนติดตามสถานะ MO ทุกขั้นตอน พร้อมแดชบอร์ดผังโรงงานแบบเรียลไทม์
-        link: ''
-        status: soon
-        status_text: ''
-        icon: qr
-        image: ''
-        image_alt: ''
       - enabled: true
         title: เลือกวิธีพยากรณ์ตามต้นทุน
         text: อัปโหลดยอดขายย้อนหลัง ระบบเทียบ 7 วิธีพยากรณ์ด้วยเกณฑ์ต้นทุน แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเหลือเท่าไรต้องสั่ง · คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง
