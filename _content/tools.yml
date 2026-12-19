@@ -46,7 +46,7 @@ groups:
         status: ready
         status_text: ● เปิดให้ใช้ฟรี
         icon: chart
-        image: assets/tools/forecast-statistics.png
+        image: /assets/articles/รวมหน้าปก youtube (4).jpg
         image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีแยกส่วนประกอบอนุกรมเวลา เห็นรูปฤดูกาลซ้ำทุกปี
       - enabled: true
         title: LogiSphere 360 — ระบบคลังสินค้า
