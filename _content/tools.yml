@@ -107,8 +107,8 @@ groups:
     status: ready
     status_text: ● เปิดให้ใช้ฟรี
     icon: chart
-    image: /assets/tools/forecast-statistics.png
-    image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีแยกส่วนประกอบอนุกรมเวลา เห็นรูปฤดูกาลซ้ำทุกปี
+    image: /assets/articles/รวมหน้าปก youtube (4).jpg
+    image_alt: หน้าจอเครื่องมือ บอกว่าวิธีที่เหมาะที่สุดคือถดถอยด้วยตัวแปรหุ่นฤดูกาล คลาดเคลื่อนเฉลี่ย 24.5% พร้อมกราฟเทียบยอดขายจริงกับค่าพยากรณ์ 12 เดือนข้างหน้า
     featured: true
   - enabled: true
     title: เลือกวิธีพยากรณ์ตามต้นทุน
