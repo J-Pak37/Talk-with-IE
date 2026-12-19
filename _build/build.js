@@ -668,7 +668,7 @@ function toolsSection(sectionTitle) {
     .slice(0, HOME_TOOLS);
 
   const more = all.length > pick.length
-    ? `\n        <a class="mono" href="tools/index.html" style="text-decoration:none;border-bottom:2px solid var(--safety)">ดูทั้งหมด ${all.length} ชิ้น &rarr;</a>`
+    ? `\n        <a class="mono" href="tools/index.html" style="text-decoration:none;border-bottom:2px solid var(--safety)">ดูทั้งหมด &rarr;</a>`
     : `\n        <span class="mono">${esc(cfg.label || '')}</span>`;
 
   const note = cfg.note
