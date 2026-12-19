@@ -16,6 +16,10 @@
   --tag-hole:#F6F7F3;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+/* ตัวกรองหมวดสั่งซ่อนการ์ดด้วยแอตทริบิวต์ hidden
+   แต่การ์ดตั้ง display:flex ไว้ ซึ่งชนะค่าปริยายของเบราว์เซอร์
+   การ์ดที่สั่งซ่อนจึงยังโผล่อยู่ ต้องย้ำตรงนี้ให้ซ่อนจริง */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   font-family:'Sarabun',sans-serif;
