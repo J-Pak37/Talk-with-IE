@@ -294,6 +294,16 @@ collections:
                   - { label: 'ขายหน้าร้าน POS', value: pos }
                   - { label: 'กราฟ แดชบอร์ด', value: chart }
                   - { label: 'เฟือง ตั้งค่า', value: gear }
+              - label: เพลย์ลิสต์ใน YouTube
+                name: playlists
+                widget: list
+                required: false
+                label_singular: เพลย์ลิสต์
+                field: { label: รหัสเพลย์ลิสต์, name: id, widget: string, pattern: ['^PL[A-Za-z0-9_-]{10,}$', 'ขึ้นต้นด้วย PL เช่น PLuxjQ9hejxhXPdKmLAi1ybidbgHsoQSv6'] }
+                hint: >-
+                  รหัสคือส่วนที่ขึ้นต้นด้วย PL ในลิงก์หลัง list=
+                  ใส่ได้หลายเพลย์ลิสต์ คลิปจะไปโผล่ที่หน้าหัวข้อนั้น
+                  ระบบดึงชื่อคลิป รูปปก และยอดวิวมาให้เอง ไม่ต้องกรอก
 
   # ---------- กล่องเกี่ยวกับช่อง ----------
   - name: about

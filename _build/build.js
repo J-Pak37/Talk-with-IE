@@ -44,6 +44,28 @@ if (!TOPIC_ITEMS.length) throw new Error('_content/topics.yml: ไม่มี�
 
 const CATS = Object.fromEntries(TOPIC_ITEMS.map(t => [t.code, t.name]));
 
+/* คลิปจากช่อง ดึงไว้ล่วงหน้าด้วย node _build/fetch-youtube.js
+   ตัว build ไม่ต่อเน็ตเอง จะได้สร้างเว็บได้แม้ออฟไลน์และผลออกมาเหมือนเดิมทุกครั้ง */
+const YT = (() => {
+  const p = path.join(ROOT, '_content', 'youtube.json');
+  if (!fs.existsSync(p)) return {};
+  try {
+    return (JSON.parse(fs.readFileSync(p, 'utf8')) || {}).playlists || {};
+  } catch (e) {
+    console.log('อ่าน _content/youtube.json ไม่ได้ จะสร้างเว็บโดยไม่มีคลิป -> ' + e.message);
+    return {};
+  }
+})();
+
+/** เพลย์ลิสต์ของหัวข้อนั้น เฉพาะอันที่ดึงข้อมูลมาแล้ว */
+const topicPlaylists = t => (t.playlists || [])
+  .map(p => (typeof p === 'string' ? p : p && p.id))
+  .filter(Boolean)
+  .map(id => (YT[id] ? Object.assign({ id }, YT[id]) : null))
+  .filter(Boolean);
+
+const countVideos = t => topicPlaylists(t).reduce((n, p) => n + p.videos.length, 0);
+
 const TH_MONTH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.',
                   'ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
@@ -513,7 +535,10 @@ function writeSitemap(articles) {
     { loc: SITE.base + 'tools/', freq: 'weekly', pri: '0.9' },
     { loc: SITE.base + 'tools/vrp-solver.html', freq: 'monthly', pri: '0.8' },
     { loc: SITE.base + 'tools/cargo-loader.html', freq: 'monthly', pri: '0.8' }
-  ].concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
+  ].concat(TOPIC_ITEMS.map(t => ({
+    loc: SITE.base + 'topics/' + t.code + '.html', freq: 'weekly', pri: '0.8'
+  })))
+   .concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -793,16 +818,155 @@ var GROUP_NAMES = ${JSON.stringify(Object.fromEntries(groups.map(g => [g.code, g
 ` + siteFooter('../');
 }
 
+/* ---------------------------------------------------- หน้าหัวข้อความรู้ */
+
+const comma = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/** การ์ดคลิป กดรูปแล้วค่อยโหลดตัวเล่นมาแทนที่
+    ถ้าฝัง iframe ไว้ตั้งแต่แรกทั้งสิบห้าคลิป หน้าจะเปิดช้ามากบนมือถือ */
+function videoCard(v, playlistId) {
+  const watch = `https://www.youtube.com/watch?v=${esc(v.id)}&amp;list=${esc(playlistId)}`;
+  const meta = [v.published ? thaiDate(v.published) : '',
+                v.views == null ? '' : `ดู ${comma(v.views)} ครั้ง`].filter(Boolean).join(' · ');
+
+  return `          <li class="vid" data-id="${esc(v.id)}">
+            <button class="vid-thumb" type="button" aria-label="เล่นคลิป ${esc(v.title)}">
+              <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+            </button>
+            <h4><a href="${watch}" target="_blank" rel="noopener">${esc(v.title)}</a></h4>
+            <p class="vid-meta mono">${esc(meta)}</p>
+          </li>`;
+}
+
+/** หน้าของหัวข้อหนึ่ง: บทความในหมวดนั้น + คลิปจากเพลย์ลิสต์ที่ผูกไว้ */
+function topicPage(topic, articles) {
+  const mine = articles.filter(a => a.category === topic.code);
+  const lists = topicPlaylists(topic);
+  const nVideo = lists.reduce((n, p) => n + p.videos.length, 0);
+
+  const icon = ICONS[topic.icon]
+    ? `<svg class="topic-icon" viewBox="0 0 24 24">${ICONS[topic.icon]}</svg>\n        `
+    : '';
+
+  const artBlock = mine.length ? `
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>บทความในหัวข้อนี้</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${mine.length} เรื่อง</span>
+      </div>
+      <div class="art-grid">
+${mine.map(a => articleCard(a, '../articles/')).join('\n')}
+      </div>
+    </div>
+  </section>
+` : '';
+
+  /* เพลย์ลิสต์เดียวและชื่อซ้ำกับชื่อหัวข้อ จะขึ้นหัวข้อเดิมสองครั้งติดกัน
+     กรณีนั้นใช้หัวข้อกลาง ๆ แทน ส่วนชื่อเพลย์ลิสต์ไปอยู่ที่ลิงก์ข้าง ๆ */
+  const norm = s => String(s || '').toLowerCase().replace(/[\s·&—–_-]/g, '');
+  const headingFor = p => {
+    if (lists.length !== 1) return p.title;
+    const a = norm(p.title), b = norm(topic.name);
+    return (a && b && (a.includes(b) || b.includes(a))) ? 'คลิปในหัวข้อนี้' : p.title;
+  };
+
+  const vidBlock = lists.length ? lists.map(p => `
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>${esc(headingFor(p))}</h2>
+        <span class="sec-rule"></span>
+        <a class="mono" href="${esc(p.url)}" target="_blank" rel="noopener"
+           style="text-decoration:none;border-bottom:2px solid var(--safety)">ดูทั้งเพลย์ลิสต์ &rarr;</a>
+      </div>
+      <ul class="vid-grid">
+${p.videos.map(v => videoCard(v, p.id)).join('\n')}
+      </ul>
+    </div>
+  </section>
+`).join('') : (mine.length ? `
+  <section>
+    <div class="wrap">
+      <p class="lead-sm">หัวข้อนี้ยังไม่มีเพลย์ลิสต์แยกในช่อง
+        <a href="${SITE.youtube}" target="_blank" rel="noopener">เปิดดูคลิปทั้งหมดในช่อง</a> ได้เลย</p>
+    </div>
+  </section>
+` : '');  /* ไม่มีทั้งบทความและคลิป ข้อความเดียวที่ท้ายหน้าพอ ไม่ต้องบอกซ้ำ */
+
+  /* ไม่มีทั้งบทความและคลิป ยังทำหน้าให้ เพราะการ์ดหน้าแรกลิงก์มาที่นี่
+     หน้าว่างแต่บอกตรง ๆ ดีกว่าลิงก์เสีย */
+  const empty = (!mine.length && !lists.length) ? `
+  <section>
+    <div class="wrap">
+      <p class="lead-sm">กำลังทยอยทำเนื้อหาหัวข้อนี้อยู่ · ระหว่างนี้ดู
+        <a href="../articles/">บทความทั้งหมด</a> หรือ
+        <a href="${SITE.youtube}" target="_blank" rel="noopener">คลิปในช่อง</a> ไปก่อนได้</p>
+    </div>
+  </section>
+` : '';
+
+  const counts = [mine.length ? `${mine.length} บทความ` : '',
+                  nVideo ? `${nVideo} คลิป` : ''].filter(Boolean).join(' · ');
+
+  return head({
+    title: `${topic.name} | ${SITE.name}`,
+    desc: topic.text || `บทความและคลิปเรื่อง${topic.name} จากช่องคุยกับไออี`,
+    url: SITE.base + 'topics/' + topic.code + '.html',
+    prefix: '../',
+    extraMeta: '<meta property="og:type" content="website">\n'
+  }) + siteHeader('../') + `
+<main>
+  <section class="topic-intro">
+    <div class="wrap">
+      <div class="sec-head">
+        ${icon}<h2>${esc(topic.name)}</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${esc(topic.code)}${counts ? ' · ' + esc(counts) : ''}</span>
+      </div>
+      <p class="lead-sm">${esc(topic.text || '')}</p>
+    </div>
+  </section>
+${artBlock}${vidBlock}${empty}
+  <section>
+    <div class="wrap">
+      <p class="lead-sm"><a href="../index.html#topics">&larr; กลับไปดูหัวข้อความรู้ทั้งหมด</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* กดรูปแล้วค่อยโหลดตัวเล่นมาแทน ไม่ฝังไว้ตั้งแต่แรกเพราะหน้าจะหนักมาก */
+(function(){
+  [].slice.call(document.querySelectorAll('.vid-thumb')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var li = b.parentNode;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + li.getAttribute('data-id') + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label') || '';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.setAttribute('allowfullscreen', '');
+      li.replaceChild(f, b);
+    });
+  });
+})();
+</script>
+` + siteFooter('../');
+}
+
 /** ส่วนหัวข้อความรู้ สร้างจาก _content/topics.yml */
 function topicsSection(sectionTitle) {
   const cards = TOPIC_ITEMS.map(t => {
     const icon = ICONS[t.icon]
       ? `\n          <svg class="topic-icon" viewBox="0 0 24 24">${ICONS[t.icon]}</svg>`
       : '';
-    return `        <a class="topic" href="articles/index.html?cat=${esc(t.code)}">
+    const n = countVideos(t);
+    const badge = n ? `\n          <span class="topic-count mono">${n} คลิป</span>` : '';
+    return `        <a class="topic" href="topics/${esc(t.code)}.html">
           <span class="mono">${esc(t.code)}</span>${icon}
           <h3>${esc(t.name)}</h3>
-          <p>${esc(t.text || '')}</p>
+          <p>${esc(t.text || '')}</p>${badge}
         </a>`;
   }).join('\n');
 
@@ -1007,6 +1171,16 @@ function main() {
   if (!fs.existsSync(toolsDir)) fs.mkdirSync(toolsDir, { recursive: true });
   fs.writeFileSync(path.join(toolsDir, 'index.html'), toolsIndexPage(), 'utf8');
   console.log('  + tools/index.html');
+
+  /* หน้าหัวข้อความรู้ หัวข้อละหน้า รวมบทความในหมวดกับคลิปจากเพลย์ลิสต์ */
+  const topicsDir = path.join(ROOT, 'topics');
+  fs.mkdirSync(topicsDir, { recursive: true });
+  for (const t of TOPIC_ITEMS) {
+    fs.writeFileSync(path.join(topicsDir, t.code + '.html'), topicPage(t, articles), 'utf8');
+    const n = countVideos(t);
+    const m = articles.filter(a => a.category === t.code).length;
+    console.log(`  + topics/${t.code}.html  (${m} บทความ, ${n} คลิป)`);
+  }
 
   writeSitemap(articles);
   buildHome(articles);

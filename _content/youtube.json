@@ -1,0 +1,502 @@
+{
+  "playlists": {
+    "PLuxjQ9hejxhU-jXOA8ODocx5mZIwbvZbw": {
+      "title": "All Appsheet",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhU-jXOA8ODocx5mZIwbvZbw",
+      "videos": [
+        {
+          "id": "B6fe0jgCU-Q",
+          "title": "แจ้งเตือนงาน ไปยัง Line Group ด้วย Messaging API ไม่ใช้ Apps Script",
+          "published": "2025-12-18",
+          "views": 4096
+        },
+        {
+          "id": "lel3onW10DU",
+          "title": "ส่งข้อความพร้อมรูปภาพ จาก AppSheet ไปยัง Telegram โดยไม่ต้องเขียน AppScript",
+          "published": "2025-12-14",
+          "views": 600
+        },
+        {
+          "id": "8JQpsFGxu7Q",
+          "title": "ส่งการแจ้งเตือนจาก AppSheet ไปยัง Telegram โดยไม่ต้องเขียนโค้ด AppScript",
+          "published": "2025-12-14",
+          "views": 1033
+        },
+        {
+          "id": "qYoXCM2HCkY",
+          "title": "ตั้งค่า AppSheet ให้สามารถใช้งานกี่คนก็ได้โดยไม่ต้อง ลบแอพเดิมทุก ๆ ครั้งที่มีอีเมลเตือน",
+          "published": "2025-11-07",
+          "views": 574
+        },
+        {
+          "id": "6s7h75RHQyw",
+          "title": "แอพคำนวณระยะทางอัตโนมัติ สำหรับวางแผนการขนส่ง | AppSheet",
+          "published": "2025-06-14",
+          "views": 973
+        },
+        {
+          "id": "px9BymelOSA",
+          "title": "ความแตกต่างระหว่าง Type: Address และ Lat/Long",
+          "published": "2025-06-13",
+          "views": 145
+        },
+        {
+          "id": "YrfZvxda3Bg",
+          "title": "3 ทางเลือกสร้าง Dropdown list โดยไม่ต้องใช้ Type: Enum | AppSheet",
+          "published": "2025-06-12",
+          "views": 1323
+        },
+        {
+          "id": "yDsWsWPRG_c",
+          "title": "การใช้ Behavior สร้าง action เพื่อลงข้อมูลให้อัตโนมัติเพียง คลิกเดียว!  | AppSheet",
+          "published": "2025-05-18",
+          "views": 1079
+        },
+        {
+          "id": "TT9HnQWoWDQ",
+          "title": "วิธีการใช้และตั้งค่า Type: E-mail, Phone, Lat/Long | AppSheet",
+          "published": "2025-04-07",
+          "views": 593
+        },
+        {
+          "id": "D_iwqsmyx3o",
+          "title": "การใช้ Type:  XY ร่วมกับ Image สำหรับปักหมุดพื้นที่ | AppSheet",
+          "published": "2025-04-07",
+          "views": 1029
+        },
+        {
+          "id": "y95ITXgJV5U",
+          "title": "แอพแจ้งช่าง Ep.3 เพิ่มเติมหน้ารายงานผล หลังการแก้ไขพร้อมแจ้งไลน์กลุ่มเดิม พร้อมสถานะการซ่อม",
+          "published": "2025-02-08",
+          "views": 2542
+        },
+        {
+          "id": "okeVmjG_FxI",
+          "title": "แอพแจ้งช่าง Ep.2 เพิ่มเติมการสร้างไฟล์ pdf อัตโนมัติ | AppSheet",
+          "published": "2025-02-02",
+          "views": 3095
+        },
+        {
+          "id": "B6aHGB031W0",
+          "title": "แอพแจ้งช่าง Ep.1 สร้างแอพพลิเคชันเพื่อแจ้งเตือนงานซ่อม ไปยัง Line Group ด้วย Messaging API",
+          "published": "2025-01-19",
+          "views": 21460
+        },
+        {
+          "id": "HC_0IckzKjo",
+          "title": "AppSheet EP. 8 การเพิ่ม UX สถานะสินค้าคงเหลือ ให้แสดงบนหน้าแอพลิเคชัน",
+          "published": "2025-01-07",
+          "views": 1439
+        },
+        {
+          "id": "GeIzmMvo61E",
+          "title": "AppSheet EP. 7 การตั้งค่าให้กรอกข้อมูลที่ต้องการ ห้ามข้าม",
+          "published": "2025-01-07",
+          "views": 857
+        }
+      ]
+    },
+    "PLuxjQ9hejxhUngjaVWBVy0AREp8GrV7Rs": {
+      "title": "PivotTable Excel",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhUngjaVWBVy0AREp8GrV7Rs",
+      "videos": [
+        {
+          "id": "J5K7gB2Vxks",
+          "title": "การสร้าง PivotTable เบื้องต้น EP.1 | Excel",
+          "published": "2025-07-13",
+          "views": 247
+        },
+        {
+          "id": "7jEF1ShqDmA",
+          "title": "How to Grouping Data หรือ การรวมกลุ่มข้อมูล | PivotTable ep2",
+          "published": "2025-07-13",
+          "views": 33
+        },
+        {
+          "id": "QgyiIIT3maU",
+          "title": "How to Calculation หรือ การคำนวณ นอกเหนือจากค่าพื้นฐานที่โปรแกรมให้มา  | PivotTable ep4",
+          "published": "2025-07-13",
+          "views": 60
+        },
+        {
+          "id": "LwvlI7DHYBA",
+          "title": "การสร้าง Pivot Chart หรือ กราฟสำหรับแสดงข้อมูล | PivotTable ep5",
+          "published": "2025-07-13",
+          "views": 16
+        },
+        {
+          "id": "nIsPclUqI_8",
+          "title": "การใช้ Filter ร่วมกับ Chart หรือ กราฟ | PivotTable ep6",
+          "published": "2025-07-13",
+          "views": 186
+        },
+        {
+          "id": "73uXZtnoTQI",
+          "title": "PivotTable การใช้ Slicer กราฟให้สามารถเปลี่ยนแปลงข้อมูลได้อัตโนมัติ | PivotTable ep7",
+          "published": "2025-07-13",
+          "views": 126
+        },
+        {
+          "id": "JUsDc4PXFSE",
+          "title": "สอนสร้าง Dashboard สวย ๆ ด้วย Pivot Table | Excel",
+          "published": "2025-07-13",
+          "views": 1570
+        }
+      ]
+    },
+    "PLuxjQ9hejxhV9Fp4GpS0iO_t9UPKBlRdf": {
+      "title": "Excel Advance การใช้งาน Function ต่าง ๆ",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhV9Fp4GpS0iO_t9UPKBlRdf",
+      "videos": [
+        {
+          "id": "4RCd06h8-M0",
+          "title": "การใช้งานฟังก์ชัน IF ใน Excel พร้อมตัวอย่างประกอบ",
+          "published": "2025-07-15",
+          "views": 59
+        },
+        {
+          "id": "Wb3vFWs1-YA",
+          "title": "การใช้ฟังก์ชัน And() และ IF() กรณีที่มีหลายเงื่อนไข พร้อมตัวอย่างประกอบ | Excel",
+          "published": "2025-07-15",
+          "views": 100
+        },
+        {
+          "id": "G520YHdE7Y8",
+          "title": "การใช้ COUNTIF เพื่อนับจำนวนตามเงื่อนไข Excel Function",
+          "published": "2025-07-15",
+          "views": 19
+        },
+        {
+          "id": "8URAlKioPYM",
+          "title": "การใช้ฟังก์ชัน SUMIF เพื่อรวมข้อมูลที่ต้องการโดยมีเงื่อนไข Excel Function",
+          "published": "2025-07-15",
+          "views": 36
+        },
+        {
+          "id": "ngpx0vbI54s",
+          "title": "การใช้ฟังก์ชัน IFERROR เปลี่ยนค่าที่หาไม่เจอเป็นคีย์เวิร์ดอื่นตามที่ต้องการ Excel Function",
+          "published": "2025-07-15",
+          "views": 114
+        },
+        {
+          "id": "21tnlAX0olw",
+          "title": "การใช้ VLOOKUP เพื่อหาข้อมูลตามที่ต้องการ Excel Function",
+          "published": "2025-07-15",
+          "views": 69
+        },
+        {
+          "id": "x4PRj2-IEeY",
+          "title": "การใช้ HLOOKUP หาค่าข้อมูลในแนวนอน Excel Function",
+          "published": "2025-07-15",
+          "views": 77
+        },
+        {
+          "id": "3-v_iBaJguo",
+          "title": "การใช้งานฟังก์ชัน XLOOKUP เพื่อค้นหาได้หลายทิศทาง | Excel Function",
+          "published": "2025-07-20",
+          "views": 517
+        },
+        {
+          "id": "jCgvZ8N1G4Y",
+          "title": "เปรียบเทียบการใช้งาน Vlookup , Xlookup และ Index + match ใช้ตัวไหนดี",
+          "published": "2025-07-20",
+          "views": 174
+        },
+        {
+          "id": "5B0rLB-HK50",
+          "title": "อธิบายการใช้งานฟังก์ชัน Left(), Right(), mid() สำหรับดึงคำที่อยู่ในเซลล์เดียวกัน",
+          "published": "2025-11-08",
+          "views": 20
+        },
+        {
+          "id": "Dih-pao8uaU",
+          "title": "อธิบายการใช้งานฟังก์ชัน search() เพื่อดึงคำออกจากส่วนที่มีการเว้นวรรค",
+          "published": "2025-11-08",
+          "views": 26
+        },
+        {
+          "id": "40fO5zwYPbo",
+          "title": "อธิบายการใช้งานฟังก์ชัน concatenate() และ TEXTJOIN() เพื่อรวมคำ และความแตกต่างของทั้งสองคำสั่ง",
+          "published": "2025-11-08",
+          "views": 27
+        },
+        {
+          "id": "a1DBznSPtgg",
+          "title": "การตั้งค่า Excel Protect Worksheet และ Workbooks",
+          "published": "2026-02-11",
+          "views": 49
+        }
+      ]
+    },
+    "PLuxjQ9hejxhVXiDHsutFJlIAB-8Cq6rnf": {
+      "title": "Excell solved",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhVXiDHsutFJlIAB-8Cq6rnf",
+      "videos": [
+        {
+          "id": "jp7FY8_fflI",
+          "title": "Order Notification | โปรแกรมแจ้งเตือนการสั่งซื้อ",
+          "published": "2022-07-26",
+          "views": 715
+        },
+        {
+          "id": "FzrowNv10uI",
+          "title": "Inventory Calculator | โปรแกรมจัดการงานสินค้าคงคลัง",
+          "published": "2022-07-28",
+          "views": 767
+        },
+        {
+          "id": "NrdzgpTVsm8",
+          "title": "การใช้งาน Inventory Calculator | โปรแกรมจัดการงานสินค้าคงคลัง",
+          "published": "2022-08-21",
+          "views": 713
+        },
+        {
+          "id": "iOSjaKKPjfE",
+          "title": "การจัดเส้นทางเดินรถด้วยโปรแกรม VRP Spreadsheet Solver",
+          "published": "2023-01-21",
+          "views": 16986
+        }
+      ]
+    },
+    "PLuxjQ9hejxhVa0OsrZsVRjrXhl_gkzqWp": {
+      "title": "สอนสร้าง ระบบ POS With Inventory",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhVa0OsrZsVRjrXhl_gkzqWp",
+      "videos": [
+        {
+          "id": "KS3_2IgEsqs",
+          "title": "EP.1 ระบบ POS | สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
+          "published": "2025-02-06",
+          "views": 5987
+        },
+        {
+          "id": "amTgIF8eFxg",
+          "title": "EP.2 ระบบ POS | สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
+          "published": "2025-02-06",
+          "views": 1931
+        },
+        {
+          "id": "LweeVg1Ka_I",
+          "title": "EP.3 ระบบ POS | สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
+          "published": "2025-02-06",
+          "views": 1372
+        },
+        {
+          "id": "ksc88aE0rRo",
+          "title": "EP. 4 เพิ่มระบบสต็อก| สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
+          "published": "2025-02-06",
+          "views": 1273
+        }
+      ]
+    },
+    "PLuxjQ9hejxhVv2b7SU9v2GAr3RAHhoSC0": {
+      "title": "เรียนรู้การใช้งาน AppSheet ฉบับปูพื้นฐาน",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhVv2b7SU9v2GAr3RAHhoSC0",
+      "videos": [
+        {
+          "id": "ESxUpil8ajg",
+          "title": "EP.1 AppSheet Overview | คุยกันก่อนเข้าเนื้อหาพร้อม Introduction เบื้องต้น",
+          "published": "2026-12-14",
+          "views": 32
+        },
+        {
+          "id": "6zH5UdqsjV0",
+          "title": "EP.2 สร้างแอปแรกด้วย AppSheet | ตัวอย่างแอปบันทึกรายจ่าย",
+          "published": "2026-12-14",
+          "views": 65
+        },
+        {
+          "id": "MAU2AIVVtmE",
+          "title": "EP.3 เรียนรู้การจัดการข้อมูลแท็บ Data, Table schema ผ่าน ตัวอย่างแอปบันทึกงานซ่อมรถ",
+          "published": "2026-12-14",
+          "views": 44
+        },
+        {
+          "id": "YnheAOmffW0",
+          "title": "EP.4 เรียนรู้ Data Validation , App formula Virtual colum ผ่านตัวอย่างแอปบันทึกยอดขาย",
+          "published": "2026-12-14",
+          "views": 9
+        },
+        {
+          "id": "v8g9BCfETyI",
+          "title": "EP.5 เรียนรู้การดึงข้อมูลหลายชีต , การซ่อม/แสดงฟีลด์ตามเงื่อนไข ผ่านตัวอย่างจัดการโปรเจ็กต์",
+          "published": "2026-12-14",
+          "views": 18
+        }
+      ]
+    },
+    "PLuxjQ9hejxhXPdKmLAi1ybidbgHsoQSv6": {
+      "title": "FlexSim Simulation",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhXPdKmLAi1ybidbgHsoQSv6",
+      "videos": [
+        {
+          "id": "zkOfpCJDSik",
+          "title": "Flexsim Simulation วิธีตั้งค่าแผนที่ในระบบ GIS ใหม่หลังจากย้าย Server มาอยู่กับ Autodesk",
+          "published": "2026-12-15",
+          "views": 87
+        },
+        {
+          "id": "i4dinri6qis",
+          "title": "การเชื่อมโมเดลด้วย Global List การตั้งค่าสถิติและแสดงผลออกมาเป็น Dashboard EP. 2/2 [จบ]",
+          "published": "2026-11-09",
+          "views": 31
+        },
+        {
+          "id": "gIdZdJLI38Q",
+          "title": "การเชื่อมโมเดลด้วย Global List การตั้งค่าสถิติและแสดงผลออกมาเป็น Dashboard EP. 1/2",
+          "published": "2026-11-09",
+          "views": 18
+        },
+        {
+          "id": "yEGpORe-n84",
+          "title": "หมวด A* navigator ที่ช่วยให้ operator ไม่เป็นกุ๊กกู๋ | Flexsim",
+          "published": "2025-01-21",
+          "views": 226
+        },
+        {
+          "id": "D8zXhRX4aqo",
+          "title": "พาทัวร์ Flexsim Simulation 2025 มีอะไรใหม่",
+          "published": "2025-01-21",
+          "views": 624
+        },
+        {
+          "id": "Z86Hba64OH4",
+          "title": "Flexsim Simulation | ให้สินค้าบรรจุลงกล่องได้อย่างสวยงาม และสมจริง ด้วยการตั้งค่า FlowItem Bin",
+          "published": "2024-02-25",
+          "views": 3437
+        },
+        {
+          "id": "W0VB0q_MXk4",
+          "title": "FlexSim Simulation | คุณสมบัติหมวด Taske Excuter หมวดยานพาหนะที่ต้องรู้",
+          "published": "2024-01-20",
+          "views": 415
+        },
+        {
+          "id": "-CSfMR9LNaQ",
+          "title": "Flexsim Simulation | หมวด Warehousing ที่หลายคนยังไม่รู้",
+          "published": "2023-12-23",
+          "views": 763
+        },
+        {
+          "id": "0fzNnRzcQ68",
+          "title": "Flexsim Trip | สั่งคนหรือ operator ให้เดินไปขึ้นลิฟท์ (Elevator) ไปส่งชั้น 2 ด้วย Process flow |",
+          "published": "2023-05-29",
+          "views": 890
+        },
+        {
+          "id": "EJgJoAA7884",
+          "title": "Flexsim Tip | วิธีแสดงผลระยะทางการเคลื่อนที่ของ operator ผ่าน Dashboard |",
+          "published": "2023-04-21",
+          "views": 2964
+        },
+        {
+          "id": "EHqb-CxRL88",
+          "title": "Flexsim Trip | การใช้ A*navigation ไม่ให้ Transporter วิ่งผ่าน Object |",
+          "published": "2023-04-21",
+          "views": 701
+        },
+        {
+          "id": "r1eBGrIvt3Y",
+          "title": "Flexsim Simulation | How to การจำลองคลังสินค้า Smart Warehouse 4.0 by ASRS and Decision point",
+          "published": "2023-01-15",
+          "views": 11499
+        },
+        {
+          "id": "FE56_4nEq88",
+          "title": "Flexsim Simulation | การจัดลำดับงานใหม่เพื่อเพิ่ม Utilization และ ลดการว่างงานด้วย Dashboard",
+          "published": "2022-10-29",
+          "views": 1734
+        },
+        {
+          "id": "pf9o7fPBMKk",
+          "title": "Flexsim Simulation | การสร้างโมเดลสายการผลิตยาวด้วยสายพานเดียว",
+          "published": "2022-08-21",
+          "views": 6132
+        },
+        {
+          "id": "g3lf-aPI2Oc",
+          "title": "Flexsim Simulation การใช้รถ AGV และคำสั่ง Process Flow",
+          "published": "2022-07-14",
+          "views": 2319
+        }
+      ]
+    },
+    "PLuxjQ9hejxhXrvMGPS9Eypyw_BOLukcIo": {
+      "title": "Google Tools",
+      "url": "https://www.youtube.com/playlist?list=PLuxjQ9hejxhXrvMGPS9Eypyw_BOLukcIo",
+      "videos": [
+        {
+          "id": "_veAVUDnEck",
+          "title": "อัพเดตหัวข้ออัตโนมัติใน Google Form ด้วย Dynamic Fields | ไม่ต้องมานั่งพิมพ์หัวข้อย่อยเอง",
+          "published": "2024-01-28",
+          "views": 2497
+        },
+        {
+          "id": "b57Ma0VyhsI",
+          "title": "ส่งไลน์แจ้งเตือนเมื่อกดส่งฟอร์ม + แจกโค้ดฟรีพร้อมคำอธิบายการทำงาน",
+          "published": "2024-01-28",
+          "views": 1692
+        },
+        {
+          "id": "14lYB2oLt-U",
+          "title": "แจกโค้ดฟรี สำหรับสร้างระบบเข้างานจาก google form ที่สามารถระบุตำแหน่ง GPS ปัจจุบันได้",
+          "published": "2024-02-23",
+          "views": 4337
+        },
+        {
+          "id": "SYiPXrLICYw",
+          "title": "ส่งไลน์แจ้งเตือนจาก google form เฉพาะบางข้อความที่ต้องการให้ส่ง + แจกโค้ดฟรี",
+          "published": "2024-02-25",
+          "views": 5552
+        },
+        {
+          "id": "Skany1-IkxQ",
+          "title": "แจก Code | สำหรับส่งไลน์แจ้งเตือนเฉพาะบางข้อความที่ต้องการ พร้อมลิงค์รูปภาพ",
+          "published": "2024-10-11",
+          "views": 935
+        },
+        {
+          "id": "BkWbgyMuFio",
+          "title": "ส่งไฟล์ pdf ไปยัง email ที่ต้องการผ่าน google sheet ได้โดยตรง! ง่าย ๆ เพียง 1 คลิก",
+          "published": "2024-10-17",
+          "views": 3884
+        },
+        {
+          "id": "jgXZ3tBc8SQ",
+          "title": "แจกฟรี!! แอพพลิเคชันสำหรับจัดการ รับเข้า-จ่ายออก สินค้า/วัตถุดิบ | Mini WMS In-Out Stock",
+          "published": "2024-11-19",
+          "views": 7231
+        },
+        {
+          "id": "u6CON8ZNqEE",
+          "title": "สร้างแอพพลิเคชั่นเพื่อส่งข้อมูลข้อความพร้อมรูปภาพไปยัง line notify",
+          "published": "2024-10-11",
+          "views": 7058
+        },
+        {
+          "id": "Pux-KQmTVJY",
+          "title": "แจกฟรีโค้ด สำหรับส่งข้อความจาก google sheet ไปยัง Line Messaging API แทนการใช้ Line Notify",
+          "published": "2025-01-11",
+          "views": 20573
+        },
+        {
+          "id": "fQ7qHk-Ohmw",
+          "title": "แจกโค้ดฟรี สำหรับส่งข้อความพร้อมรูปภาพไปยัง Line พร้อมเปรียบเทียบโค้ดเดิม",
+          "published": "2025-01-12",
+          "views": 4089
+        },
+        {
+          "id": "LAvbEg1kIDo",
+          "title": "แจกโค้ดฟรี!! ส่งข้อความแจ้งเตือน จาก google form ไปยัง Telegram กลุ่ม",
+          "published": "2025-04-08",
+          "views": 940
+        },
+        {
+          "id": "FXVjvA7O6OA",
+          "title": "แจกโค้ดฟรี!! ส่งแจ้งเตือนข้อความจาก google form ไปยัง Telegram กลุ่ม พร้อมลิงค์รูปภาพ",
+          "published": "2025-04-08",
+          "views": 1057
+        }
+      ]
+    }
+  }
+}

@@ -7,6 +7,10 @@
 #
 # เปลี่ยนรหัสหรือเพิ่มหมวดใหม่แล้ว อย่าลืมแก้ตัวเลือก "หมวด"
 # ใน admin/config.yml ให้ตรงกันด้วย ไม่งั้น build จะเตือน
+# หัวข้อไหนมี playlists จะมีหน้าของตัวเองที่ /topics/<รหัส>.html
+# พร้อมคลิปจากช่อง ใส่ได้หลายเพลย์ลิสต์ หัวข้อที่ยังไม่มีก็เว้นไว้ก่อนได้
+# รหัสเพลย์ลิสต์คือส่วนที่ขึ้นต้นด้วย PL ในลิงก์หลัง list=
+#
 # ============================================================
 
 title: หัวข้อความรู้ในช่อง
@@ -27,26 +31,39 @@ items:
     name: โลจิสติกส์ & คลังสินค้า
     text: จัดเส้นทางขนส่ง, บริหารสต๊อก, ระบบ WMS ฉบับ SME
     icon: truck
+    playlists:
+      - PLuxjQ9hejxhVa0OsrZsVRjrXhl_gkzqWp
 
   - code: WC-XL
     name: Excel สำหรับงานโรงงาน
     text: สูตร ฟังก์ชัน และเทคนิควิเคราะห์ข้อมูลการผลิตที่ใช้จริงหน้างาน
     icon: sheet
+    playlists:
+      - PLuxjQ9hejxhUngjaVWBVy0AREp8GrV7Rs
+      - PLuxjQ9hejxhV9Fp4GpS0iO_t9UPKBlRdf
+      - PLuxjQ9hejxhVXiDHsutFJlIAB-8Cq6rnf
 
   - code: WC-SIM
     name: FlexSim Simulation
     text: จำลองสายการผลิตและคลังสินค้า ทดลองปรับผังก่อนลงทุนจริง
     icon: network
+    playlists:
+      - PLuxjQ9hejxhXPdKmLAi1ybidbgHsoQSv6
 
   - code: WC-AS
     name: AppSheet สร้างแอปโรงงาน
     text: สร้างแอปเก็บข้อมูลหน้างานเองได้ ไม่ต้องเขียนโค้ด ต่อ Google Sheets ทันที
     icon: mobile
+    playlists:
+      - PLuxjQ9hejxhVv2b7SU9v2GAr3RAHhoSC0
+      - PLuxjQ9hejxhU-jXOA8ODocx5mZIwbvZbw
 
   - code: WC-DX
     name: Digital & AI ในโรงงาน
     text: Google Sheets, Apps Script และ AI ช่วยงานหน้าโรงงาน
     icon: chip
+    playlists:
+      - PLuxjQ9hejxhXrvMGPS9Eypyw_BOLukcIo
 
   - code: WC-TR
     name: วิทยากรฝึกอบรม

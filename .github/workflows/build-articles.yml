@@ -14,6 +14,11 @@ on:
       - 'assets/articles/**'
   workflow_dispatch:
 
+  # ตีหนึ่ง UTC = แปดโมงเช้าบ้านเรา ไปดูว่าช่องมีคลิปใหม่ไหม
+  # ถ้าไม่มีอะไรเปลี่ยน job จะไม่ commit อะไรเลย
+  schedule:
+    - cron: '0 1 * * *'
+
 permissions:
   contents: write
 
@@ -44,6 +49,12 @@ jobs:
         with:
           node-version: '20'
 
+      - name: ดึงรายการคลิปจากเพลย์ลิสต์ในช่อง
+        # ยอมให้ขั้นนี้พลาดได้ ถ้า YouTube ล่มหรือเน็ตสะดุด
+        # ขั้นสร้างเว็บจะใช้รายการเดิมใน _content/youtube.json แทน
+        continue-on-error: true
+        run: node _build/fetch-youtube.js
+
       - name: สร้างหน้าบทความจาก Markdown
         run: node _build/build.js
 
@@ -51,11 +62,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A articles index.html sitemap.xml assets/articles _content/articles _build/optimized-images.json
+          git add -A articles tools topics index.html sitemap.xml assets/articles _content/articles _content/youtube.json _build/optimized-images.json
           if git diff --staged --quiet; then
             echo "ไม่มีอะไรเปลี่ยน ไม่ต้อง commit"
           else
-            git commit -m "ย่อรูปและสร้างหน้าบทความใหม่อัตโนมัติ"
+            git commit -m "สร้างหน้าเว็บใหม่อัตโนมัติ ย่อรูป อัปเดตคลิปจากช่อง"
             git push
             echo "push เรียบร้อย GitHub Pages จะ build ต่อเอง"
           fi
