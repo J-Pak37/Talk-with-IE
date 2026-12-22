@@ -296,19 +296,19 @@
           "id": "ESxUpil8ajg",
           "title": "EP.1 AppSheet Overview | คุยกันก่อนเข้าเนื้อหาพร้อม Introduction เบื้องต้น",
           "published": "2026-12-14",
-          "views": 32
+          "views": 36
         },
         {
           "id": "6zH5UdqsjV0",
           "title": "EP.2 สร้างแอปแรกด้วย AppSheet | ตัวอย่างแอปบันทึกรายจ่าย",
           "published": "2026-12-14",
-          "views": 65
+          "views": 69
         },
         {
           "id": "MAU2AIVVtmE",
           "title": "EP.3 เรียนรู้การจัดการข้อมูลแท็บ Data, Table schema ผ่าน ตัวอย่างแอปบันทึกงานซ่อมรถ",
           "published": "2026-12-14",
-          "views": 44
+          "views": 45
         },
         {
           "id": "YnheAOmffW0",
@@ -320,7 +320,7 @@
           "id": "v8g9BCfETyI",
           "title": "EP.5 เรียนรู้การดึงข้อมูลหลายชีต , การซ่อม/แสดงฟีลด์ตามเงื่อนไข ผ่านตัวอย่างจัดการโปรเจ็กต์",
           "published": "2026-12-14",
-          "views": 18
+          "views": 20
         }
       ]
     },
