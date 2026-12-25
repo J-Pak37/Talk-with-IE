@@ -361,6 +361,9 @@ collections:
                 widget: select
                 required: false
                 options:
+                  - { label: 'แก้วกาแฟ', value: coffee }
+                  - { label: 'หลอดยาแก้ปวด', value: medicine }
+                  - { label: 'คนนั่งโต๊ะ ตาค้าง', value: tired }
                   - { label: 'ฝึกอบรม มอบของ', value: present }
                   - { label: 'ดิจิทัล AI', value: chip }
                   - { label: 'กราฟ แดชบอร์ด', value: chart }

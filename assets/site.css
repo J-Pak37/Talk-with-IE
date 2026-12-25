@@ -206,7 +206,7 @@ footer .mono{font-size:.75rem}
 .shop-card h3{font-size:1.1rem}
 .shop-card p{font-size:.93rem;color:var(--steel)}
 .shop-price{font-size:1.35rem;color:var(--ink);font-weight:700}
-.shop-card .card-icon{width:26px;height:26px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.shop-card .card-icon{width:34px;height:34px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 .shop-btn{
   margin-top:auto;align-self:stretch;text-align:center;
