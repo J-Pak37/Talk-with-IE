@@ -328,6 +328,66 @@ collections:
               - { label: หัวข้อย่อย, name: label, widget: string }
               - { label: ค่า, name: value, widget: string }
 
+  # ---------- IE SHOP ----------
+  - name: shop
+    label: IE SHOP
+    files:
+      - name: page
+        label: หน้ารับการสนับสนุน
+        file: _content/shop.yml
+        description: >-
+          ลิงก์รับเงินสร้างที่ dashboard.stripe.com เมนู Payment links
+          แล้วก๊อป URL ที่ขึ้นต้นด้วย buy.stripe.com มาวางในช่อง "ลิงก์จ่ายเงิน"
+          รายการไหนยังไม่ใส่ลิงก์ จะยังไม่ขึ้นบนเว็บ
+          ห้ามเอากุญแจที่ขึ้นต้นด้วย sk_ มาใส่ที่นี่เด็ดขาด เพราะรีโพนี้เป็นสาธารณะ
+        fields:
+          - { label: เปิดหน้านี้, name: enabled, widget: boolean, default: true }
+          - { label: ชื่อร้าน, name: title, widget: string }
+          - { label: ป้ายมุมขวา, name: label, widget: string, required: false }
+          - { label: คำนำ, name: lead, widget: text }
+          - { label: หมายเหตุใต้ปุ่ม, name: note, widget: text, required: false }
+          - label: รายการสนับสนุน
+            name: items
+            widget: list
+            label_singular: รายการ
+            summary: '{{fields.title}}  {{fields.price_text}}'
+            fields:
+              - { label: แสดงรายการนี้, name: enabled, widget: boolean, default: true }
+              - { label: ชื่อรายการ, name: title, widget: string }
+              - { label: ราคาที่แสดง, name: price_text, widget: string, hint: 'ข้อความที่คนเห็น เช่น 60 บาท หรือ ตามสะดวก ราคาจริงตั้งที่ Stripe' }
+              - { label: คำอธิบายสั้น, name: text, widget: text }
+              - label: ไอคอน
+                name: icon
+                widget: select
+                required: false
+                options:
+                  - { label: 'ฝึกอบรม มอบของ', value: present }
+                  - { label: 'ดิจิทัล AI', value: chip }
+                  - { label: 'กราฟ แดชบอร์ด', value: chart }
+                  - { label: 'กล่องพัสดุ', value: box3d }
+                  - { label: 'ขายหน้าร้าน POS', value: pos }
+                  - { label: 'เฟือง ตั้งค่า', value: gear }
+              - label: ลิงก์จ่ายเงิน
+                name: link
+                widget: string
+                required: false
+                pattern: ['^$|^https://(buy\.stripe\.com|donate\.stripe\.com)/.+', 'ต้องเป็นลิงก์ที่ขึ้นต้นด้วย https://buy.stripe.com/ เท่านั้น']
+                hint: >-
+                  ก๊อปมาจาก Stripe เมนู Payment links · ปล่อยว่างไว้ได้ รายการนั้นจะยังไม่ขึ้นเว็บ
+          - label: เงื่อนไขและการคืนเงิน
+            name: policy
+            widget: object
+            collapsed: false
+            hint: >-
+              Stripe บังคับให้เว็บมีส่วนนี้ก่อนปล่อยให้รับเงินจริง
+              ข้อความผูกพันกับผู้จ่ายเงิน อ่านให้ดีก่อนบันทึก
+            fields:
+              - { label: ผู้รับเงิน, name: seller, widget: string }
+              - { label: รับเงินเพื่ออะไร, name: what, widget: text }
+              - { label: ได้อะไรกลับ เมื่อไร, name: delivery, widget: text }
+              - { label: ขอคืนเงินได้ไหม, name: refund, widget: text }
+              - { label: ติดต่อ, name: contact, widget: text }
+
   - name: articles
     label: บทความ
     label_singular: บทความ

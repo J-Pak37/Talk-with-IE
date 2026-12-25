@@ -193,3 +193,35 @@ footer .mono{font-size:.75rem}
 .vid h4 a{color:var(--ink);text-decoration:none}
 .vid h4 a:hover,.vid h4 a:focus-visible{color:var(--blueprint);text-decoration:underline}
 .vid-meta{font-size:.75rem;color:var(--steel)}
+
+/* ============================================================
+   IE SHOP — การ์ดรับการสนับสนุน
+   ปุ่มพาไปหน้าจ่ายเงินที่ Stripe โฮสต์ให้ เว็บนี้ไม่แตะเลขบัตรใคร
+   ============================================================ */
+.shop-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px}
+.shop-card{
+  background:var(--card);border:2px solid var(--ink);padding:24px 22px 22px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+}
+.shop-card h3{font-size:1.1rem}
+.shop-card p{font-size:.93rem;color:var(--steel)}
+.shop-price{font-size:1.35rem;color:var(--ink);font-weight:700}
+.shop-card .card-icon{width:26px;height:26px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.shop-btn{
+  margin-top:auto;align-self:stretch;text-align:center;
+  background:var(--safety);color:var(--ink);font-weight:700;
+  border:2px solid var(--ink);padding:11px 16px;text-decoration:none;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s, box-shadow .15s;
+}
+.shop-btn:hover,.shop-btn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+
+.shop-note{margin-top:22px;font-size:.88rem;color:var(--steel);max-width:62ch}
+
+.shop-policy{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px 26px;max-width:80ch}
+.shop-policy dt{font-weight:700;font-size:.95rem}
+.shop-policy dd{color:var(--steel);font-size:.95rem}
+@media(max-width:620px){
+  .shop-policy{grid-template-columns:1fr;gap:4px 0}
+  .shop-policy dd{margin-bottom:14px}
+}

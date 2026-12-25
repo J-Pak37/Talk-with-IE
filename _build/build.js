@@ -66,6 +66,17 @@ const topicPlaylists = t => (t.playlists || [])
 
 const countVideos = t => topicPlaylists(t).reduce((n, p) => n + p.videos.length, 0);
 
+/* IE SHOP — ลิงก์รับเงินสร้างจากแดชบอร์ด Stripe แล้วเอามาวางใน _content/shop.yml
+   เว็บนี้เป็นไฟล์นิ่งล้วน ไม่มีที่วางกุญแจลับ จึงให้ Stripe โฮสต์หน้าจ่ายเงินเอง */
+const SHOP = (() => {
+  const p = path.join(ROOT, '_content', 'shop.yml');
+  return fs.existsSync(p) ? readContent('shop.yml') : { enabled: false };
+})();
+
+/** รายการที่เปิดไว้และมีลิงก์จ่ายเงินแล้วเท่านั้น ที่เหลือยังไม่ขึ้นเว็บ */
+const shopItems = () => (SHOP.items || [])
+  .filter(it => it && it.enabled !== false && String(it.link || '').trim());
+
 const TH_MONTH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.',
                   'ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
@@ -249,7 +260,8 @@ function siteHeader(prefix) {
     <ul class="nav-links" id="navLinks">
       <li><a href="${prefix}articles/index.html">บทความ</a></li>
       <li><a href="${prefix}index.html#tools">เครื่องมือฟรี</a></li>
-      <li><a href="${prefix}index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="${prefix}index.html#topics">หัวข้อความรู้</a></li>${SHOP.enabled ? `
+      <li><a href="${prefix}shop/index.html">${esc(SHOP.title || 'IE SHOP')}</a></li>` : ''}
       <li><a href="${prefix}index.html#contact">ติดต่อ</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" type="button"
@@ -535,7 +547,8 @@ function writeSitemap(articles) {
     { loc: SITE.base + 'tools/', freq: 'weekly', pri: '0.9' },
     { loc: SITE.base + 'tools/vrp-solver.html', freq: 'monthly', pri: '0.8' },
     { loc: SITE.base + 'tools/cargo-loader.html', freq: 'monthly', pri: '0.8' }
-  ].concat(TOPIC_ITEMS.map(t => ({
+  ].concat(SHOP.enabled ? [{ loc: SITE.base + 'shop/', freq: 'monthly', pri: '0.8' }] : [])
+   .concat(TOPIC_ITEMS.map(t => ({
     loc: SITE.base + 'topics/' + t.code + '.html', freq: 'weekly', pri: '0.8'
   })))
    .concat(articles.map(a => ({ loc: a.url, freq: 'monthly', pri: '0.7', mod: a.updated || a.date })));
@@ -815,6 +828,89 @@ var GROUP_NAMES = ${JSON.stringify(Object.fromEntries(groups.map(g => [g.code, g
   fromUrl();
 })();
 </script>
+` + siteFooter('../');
+}
+
+/* ---------------------------------------------------------- IE SHOP */
+
+/** หน้ารับการสนับสนุน ปุ่มพาไปหน้าจ่ายเงินที่ Stripe โฮสต์ให้
+    เว็บนี้จึงไม่เคยแตะเลขบัตรของใคร และไม่ต้องมีหลังบ้าน */
+function shopPage() {
+  const items = shopItems();
+  const pol = SHOP.policy || {};
+
+  const cards = items.map(it => {
+    const icon = ICONS[it.icon]
+      ? `\n          <svg class="card-icon" viewBox="0 0 24 24">${ICONS[it.icon]}</svg>`
+      : '';
+    return `        <li class="shop-card">${icon}
+          <h3>${esc(it.title)}</h3>
+          <p class="shop-price mono">${esc(it.price_text || '')}</p>
+          <p>${esc(it.text || '')}</p>
+          <a class="shop-btn" href="${esc(it.link)}" target="_blank" rel="noopener">
+            สนับสนุน${it.price_text ? ' · ' + esc(it.price_text) : ''} &rarr;</a>
+        </li>`;
+  }).join('\n');
+
+  /* ยังไม่ได้เอาลิงก์จาก Stripe มาใส่ บอกไปตรง ๆ ดีกว่าโชว์ปุ่มที่กดแล้วไม่ไปไหน */
+  const body = items.length
+    ? `      <ul class="shop-grid">\n${cards}\n      </ul>`
+    : `      <p class="lead-sm">ยังไม่เปิดรับการสนับสนุน · กำลังตั้งค่าช่องทางจ่ายเงินอยู่
+        ระหว่างนี้ติดตามช่องทาง <a href="${SITE.youtube}" target="_blank" rel="noopener">YouTube</a>
+        ก็เป็นกำลังใจให้กันได้แล้ว</p>`;
+
+  const row = (head, text) => text
+    ? `        <dt>${esc(head)}</dt>\n        <dd>${esc(text)}</dd>`
+    : '';
+
+  const policy = [
+    row('ผู้รับเงิน', pol.seller),
+    row('รับเงินเพื่ออะไร', pol.what),
+    row('ได้อะไรกลับ เมื่อไร', pol.delivery),
+    row('ขอคืนเงินได้ไหม', pol.refund),
+    row('ติดต่อ', pol.contact)
+  ].filter(Boolean).join('\n');
+
+  return head({
+    title: `${SHOP.title || 'IE SHOP'} — สนับสนุนช่อง | ${SITE.name}`,
+    desc: String(SHOP.lead || '').replace(/\s+/g, ' ').trim().slice(0, 155),
+    url: SITE.base + 'shop/',
+    prefix: '../',
+    extraMeta: '<meta property="og:type" content="website">\n'
+  }) + siteHeader('../') + `
+<main>
+  <section class="topic-intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>${esc(SHOP.title || 'IE SHOP')}</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">${esc(SHOP.label || '')}</span>
+      </div>
+      <p class="lead-sm">${esc(String(SHOP.lead || '').trim())}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+${body}
+${SHOP.note ? `      <p class="shop-note">${esc(String(SHOP.note).trim())}</p>` : ''}
+    </div>
+  </section>
+${policy ? `
+  <section id="policy">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>เงื่อนไขและการคืนเงิน</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">TERMS</span>
+      </div>
+      <dl class="shop-policy">
+${policy}
+      </dl>
+    </div>
+  </section>
+` : ''}
+</main>
 ` + siteFooter('../');
 }
 
@@ -1119,7 +1215,7 @@ function main() {
 
   const files = fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.md')).sort();
   const articles = [];
-  const imageWarnings = [];
+  const warnings = [];
   let skipped = 0;
 
   for (const f of files) {
@@ -1140,11 +1236,11 @@ function main() {
 
     const slug = f.replace(/\.md$/, '');
     const { html, heads } = postProcess(fixPaths(marked.parse(body)));
-    imageWarnings.push(...checkImages(html, f));
+    warnings.push(...checkImages(html, f));
     if (meta.cover) {
       const cp = path.join(ROOT, decodeURIComponent(coverPath(meta.cover)));
       if (!fs.existsSync(cp)) {
-        imageWarnings.push(`    ! ${f}: ไม่พบไฟล์รูปปก ${coverPath(meta.cover)}`);
+        warnings.push(`    ! ${f}: ไม่พบไฟล์รูปปก ${coverPath(meta.cover)}`);
       }
     }
 
@@ -1182,12 +1278,26 @@ function main() {
     console.log(`  + topics/${t.code}.html  (${m} บทความ, ${n} คลิป)`);
   }
 
+  /* หน้ารับการสนับสนุน */
+  if (SHOP.enabled) {
+    const shopDir = path.join(ROOT, 'shop');
+    fs.mkdirSync(shopDir, { recursive: true });
+    fs.writeFileSync(path.join(shopDir, 'index.html'), shopPage(), 'utf8');
+
+    const live = shopItems().length;
+    const total = (SHOP.items || []).filter(it => it && it.enabled !== false).length;
+    console.log(`  + shop/index.html  (${live} จาก ${total} รายการมีลิงก์จ่ายเงินแล้ว)`);
+    if (live < total) {
+      warnings.push(`    ! _content/shop.yml: ยังไม่ได้ใส่ลิงก์ Stripe อีก ${total - live} รายการ จึงยังไม่ขึ้นบนเว็บ`);
+    }
+  }
+
   writeSitemap(articles);
   buildHome(articles);
 
-  if (imageWarnings.length) {
-    console.log('\nเรื่องที่ควรแก้เกี่ยวกับรูป');
-    imageWarnings.forEach(w => console.log(w));
+  if (warnings.length) {
+    console.log('\nเรื่องที่ควรแก้');
+    warnings.forEach(w => console.log(w));
   }
 
   checkAdminCategories();

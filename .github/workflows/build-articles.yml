@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A articles tools topics index.html sitemap.xml assets/articles _content/articles _content/youtube.json _build/optimized-images.json
+          git add -A articles tools topics shop index.html sitemap.xml assets/articles _content/articles _content/youtube.json _build/optimized-images.json
           if git diff --staged --quiet; then
             echo "ไม่มีอะไรเปลี่ยน ไม่ต้อง commit"
           else
