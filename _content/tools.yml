@@ -83,7 +83,7 @@ groups:
     icon: stock
     image: ''
     image_alt: ''
-    featured: true
+    featured: false
   - enabled: true
     title: My POS With Inventory
     text: คิดเงินหน้าร้านพร้อมตัดสต๊อกคลังสินค้าแบบเรียลไทม์ในแอปเดียว
@@ -119,6 +119,22 @@ groups:
     icon: chart
     image: /assets/tools/forecast-cost.png
     image_alt: กราฟเทียบยอดขายจริงกับค่าพยากรณ์ของวิธีที่ถูกที่สุดและวิธีที่แม่นที่สุด
+    featured: true
+- enabled: true
+  title: คุณภาพและระบบ ISO
+  label: 'FORM: IE-QC / REV.01'
+  code: QC
+  code_suffix: ''
+  items:
+  - enabled: true
+    title: QualiSphere — ระบบบริหารคุณภาพ
+    text: ระบบตัวอย่างงาน QC ครบวงจร บันทึกผลตรวจ IQC/IPQC/OQC วิเคราะห์ด้วย 7 QC Tools ครบทั้งเจ็ด คุมเอกสารและติดตาม NCR/CAR จนปิดงาน
+    link: https://qualisphere.talkwithie.com/
+    status: ready
+    status_text: ● เปิดให้ทดลองใช้
+    icon: qc
+    image: /assets/tools/qualisphere.png
+    image_alt: หน้าภาพรวมคุณภาพของ QualiSphere มีตัวเลขผ่านเกณฑ์ ชิ้นไม่ผ่าน และกราฟพาเรโตของเสียแยกตามประเภท
     featured: true
 - enabled: true
   title: งานสำนักงาน

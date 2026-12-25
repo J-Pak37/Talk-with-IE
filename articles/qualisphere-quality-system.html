@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว | คุยกับไออี</title>
+<meta name="description" content="ระบบตัวอย่างงานคุณภาพที่ต่อตั้งแต่ใบตรวจ ไปจนถึง 7 QC Tools เอกสาร ISO และ NCR/CAR ไว้ในเส้นเดียวกัน เปิดจากเบราว์เซอร์ได้เลย ข้อมูลอยู่ในเครื่องคุณเอง">
+<link rel="canonical" href="https://talkwithie.com/articles/qualisphere-quality-system.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="theme-color" content="#1B2A38">
+
+<!-- Open Graph (Facebook / LINE) -->
+<meta property="og:site_name" content="คุยกับไออี">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="https://talkwithie.com/articles/qualisphere-quality-system.html">
+<meta property="og:title" content="QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว | คุยกับไออี">
+<meta property="og:description" content="ระบบตัวอย่างงานคุณภาพที่ต่อตั้งแต่ใบตรวจ ไปจนถึง 7 QC Tools เอกสาร ISO และ NCR/CAR ไว้ในเส้นเดียวกัน เปิดจากเบราว์เซอร์ได้เลย ข้อมูลอยู่ในเครื่องคุณเอง">
+<meta property="og:image" content="https://talkwithie.com/assets/tools/qualisphere.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว | คุยกับไออี">
+<meta name="twitter:description" content="ระบบตัวอย่างงานคุณภาพที่ต่อตั้งแต่ใบตรวจ ไปจนถึง 7 QC Tools เอกสาร ISO และ NCR/CAR ไว้ในเส้นเดียวกัน เปิดจากเบราว์เซอร์ได้เลย ข้อมูลอยู่ในเครื่องคุณเอง">
+<meta name="twitter:image" content="https://talkwithie.com/assets/tools/qualisphere.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="ควบคุมคุณภาพ">
+<meta property="article:tag" content="QC">
+<meta property="article:tag" content="SPC">
+<meta property="article:tag" content="7 QC Tools">
+<meta property="article:tag" content="ISO 9001">
+<meta property="article:tag" content="NCR">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว",
+  "description": "ระบบตัวอย่างงานคุณภาพที่ต่อตั้งแต่ใบตรวจ ไปจนถึง 7 QC Tools เอกสาร ISO และ NCR/CAR ไว้ในเส้นเดียวกัน เปิดจากเบราว์เซอร์ได้เลย ข้อมูลอยู่ในเครื่องคุณเอง",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "image": "https://talkwithie.com/assets/tools/qualisphere.png",
+  "articleSection": "ควบคุมคุณภาพ",
+  "inLanguage": "th-TH",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://talkwithie.com/articles/qualisphere-quality-system.html"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "คุยกับไออี",
+    "url": "https://talkwithie.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://talkwithie.com/assets/icon-512.png"
+    }
+  }
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RVZV0NLMB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2RVZV0NLMB');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">IE</span> คุยกับไออี
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../articles/index.html">บทความ</a></li>
+      <li><a href="../index.html#tools">เครื่องมือฟรี</a></li>
+      <li><a href="../index.html#topics">หัวข้อความรู้</a></li>
+      <li><a href="../index.html#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="เส้นทาง">
+      <a href="../index.html">หน้าแรก</a><span>/</span><a href="index.html">บทความ</a><span>/</span><a href="index.html?cat=WC-QC">ควบคุมคุณภาพ</a>
+    </nav>
+
+    <article>
+      <div class="art-head">
+        <a class="cat-tag" href="index.html?cat=WC-QC">WC-QC · ควบคุมคุณภาพ</a>
+        <h1>QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว</h1>
+        <p class="lead">ระบบตัวอย่างงานคุณภาพที่ต่อตั้งแต่ใบตรวจ ไปจนถึง 7 QC Tools เอกสาร ISO และ NCR/CAR ไว้ในเส้นเดียวกัน เปิดจากเบราว์เซอร์ได้เลย ข้อมูลอยู่ในเครื่องคุณเอง</p>
+        <div class="art-meta">
+          <time datetime="2026-12-25">25 ธ.ค. 2569</time>
+          <span>อ่าน 16 นาที</span>
+          <span>WC-QC · ควบคุมคุณภาพ</span>
+        </div>
+      </div>
+
+      <figure class="art-cover">
+        <img src="../assets/tools/qualisphere.png" alt="QualiSphere — ลองระบบ QC ทั้งระบบโดยไม่ต้องลงอะไรสักตัว" loading="eager" decoding="async">
+      </figure>
+
+      <nav class="toc" aria-label="สารบัญ">
+        <span class="mono">สารบัญ</span>
+        <ol>
+          <li><a href="#h-1">เปิดมาเจออะไรก่อน</a></li>
+          <li><a href="#h-2">สามงานที่ต่อกันเป็นเส้นเดียว</a></li>
+          <li><a href="#h-3">ด้าน ISO ที่ต่ออยู่ในระบบเดียวกัน</a></li>
+          <li><a href="#h-4">&amp;quot;ผู้ช่วยคุณภาพ&amp;quot; คืออะไรกันแน่</a></li>
+          <li><a href="#h-5">ข้อมูลอยู่ที่ไหน — ตรวจแล้ว</a></li>
+          <li><a href="#h-6">ข้อจำกัดที่ต้องรู้ก่อนเอาไปใช้จริง</a></li>
+          <li><a href="#h-7">เริ่มยังไงดี</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+<p>ปัญหาของงาน QC ในโรงงานส่วนใหญ่ ไม่ใช่ว่าไม่มีข้อมูล แต่คือข้อมูลมันขาดเป็นท่อน</p>
+<p>ใบตรวจอยู่ในแฟ้มหน้าไลน์ ค่าที่วัดได้อยู่ในไฟล์ Excel ของหัวหน้ากะ ใบ NCR อยู่ในแฟ้มอีกเล่มที่ห้อง QA ส่วนเอกสาร WI ฉบับล่าสุดอยู่ในเมลของใครสักคน พอผู้ตรวจ ISO ถามว่า &quot;ของเสียล็อตนี้ แก้ไขแล้วทวนสอบหรือยัง&quot; ต้องเดินไล่ถามสามคนกว่าจะตอบได้</p>
+<p><strong>QualiSphere</strong> เป็นระบบตัวอย่างที่ลองต่อท่อนพวกนี้เข้าด้วยกัน ตั้งแต่บันทึกผลตรวจ ไปจนถึงปิดใบ NCR โดยที่ทุกขั้นอ้างถึงกันได้</p>
+<p><a href="https://qualisphere.talkwithie.com/">ทดลองใช้ QualiSphere ฟรี →</a></p>
+<p>เปิดจากเบราว์เซอร์ได้เลย ไม่ต้องสมัครสมาชิก ไม่ต้องติดตั้ง เปิดในมือถือก็ได้</p>
+<h2 id="h-1">เปิดมาเจออะไรก่อน</h2>
+<p>ครั้งแรกที่เปิด ระบบจะถามว่าจะ <strong>ดูชุดสาธิตก่อน</strong> หรือ <strong>ล้างแล้วเริ่มข้อมูลของฉัน</strong></p>
+<p>แนะนำให้กดดูชุดสาธิตก่อน เพราะในนั้นมีของครบแล้ว — เอกสาร 12 ฉบับ แผนตรวจ 6 งาน ใบ NCR 34 ใบ และใบตรวจสินค้า 22 ใบ รวม 830 ชิ้นที่ตรวจ ทำให้เห็นภาพว่าเมื่อข้อมูลเต็มระบบแล้วหน้าตาเป็นยังไง ค่อยกดล้างเริ่มใหม่ทีหลังได้ที่เมนู จัดการข้อมูล</p>
+<p>หน้าแรกคือ <strong>ภาพรวมคุณภาพ</strong> สรุปให้สี่ตัวเลข ผ่านเกณฑ์กี่เปอร์เซ็นต์ ชิ้นไม่ผ่านกี่เปอร์เซ็นต์ และที่สำคัญที่สุดคือ <strong>&quot;ไม่ผ่านและยังไม่มี NCR&quot;</strong></p>
+<p>ตัวเลขสุดท้ายนี่แหละที่ระบบกระดาษมองไม่เห็น มันคือจำนวนใบตรวจที่ตัดสินว่าไม่ผ่านไปแล้ว แต่ยังไม่มีใครเปิดใบแก้ไข ในชุดสาธิตค้างอยู่ 5 ใบ</p>
+<h2 id="h-2">สามงานที่ต่อกันเป็นเส้นเดียว</h2>
+<h3>หนึ่ง เก็บข้อมูลให้ตรงจุดตรวจ</h3>
+<p>เมนู <strong>ตรวจสินค้า</strong> แยกจุดตรวจเป็น IQC (รับเข้า) IPQC (ระหว่างผลิต) และ OQC (ก่อนส่งออก) ตามที่ใช้กันจริง แต่ละใบผูกกับสินค้าและเลขล็อต กรองตามช่วงเวลาและจุดตรวจได้</p>
+<p>คู่กันคือ <strong>สอบเทียบเครื่องมือ</strong> ทะเบียนเครื่องมือวัดพร้อมวันสอบเทียบครั้งถัดไป ระบบแยกสถานะให้เป็น พร้อมใช้ / ใกล้ครบกำหนด / เลยกำหนด / งดใช้</p>
+<p>เรื่องนี้สำคัญกว่าที่คิด เพราะถ้าไมโครมิเตอร์เลยกำหนดสอบเทียบไปแล้วสองเดือน ค่าที่วัดมาทั้งหมดในช่วงนั้นก็เถียงไม่ขึ้น ในชุดสาธิตมีเครื่องมืออยู่ 4 ตัว และตั้งใจให้เลยกำหนดไว้หนึ่งตัวเพื่อให้เห็นว่าระบบเตือนยังไง</p>
+<h3>สอง วิเคราะห์ด้วยเครื่องมือที่เรียนมา</h3>
+<p>เมนู <strong>SPC และ 7 QC Tools</strong> มีครบทั้งเจ็ดตัวตามฉบับ Ishikawa — แผนภูมิควบคุม ใบตรวจนับ พาเรโต ฮิสโตแกรม แผนภาพกระจาย จำแนกกลุ่ม และผังก้างปลา</p>
+<p><img loading="lazy" decoding="async" src="../assets/articles/qualisphere-spc.jpg" alt="แผนภูมิควบคุม I-MR ของ QualiSphere แสดงเส้น UCL CL LCL และจุดที่เกินขีดควบคุมเป็นสีแดง พร้อมค่า Cp 1.198 และ Cpk 0.963"></p>
+<p>ข้อดีคือมันไม่ได้ให้กรอกข้อมูลใหม่ แต่ดึงค่าที่วัดไว้ในใบตรวจมาใช้เลย เลือกชุดข้อมูลแล้วได้แผนภูมิ I-MR พร้อมเส้น UCL/CL/LCL และ Cp/Cpk ทันที</p>
+<p>ที่ผมชอบคือ<strong>ตรงที่มันไม่ยอมให้คุณเชื่อตัวเลขง่าย ๆ</strong> ใต้ค่า Cp/Cpk มีบรรทัดเตือนไว้ชัดว่า ขีดควบคุมคำนวณจากข้อมูลที่เลือก ใช้สำรวจเบื้องต้นเท่านั้น ให้ตรวจสอบความเสถียร ความเป็นอิสระ และการแจกแจงก่อนเอา Cp/Cpk ไปตัดสินใจ</p>
+<p>นี่คือจุดที่โปรแกรมทั่วไปชอบข้าม ในชุดสาธิตเอง Cpk อ่านได้ 0.963 ซึ่งดูเหมือนเกือบผ่านเกณฑ์ 1.00 แต่ในแผนภูมิเดียวกันมีจุดเกินขีดควบคุมอยู่ 1 จุด แปลว่ากระบวนการยังไม่นิ่ง — ค่าความสามารถที่คำนวณจากกระบวนการที่ยังไม่นิ่ง ยังเอาไปสัญญากับลูกค้าไม่ได้ ต้องตามหาสาเหตุของจุดนั้นให้จบก่อน</p>
+<h3>สาม ตามสาเหตุจนปิดงาน</h3>
+<p>เลือกแท็บ <strong>ผังก้างปลา</strong> แล้วเลือกใบ NCR ระบบจะวาดผังก้างปลาตาม 6M ให้อัตโนมัติ — คน เครื่องจักร วัตถุดิบ วิธีการ การวัด สภาพแวดล้อม ก้างหลักละ 4 ก้างย่อย</p>
+<p><img loading="lazy" decoding="async" src="../assets/articles/qualisphere-fishbone.jpg" alt="ผังก้างปลาของ QualiSphere วาดอัตโนมัติจากใบ NCR แยกสาเหตุตาม 6M หกด้าน ด้านละสี่ก้างย่อย"></p>
+<p>และมีบรรทัดเตือนไว้อีกเหมือนกันว่า สิ่งที่กรอกลงไปคือ<strong>สมมติฐานเพื่อทดสอบ ยังไม่ถือเป็นสาเหตุที่ยืนยันแล้ว</strong> — ตรงนี้ถูกต้องตามหลัก คนทำ RCA พลาดกันบ่อยเพราะเขียนก้างปลาเสร็จแล้วหยิบก้างที่ดูน่าจะใช่ที่สุดมาเป็นคำตอบเลย ทั้งที่ยังไม่ได้ไปพิสูจน์ที่หน้างาน</p>
+<p>จากนั้นไปต่อที่ <strong>NCR / CAR</strong> ซึ่งไล่สถานะเป็น เปิดประเด็น → กำลังแก้ไข → รอทวนสอบ → ปิดแล้ว พร้อมธงเกินกำหนด</p>
+<p>ขั้น &quot;รอทวนสอบ&quot; คือขั้นที่ระบบกระดาษมักหายไป ใบ NCR ถูกเซ็นปิดตอนที่แก้เสร็จ แต่ไม่มีใครกลับไปดูว่าของล็อตถัดไปยังเป็นเหมือนเดิมไหม</p>
+<h2 id="h-3">ด้าน ISO ที่ต่ออยู่ในระบบเดียวกัน</h2>
+<p><strong>ควบคุมเอกสาร</strong> คือทะเบียนเอกสารพร้อมเลขที่ตามแบบที่ใช้กันจริง — QP สำหรับระเบียบปฏิบัติ WI สำหรับวิธีปฏิบัติงาน FM สำหรับแบบฟอร์ม มีเลขฉบับแก้ไข (R1) ผู้รับผิดชอบ วันทบทวน และสถานะ ฉบับร่าง / รออนุมัติ / ประกาศใช้</p>
+<p><strong>ตรวจประเมินภายใน</strong> เก็บแผนตรวจเป็นงาน ๆ ไล่สถานะ วางแผน → กำลังตรวจ → ตรวจเสร็จ และข้อค้นพบจากการตรวจก็เปิดเป็น NCR ต่อได้เลย</p>
+<p><strong>ต้นทุน COPQ</strong> เป็นเมนูที่โรงงานไทยมีน้อยที่สุด แต่ใช้คุยกับผู้บริหารได้ดีที่สุด มันแปลงของเสียเป็นเงิน แยกเป็นความเสียหายภายใน (งานทิ้ง แก้ไขชิ้นงาน) กับภายนอก (รับคืนสินค้า เคลมประกัน)</p>
+<p>ในชุดสาธิต COPQ รวม 5,430 บาท แบ่งเป็นภายใน 47.5% ภายนอก 52.5% — ตัวเลขนี้เล่าเรื่องได้ทันที ว่าของเสียเกินครึ่งหลุดไปถึงมือลูกค้าแล้วค่อยรู้ ซึ่งแพงกว่าและเสียชื่อกว่าการจับได้ตั้งแต่ในโรงงาน</p>
+<h2 id="h-4">&quot;ผู้ช่วยคุณภาพ&quot; คืออะไรกันแน่</h2>
+<p>เมนูบนสุดชื่อผู้ช่วยคุณภาพ มีสี่โหมด — ค้นเอกสาร วิเคราะห์สาเหตุ ตรวจหลักฐาน ISO และแนวโน้มกับปัญหาซ้ำ</p>
+<p>ขอบอกให้ชัดเพราะชื่ออาจทำให้เข้าใจผิด <strong>นี่ไม่ใช่ AI ที่ส่งข้อมูลออกไปข้างนอก</strong> ระบบเขียนบอกไว้ตรง ๆ เองว่าประมวลผลในเบราว์เซอร์ และค้นจากชื่อ รหัส กับข้อความที่บันทึกไว้ในระบบเท่านั้น เฉพาะเอกสารฉบับที่ประกาศใช้ ไม่ได้ไปอ่านไฟล์ในลิงก์ภายนอก</p>
+<p>พูดง่าย ๆ คือมันเป็นตัวค้นและตัวสรุปที่ฉลาดขึ้นมาหน่อย ทำงานบนข้อมูลที่คุณมีอยู่ในเครื่อง ซึ่งผมว่าเป็นข้อดี เพราะงานคุณภาพมีทั้งข้อมูลลูกค้าและข้อมูลของเสียที่หลายโรงงานไม่อยากให้หลุดออกไปไหน</p>
+<h2 id="h-5">ข้อมูลอยู่ที่ไหน — ตรวจแล้ว</h2>
+<p>ระบบอ้างว่าทุกอย่างเก็บในเบราว์เซอร์ของผู้ใช้เอง ผมลองเปิดดูคำขอเครือข่ายที่หน้าเว็บยิงออกไปจริง ๆ ได้ทั้งหมด <strong>3 คำขอ</strong> ไปที่โดเมนของตัวเอง กับตัวนับสถิติของ Cloudflare เท่านั้น ไม่มีการส่งข้อมูลงานคุณภาพออกไปที่ไหน และข้อมูลสาธิตทั้งชุดอยู่ในที่เก็บของเบราว์เซอร์จริง ขนาดประมาณ 31 กิโลไบต์</p>
+<p><strong>แต่ข้อดีข้อนี้มีราคาที่ต้องจ่าย</strong> ถ้าล้างประวัติเบราว์เซอร์ หรือเปิดในโหมดไม่ระบุตัวตน ข้อมูลหายถาวร และเปิดจากคอมเครื่องอื่นจะไม่เห็นของเดิม</p>
+<p>ระบบเลยมีเมนู จัดการข้อมูล ให้ <strong>สำรองเป็นไฟล์ JSON</strong> แล้วนำเข้ากลับมาได้ ถ้าจะใช้จริงจังแม้แต่ในระดับทดลอง ให้ติดนิสัยกดสำรองทุกครั้งก่อนปิด</p>
+<h2 id="h-6">ข้อจำกัดที่ต้องรู้ก่อนเอาไปใช้จริง</h2>
+<p>พูดกันตรง ๆ ตามที่ชื่อเวอร์ชันบอกไว้แล้วว่าเป็นเดโม่</p>
+<p><strong>หนึ่ง คนเดียวเครื่องเดียว</strong> ข้อมูลอยู่ในเบราว์เซอร์เครื่องนั้น ไม่มีฐานข้อมูลกลาง หัวหน้ากะกับ QA จึงไม่เห็นข้อมูลชุดเดียวกัน ระบบคุณภาพของจริงที่หลายคนใช้พร้อมกันต้องมีเซิร์ฟเวอร์</p>
+<p><strong>สอง มีทะเบียนครบ ไม่เท่ากับผ่าน ISO</strong> ระบบนี้จำลองโครงของ ISO 9001 ได้ดี แต่ผู้ตรวจดูหลักฐานว่าทำจริงตามที่เขียน ไม่ได้ดูแค่ว่ามีช่องให้กรอก</p>
+<p><strong>สาม Cp/Cpk จากข้อมูล 30 ค่าเป็นค่าประมาณ</strong> ใช้ส่องดูแนวโน้มได้ แต่ยังไม่ควรเอาไปเป็นตัวเลขสัญญากับลูกค้า ซึ่งตัวระบบก็เตือนไว้เองแล้ว</p>
+<p>เอาเข้าจริง ข้อจำกัดเหล่านี้ไม่ได้ทำให้มันไร้ประโยชน์เลย มันเหมาะมากกับสามอย่าง — <strong>ใช้สอน</strong> ให้คนเห็นว่างานคุณภาพทั้งเส้นต่อกันยังไง <strong>ใช้ลองของ</strong> ก่อนตัดสินใจซื้อระบบจริงว่าทีมเราต้องการฟังก์ชันไหนบ้าง และ <strong>ใช้วางโครง</strong> ว่าถ้าจะทำระบบของตัวเองควรมีทะเบียนอะไรบ้าง</p>
+<h2 id="h-7">เริ่มยังไงดี</h2>
+<p>ถ้าเพิ่งเคยเจอเครื่องมือพวกนี้ครั้งแรก อ่าน <a href="qc-7-tools.html">QC 7 Tools ใช้จริงหน้างานได้แค่ไหน</a> ก่อนจะได้รู้ว่าควรหยิบตัวไหนขึ้นมาใช้ก่อน แล้วค่อยเข้าไปกดเล่นตามในระบบ</p>
+<p>ถ้าคุ้นอยู่แล้ว ลองไล่ตามนี้ดู</p>
+<ol>
+<li>เปิดด้วยชุดสาธิต ดูหน้าภาพรวมว่าตัวเลขไหนแดง</li>
+<li>ไปที่ SPC เลือกแผนภูมิควบคุม หาจุดที่เกินขีด</li>
+<li>กดไปที่ใบ NCR ที่เกี่ยวข้อง แล้วลองวาดก้างปลาหาสาเหตุ</li>
+<li>กลับมาที่ จัดการข้อมูล กดล้าง แล้วเริ่มกรอกของจริงจากไลน์ตัวเอง</li>
+<li>กดสำรอง JSON เก็บไว้ก่อนปิดทุกครั้ง</li>
+</ol>
+<p>ลองแล้วติดตรงไหนหรืออยากให้เพิ่มอะไร ในระบบมีปุ่มส่งความคิดเห็นถึงทีมพัฒนาอยู่มุมขวาล่างทุกหน้า</p>
+<p><a href="https://qualisphere.talkwithie.com/">ทดลองใช้ QualiSphere ฟรี →</a></p>
+
+      </div>
+    </article>
+
+    <div class="yt-cta">
+      <div style="flex:1;min-width:240px">
+        <h3>อยากดูแบบเห็นภาพ ลงมือทำตามได้</h3>
+        <p>เรื่องนี้มีคลิปอธิบายทีละขั้นในช่อง คุยกับไออี ดูฟรีทั้งช่อง</p>
+      </div>
+      <a class="btn btn-yt" href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 style="font-size:1.3rem">บทความที่เกี่ยวข้อง</h2>
+        <span class="sec-rule"></span>
+        <span class="mono">WC-QC</span>
+      </div>
+      <div class="art-grid">
+        <a class="art-card" href="qc-7-tools.html" data-cat="WC-QC">
+          <span class="cat-tag">WC-QC · ควบคุมคุณภาพ</span>
+          <h3>QC 7 Tools ใช้จริงหน้างานได้แค่ไหน</h3>
+          <p>เครื่องมือคุณภาพ 7 อย่างที่เรียนกันมา ตัวไหนหยิบใช้ได้เลยวันแรก ตัวไหนต้องมีข้อมูลก่อน และเริ่มจากตัวไหนถึงจะเห็นผลเร็วที่สุด</p>
+          <span class="art-foot"><span>16 ธ.ค. 2569</span><span>อ่าน 6 นาที</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap f-grid">
+    <div>
+      <div class="f-logo">คุยกับไออี</div>
+      <div class="mono">TALK WITH IE</div>
+      <p class="f-desc">ความรู้วิศวกรรมอุตสาหการ ภาษาคนโรงงาน<br>สำหรับคนหน้างานและ SME ไทย</p>
+    </div>
+    <div>
+      <div class="f-head">ติดตาม</div>
+      <p><a href="https://www.youtube.com/@_talkwithie.5264" target="_blank" rel="noopener">YouTube — @_talkwithie.5264</a></p>
+      <p><a href="https://web.facebook.com/talkwithIE" target="_blank" rel="noopener">Facebook — คุยกับไออี</a></p>
+    </div>
+    <div>
+      <div class="f-head">ติดต่องาน · ที่ปรึกษา · อบรม</div>
+      <p><a href="mailto:contact@talkwithie.com">contact@talkwithie.com</a></p>
+      <p><a href="tel:+66955879655">โทร 095-587-9655</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* เมนูมือถือ: เปิด-ปิด และปิดเองเมื่อกดลิงก์ */
+(function(){
+  var btn = document.getElementById('navToggle');
+  var menu = document.getElementById('navLinks');
+  if(!btn || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  }
+  btn.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menu.classList.contains('open')){ setOpen(false); btn.focus(); }
+  });
+})();
+</script>
+</body>
+</html>

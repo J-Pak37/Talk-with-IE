@@ -118,7 +118,9 @@ footer .mono{font-size:.75rem}
    การ์ดจึงไม่มีสไตล์ แล้วกางออกเท่าความกว้างรูปจริงจนล้นหน้าจอ
    ============================================================ */
 /* ---------- tools as job tags ---------- */
-.tags-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+/* auto-fill ไม่ใช่ auto-fit เพราะ auto-fit ยุบคอลัมน์ที่ว่างทิ้ง
+   พอกรองเหลือการ์ดใบเดียว มันจะยืดเต็มแถวจนรูปปกถูกครอบจนดูไม่รู้เรื่อง */
+.tags-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
 .tag-card{
   background:var(--card);border:2px solid var(--ink);
   padding:22px 22px 18px 22px;position:relative;

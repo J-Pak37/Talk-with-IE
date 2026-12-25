@@ -92,6 +92,12 @@
     },
     {
       "@type": "SoftwareApplication",
+      "name": "QualiSphere — ระบบบริหารคุณภาพ",
+      "applicationCategory": "BusinessApplication",
+      "url": "https://qualisphere.talkwithie.com/"
+    },
+    {
+      "@type": "SoftwareApplication",
       "name": "รายงานและจองห้องประชุม",
       "applicationCategory": "BusinessApplication",
       "url": "https://www.appsheet.com/Template/AppDef?appName=รายงานและจองห้องประชุม-78454426&utm_source=share_app_link"
@@ -140,17 +146,18 @@
       <div class="sec-head">
         <h2>เครื่องมือและแอป</h2>
         <span class="sec-rule"></span>
-        <span class="mono">10 ชิ้น</span>
+        <span class="mono">11 ชิ้น</span>
       </div>
 
       <p class="lead-sm">ทุกตัวใช้ฟรี ไม่ต้องสมัครสมาชิก · ตัวที่เป็นเว็บเปิดใช้ได้เลยจากมือถือ
          ส่วนแอป AppSheet กด Copy ไปแก้เป็นของตัวเองได้</p>
 
       <div class="filters" role="group" aria-label="กรองตามกลุ่ม">
-        <button class="filter" data-cat="all" aria-pressed="true">ทั้งหมด (10)</button>
+        <button class="filter" data-cat="all" aria-pressed="true">ทั้งหมด (11)</button>
         <button class="filter" data-cat="LOGI" aria-pressed="false">ขนส่งและจัดเส้นทาง (4)</button>
         <button class="filter" data-cat="STOCK" aria-pressed="false">คลังสินค้าและสต๊อก (3)</button>
         <button class="filter" data-cat="PLAN" aria-pressed="false">วางแผนและพยากรณ์ (2)</button>
+        <button class="filter" data-cat="QC" aria-pressed="false">คุณภาพและระบบ ISO (1)</button>
         <button class="filter" data-cat="OFFICE" aria-pressed="false">งานสำนักงาน (1)</button>
       </div>
 
@@ -224,6 +231,14 @@
           <p>อัปโหลดยอดขายย้อนหลัง ระบบเทียบ 7 วิธีพยากรณ์ด้วยเกณฑ์ต้นทุน แล้วบอกว่าสินค้าแต่ละตัวควรสั่งกี่ชิ้นและเหลือเท่าไรต้องสั่ง · คำนวณในเบราว์เซอร์ ข้อมูลไม่ออกจากเครื่อง</p>
           <span class="tag-status">● เปิดให้ทดลองใช้</span>
         </a>
+        <a class="tag-card" href="https://qualisphere.talkwithie.com/" target="_blank" rel="noopener" data-group="QC">
+          <span class="tag-thumb"><img src="../assets/tools/qualisphere.png" alt="หน้าภาพรวมคุณภาพของ QualiSphere มีตัวเลขผ่านเกณฑ์ ชิ้นไม่ผ่าน และกราฟพาเรโตของเสียแยกตามประเภท" loading="lazy" decoding="async"></span>
+          <span class="tag-no">QC-001</span>
+          <svg class="card-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="8 11 10 13 14 9"/></svg>
+          <h3>QualiSphere — ระบบบริหารคุณภาพ</h3>
+          <p>ระบบตัวอย่างงาน QC ครบวงจร บันทึกผลตรวจ IQC/IPQC/OQC วิเคราะห์ด้วย 7 QC Tools ครบทั้งเจ็ด คุมเอกสารและติดตาม NCR/CAR จนปิดงาน</p>
+          <span class="tag-status">● เปิดให้ทดลองใช้</span>
+        </a>
         <a class="tag-card" href="https://www.appsheet.com/Template/AppDef?appName=รายงานและจองห้องประชุม-78454426&amp;utm_source=share_app_link" target="_blank" rel="noopener" data-group="OFFICE">
           <span class="tag-no">OFFICE-001</span>
           <svg class="card-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 15 11 17 15 13"/></svg>
@@ -238,7 +253,7 @@
 </main>
 
 <script>
-var GROUP_NAMES = {"LOGI":"ขนส่งและจัดเส้นทาง","STOCK":"คลังสินค้าและสต๊อก","PLAN":"วางแผนและพยากรณ์","OFFICE":"งานสำนักงาน"};
+var GROUP_NAMES = {"LOGI":"ขนส่งและจัดเส้นทาง","STOCK":"คลังสินค้าและสต๊อก","PLAN":"วางแผนและพยากรณ์","QC":"คุณภาพและระบบ ISO","OFFICE":"งานสำนักงาน"};
 /* กรองตามกลุ่ม — รองรับลิงก์ตรงแบบ tools/?cat=TOOL และปุ่มย้อนกลับ */
 (function(){
   var grid = document.getElementById('toolGrid');
