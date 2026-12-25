@@ -24,19 +24,19 @@ items:
     title: เลี้ยงกาแฟหนึ่งแก้ว
     price_text: 60 บาท
     text: จ่ายครั้งเดียว เป็นกำลังใจให้คนทำคลิปและเครื่องมือต่อไป ขอบพระคุณทุกท่านเป็นอย่างสูง
-    icon: present
+    icon: coffee
     link: ''
   - enabled: true
     title: สนับสนุนค่ายาแก้ปวดหลัง
     price_text: 100 บาท
     text: ช่วยค่าปวดหลังที่นั่งอยู่แต่หน้าคอม
-    icon: chip
+    icon: medicine
     link: ''
   - enabled: true
     title: กำหนดจำนวนเงินเอง
     price_text: ตามสะดวก
     text: อยากให้เท่าไรพิมพ์เองได้เลย ไม่มีขั้นต่ำ กราบบบบ
-    icon: chart
+    icon: tired
     link: ''
 policy:
   seller: คุยกับไออี (Talk With IE) · ภักดี ใจซื่อ
