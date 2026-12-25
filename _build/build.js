@@ -1169,7 +1169,18 @@ function buildHome(articles) {
 
   /* ส่วนท้ายหน้าขึ้นต้นด้วยบรรทัดว่างอยู่แล้ว ตัดบรรทัดว่างส่วนเกิน
      ท้ายส่วนสุดท้ายออก ไม่งั้นได้บรรทัดว่างซ้อนกันตามลำดับที่ผู้ใช้จัด */
-  const page = readPartial('_head') + out.replace(/\s+$/, '\n') + readPartial('_tail');
+  /* หน้าแรกมีเมนูเป็นของตัวเองใน partials/_head.html ไม่ได้ใช้ siteHeader()
+     เพราะใช้ลิงก์ข้ามในหน้าแบบ #tools แทนการโหลดหน้าใหม่
+     เมนูจึงมีสองที่ ต้องเติมลิงก์ร้านตรงนี้อีกรอบ ไม่งั้นหน้าแรกจะไม่มี */
+  let head = readPartial('_head');
+  if (SHOP.enabled) {
+    const anchor = '<li><a href="#contact">ติดต่อ</a></li>';
+    if (!head.includes(anchor)) throw new Error('partials/_head.html: หาเมนู "ติดต่อ" ไม่เจอ เติมลิงก์ร้านไม่ได้');
+    head = head.replace(anchor,
+      `<li><a href="shop/index.html">${esc(SHOP.title || 'IE SHOP')}</a></li>\n      ${anchor}`);
+  }
+
+  const page = head + out.replace(/\s+$/, '\n') + readPartial('_tail');
   fs.writeFileSync(path.join(ROOT, 'index.html'), page, 'utf8');
 
   const shown = sections.filter(x => x.enabled !== false);
