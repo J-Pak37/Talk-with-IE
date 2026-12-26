@@ -8,7 +8,7 @@
           "id": "B6fe0jgCU-Q",
           "title": "แจ้งเตือนงาน ไปยัง Line Group ด้วย Messaging API ไม่ใช้ Apps Script",
           "published": "2025-12-18",
-          "views": 4131
+          "views": 4134
         },
         {
           "id": "lel3onW10DU",
@@ -20,13 +20,13 @@
           "id": "8JQpsFGxu7Q",
           "title": "ส่งการแจ้งเตือนจาก AppSheet ไปยัง Telegram โดยไม่ต้องเขียนโค้ด AppScript",
           "published": "2025-12-14",
-          "views": 1033
+          "views": 1036
         },
         {
           "id": "qYoXCM2HCkY",
           "title": "ตั้งค่า AppSheet ให้สามารถใช้งานกี่คนก็ได้โดยไม่ต้อง ลบแอพเดิมทุก ๆ ครั้งที่มีอีเมลเตือน",
           "published": "2025-11-07",
-          "views": 575
+          "views": 576
         },
         {
           "id": "6s7h75RHQyw",
@@ -80,7 +80,7 @@
           "id": "B6aHGB031W0",
           "title": "แอพแจ้งช่าง Ep.1 สร้างแอพพลิเคชันเพื่อแจ้งเตือนงานซ่อม ไปยัง Line Group ด้วย Messaging API",
           "published": "2025-01-19",
-          "views": 21485
+          "views": 21489
         },
         {
           "id": "HC_0IckzKjo",
@@ -254,7 +254,7 @@
           "id": "iOSjaKKPjfE",
           "title": "การจัดเส้นทางเดินรถด้วยโปรแกรม VRP Spreadsheet Solver",
           "published": "2023-01-21",
-          "views": 17007
+          "views": 17009
         }
       ]
     },
@@ -266,7 +266,7 @@
           "id": "KS3_2IgEsqs",
           "title": "EP.1 ระบบ POS | สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
           "published": "2025-02-06",
-          "views": 6001
+          "views": 6002
         },
         {
           "id": "amTgIF8eFxg",
@@ -278,7 +278,7 @@
           "id": "LweeVg1Ka_I",
           "title": "EP.3 ระบบ POS | สอนสร้างระบบ POS พร้อมระบบ Inventory คิดเงินพร้อมตัดสต็อกผ่าน Appsheet ได้เลย",
           "published": "2025-02-06",
-          "views": 1378
+          "views": 1379
         },
         {
           "id": "ksc88aE0rRo",
@@ -398,7 +398,7 @@
           "id": "r1eBGrIvt3Y",
           "title": "Flexsim Simulation | How to การจำลองคลังสินค้า Smart Warehouse 4.0 by ASRS and Decision point",
           "published": "2023-01-15",
-          "views": 11565
+          "views": 11570
         },
         {
           "id": "FE56_4nEq88",
