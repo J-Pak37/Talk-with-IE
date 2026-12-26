@@ -225,3 +225,15 @@ footer .mono{font-size:.75rem}
   .shop-policy{grid-template-columns:1fr;gap:4px 0}
   .shop-policy dd{margin-bottom:14px}
 }
+
+/* กล่องชวนสนับสนุน ท้ายหน้าบทความและหน้ารวมเครื่องมือ */
+.support-cta{
+  border:2px solid var(--ink);background:var(--card);padding:22px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.support-cta p{color:var(--steel);font-size:.96rem;max-width:62ch;margin:0}
+.support-cta .shop-btn{margin-top:0;align-self:auto;white-space:nowrap}
+@media(max-width:620px){
+  .support-cta{flex-direction:column;align-items:stretch}
+  .support-cta .shop-btn{align-self:stretch}
+}

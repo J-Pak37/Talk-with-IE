@@ -437,7 +437,7 @@ ${a.html}
       <a class="btn btn-yt" href="${SITE.youtube}" target="_blank" rel="noopener">▶ ดูช่อง YouTube</a>
     </div>
   </div>
-${rel}</main>
+${rel}${supportCta('../')}</main>
 ` + siteFooter('../');
 }
 
@@ -491,7 +491,7 @@ ${articles.map(a => articleCard(a, '')).join('\n')}
       <p class="empty" id="emptyMsg" hidden>ยังไม่มีบทความในหมวดนี้</p>
     </div>
   </section>
-</main>
+${supportCta('../')}</main>
 
 <script>
 var CAT_NAMES = ${JSON.stringify(CATS)};
@@ -787,7 +787,7 @@ ${all.map(it => card(it, '../')).join('\n')}
       <p class="empty" id="emptyMsg" hidden>ยังไม่มีเครื่องมือในกลุ่มนี้</p>
     </div>
   </section>
-</main>
+${supportCta('../')}</main>
 
 <script>
 var GROUP_NAMES = ${JSON.stringify(Object.fromEntries(groups.map(g => [g.code, g.title])))};
@@ -832,6 +832,24 @@ var GROUP_NAMES = ${JSON.stringify(Object.fromEntries(groups.map(g => [g.code, g
 }
 
 /* ---------------------------------------------------------- IE SHOP */
+
+/** กล่องชวนสนับสนุน แปะท้ายเนื้อหาของหน้าบทความและหน้ารวมเครื่องมือ
+    คนที่เพิ่งใช้ของเสร็จคือคนที่พร้อมจะสนับสนุนที่สุด ถ้าต้องไปหาเองมักไม่ไป
+    ปิดร้านเมื่อไรกล่องนี้หายไปเองทุกหน้า */
+function supportCta(prefix) {
+  if (!SHOP.enabled) return '';
+  return `
+  <section>
+    <div class="wrap">
+      <div class="support-cta">
+        <p>เครื่องมือและบทความในเว็บนี้เปิดให้ใช้ฟรีทั้งหมด ไม่มีโฆษณาคั่น
+           ถ้าช่วยงานคุณได้จริง เลี้ยงกาแฟกันได้ที่ ${esc(SHOP.title || 'IE SHOP')}</p>
+        <a class="shop-btn" href="${prefix}shop/index.html">สนับสนุนช่อง &rarr;</a>
+      </div>
+    </div>
+  </section>
+`;
+}
 
 /** หน้ารับการสนับสนุน ปุ่มพาไปหน้าจ่ายเงินที่ Stripe โฮสต์ให้
     เว็บนี้จึงไม่เคยแตะเลขบัตรของใคร และไม่ต้องมีหลังบ้าน */
