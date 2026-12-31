@@ -713,6 +713,17 @@ function toolsSection(sectionTitle) {
     ? `\n      <div class="note">\n        ${cfg.note.trim()}\n      </div>`
     : '';
 
+  /* ปุ่มใหญ่คั่นก่อนกล่องวิธีใช้ เพราะลิงก์เล็กที่หัวข้อคนมักมองข้าม
+     คนที่เลื่อนดูการ์ดจนจบ คือคนที่อยากเห็นของที่เหลือ */
+  const seeAll = all.length > pick.length
+    ? `\n      <div class="all-tools-row">
+        <a class="all-tools" href="tools/index.html">
+          <svg viewBox="0 0 24 24">${ICONS.grid}</svg>
+          ดูเครื่องมือทั้งหมด <span class="mono">${all.length} ชิ้น</span>
+        </a>
+      </div>`
+    : '';
+
   return `  <!-- TOOLS -->
   <section id="tools">
     <div class="wrap">
@@ -722,7 +733,7 @@ function toolsSection(sectionTitle) {
       </div>
       <div class="tags-grid">
 ${pick.map(it => card(it, '')).join('\n')}
-      </div>${note}
+      </div>${seeAll}${note}
     </div>
   </section>
 

@@ -237,3 +237,15 @@ footer .mono{font-size:.75rem}
   .support-cta{flex-direction:column;align-items:stretch}
   .support-cta .shop-btn{align-self:stretch}
 }
+
+/* ปุ่มดูเครื่องมือทั้งหมด คั่นระหว่างการ์ดกับกล่องวิธีใช้บนหน้าแรก */
+.all-tools-row{display:flex;justify-content:center;margin-top:26px}
+.all-tools{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;
+  border:2px solid var(--ink);padding:12px 22px;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s, box-shadow .15s;
+}
+.all-tools:hover,.all-tools:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--safety)}
+.all-tools svg{width:20px;height:20px;stroke:var(--blueprint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.all-tools .mono{font-size:.78rem;color:var(--steel);font-weight:400}
